@@ -84,6 +84,38 @@ class FetchHtmlTests(unittest.TestCase):
         with mock.patch.object(fb.time, "sleep"):
             self.assertEqual(fb.fetch_html(page, "u"), "<html>rows</html>")
 
+    def test_a_failed_title_read_does_not_end_the_wait(self):
+        # A challenge that reloads itself makes the title read raise. That
+        # is not a cleared challenge, so the wait must go on.
+        reads = [fb.PlaywrightError("navigating"), fb.PlaywrightError("navigating"),
+                 fb.CHALLENGE_TITLE, fb.CHALLENGE_TITLE, "Finviz"]
+        page = _Page([CHALLENGE, _Response(body="<html>rows</html>")],
+                     challenge_polls=0)
+        # The challenge header starts the wait, so the first read is a poll.
+        # The last "Finviz" is the check after the second goto.
+        titles = iter(reads + ["Finviz"])
+
+        def title():
+            value = next(titles)
+            if isinstance(value, Exception):
+                raise value
+            return value
+
+        page.title = title
+        with mock.patch.object(fb.time, "sleep") as sleep:
+            html = fb.fetch_html(page, "u")
+
+        self.assertEqual(html, "<html>rows</html>")
+        self.assertEqual(sleep.call_count, len(reads))
+
+    def test_title_reads_that_always_fail_use_the_whole_timeout(self):
+        page = _Page([CHALLENGE], challenge_polls=0)
+        page.title = mock.Mock(side_effect=fb.PlaywrightError("navigating"))
+        with mock.patch.object(fb.time, "sleep") as sleep:
+            with self.assertRaises(fb.FinvizChallengeError):
+                fb.fetch_html(page, "u", timeout=5)
+        self.assertEqual(sleep.call_count, 5)
+
     def test_an_http_error_raises(self):
         page = _Page([_Response(status=404)], challenge_polls=0)
         with self.assertRaises(fb.FinvizFetchError):

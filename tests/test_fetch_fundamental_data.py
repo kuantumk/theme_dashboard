@@ -13,7 +13,9 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+
+from playwright.sync_api import Error as PlaywrightError
 
 import src.data_collection.fetch_fundamental_data as ffd
 from src.data_collection import finviz_browser
@@ -73,6 +75,38 @@ class FetchErrorTests(unittest.TestCase):
                 patch.object(ffd.time, "sleep"):
             self.assertIsNone(ffd.get_fundamental_data("TEST", page=object()))
         self.assertEqual(fetch.call_count, ffd.MAX_RETRIES)
+
+    def test_a_browser_error_on_a_live_page_is_retried(self) -> None:
+        page = Mock()
+        page.is_closed.return_value = False
+        page.context.browser.is_connected.return_value = True
+        error = PlaywrightError("net::ERR_TIMED_OUT")
+        with patch.object(ffd.finviz_browser, "fetch_html", side_effect=error) as fetch, \
+                patch.object(ffd.time, "sleep"):
+            self.assertIsNone(ffd.get_fundamental_data("TEST", page=page))
+        self.assertEqual(fetch.call_count, ffd.MAX_RETRIES)
+
+    def test_a_dead_browser_stops_the_step_after_one_call(self) -> None:
+        # With one page for ~800 tickers, retrying each against a crashed
+        # browser costs about 100 minutes and saves nothing.
+        page = Mock()
+        page.is_closed.return_value = True
+        error = PlaywrightError("Target page, context or browser has been closed")
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(ffd, "DB_PATH", Path(tmp) / "fundamentals.db"), \
+                patch.object(ffd.finviz_browser, "open_page",
+                             return_value=contextlib.nullcontext(page)), \
+                patch.object(ffd.finviz_browser, "fetch_html", side_effect=error) as fetch, \
+                patch.object(ffd.time, "sleep"):
+            with self.assertRaises(finviz_browser.FinvizBrowserClosedError):
+                ffd.batch_fetch_fundamentals(["AAA", "BBB", "CCC"])
+        self.assertEqual(fetch.call_count, 1)
+
+    def test_a_disconnected_browser_counts_as_gone(self) -> None:
+        page = Mock()
+        page.is_closed.return_value = False
+        page.context.browser.is_connected.return_value = False
+        self.assertTrue(finviz_browser.browser_gone(page))
 
     def test_a_challenge_that_never_clears_stops_the_step(self) -> None:
         # It blocks every ticker, so retrying each one would spend the run.

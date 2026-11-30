@@ -46,13 +46,29 @@ def open_page():
         browser.close()
 
 
-def _title(page) -> str:
-    # The challenge reloads the page when it clears. A title read during that
-    # navigation raises, and that only means the page is still loading.
+class FinvizBrowserClosedError(RuntimeError):
+    """The step's page closed or its browser disconnected.
+
+    Every later request on that page fails, so the step must stop instead of
+    retrying each remaining ticker.
+    """
+
+
+def browser_gone(page) -> bool:
+    browser = page.context.browser
+    return page.is_closed() or (browser is not None and not browser.is_connected())
+
+
+def _title(page):
+    """The page title, or None when the read fails.
+
+    A challenge reloads the page, and a title read during that navigation
+    raises. That says nothing about whether the challenge cleared.
+    """
     try:
         return page.title()
     except PlaywrightError:
-        return ""
+        return None
 
 
 def _is_challenge(page, response) -> bool:
@@ -68,7 +84,8 @@ def _wait_for_challenge(page, timeout: int) -> None:
     for _ in range(timeout):
         page.context.cookies()
         time.sleep(1)
-        if _title(page) != CHALLENGE_TITLE:
+        title = _title(page)
+        if title is not None and title != CHALLENGE_TITLE:
             return
     raise FinvizChallengeError(
         f"Cloudflare challenge did not clear in {timeout} s at {page.url}"

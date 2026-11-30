@@ -113,8 +113,9 @@ def get_fundamental_data(ticker: str, page) -> Optional[Dict]:
     """Fetch fundamental data for a single ticker from finviz.
 
     ``page`` is the step's one CloakBrowser page. A Cloudflare challenge that
-    does not clear raises and ends the step: it blocks every ticker, so
-    retrying each one would only spend the rest of the run on it.
+    does not clear, or a page whose browser is gone, raises and ends the
+    step: it blocks every ticker, so retrying each one would only spend the
+    rest of the run on it (about 100 minutes for 800 tickers).
     """
     url = f"https://finviz.com/quote.ashx?t={ticker}"
 
@@ -124,6 +125,10 @@ def get_fundamental_data(ticker: str, page) -> Optional[Dict]:
         except FinvizChallengeError:
             raise
         except (FinvizFetchError, PlaywrightError) as e:
+            if isinstance(e, PlaywrightError) and finviz_browser.browser_gone(page):
+                raise finviz_browser.FinvizBrowserClosedError(
+                    f"CloakBrowser page is gone while fetching {ticker}"
+                ) from e
             if attempt < MAX_RETRIES - 1:
                 wait_time = (2 ** attempt) * RATE_LIMIT
                 print(f"Error fetching {ticker}, retrying in {wait_time}s: {e}")

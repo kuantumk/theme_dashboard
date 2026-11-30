@@ -28,6 +28,9 @@ dependencies = [
     # The screener REST API serves no intraday bars, and the chart socket is the
     # only source here that carries real extended-hours volume.
     "websocket-client>=1.9.0",
+    # Finviz (steps 7 and 7b): a Cloudflare challenge blocks plain HTTP clients
+    # on GitHub runners. Needs playwright>=1.53,<1.66.
+    "cloakbrowser>=0.7.3",
 ]
 
 [tool.uv]

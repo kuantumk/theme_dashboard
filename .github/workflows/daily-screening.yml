@@ -117,11 +117,36 @@ jobs:
           key: fundamentals-db-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: fundamentals-db-
 
+      # Steps 7 and 7b read Finviz through CloakBrowser, which downloads its
+      # own Chromium (516 MB on Windows, 2026-11-29) to ~/.cloakbrowser on
+      # first launch, and a newer build when one is released. A cache entry
+      # cannot be overwritten, so a build released under an existing key is
+      # downloaded again on each run until uv.lock changes. That is the cost
+      # of auto-update; the stored size does not change.
+      - name: Restore CloakBrowser binary cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cloakbrowser
+          key: cloakbrowser-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+          restore-keys: cloakbrowser-${{ runner.os }}-
+
       - name: Run daily workflow
         env:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          CLOAKBROWSER_LICENSE_KEY: ${{ secrets.CLOAKBROWSER_LICENSE_KEY }}
         run: |
           uv run python run_daily_workflow.py
+
+      # CloakBrowser does not delete a build when it downloads a newer one.
+      # The restored folder carries every build since the first cache entry,
+      # so without this step each new uv.lock hash would save one more
+      # ~500 MB build into the 10 GB repository cache.
+      - name: Keep only the newest CloakBrowser build
+        if: always()
+        run: |
+          cd ~/.cloakbrowser 2>/dev/null || exit 0
+          ls -d chromium-* 2>/dev/null | sort -V | head -n -1 | xargs -r rm -rf
+          ls -d chromium-* 2>/dev/null || echo "No CloakBrowser build cached"
 
       - name: Export dashboard data
         env:

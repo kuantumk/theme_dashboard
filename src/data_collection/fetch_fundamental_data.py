@@ -8,14 +8,16 @@ Uses SQLite for caching with 7-day refresh policy.
 import re
 import time
 import sqlite3
-import requests
 from datetime import datetime, timedelta, timezone
 from typing import Dict, Optional, List
 from bs4 import BeautifulSoup
+from playwright.sync_api import Error as PlaywrightError
 from tqdm import tqdm
 
 from config.settings import CONFIG, FUNDAMENTALS_DB, PRICE_DATA_TA_FILE
 import src.stock_utils as su
+from src.data_collection import finviz_browser
+from src.data_collection.finviz_browser import FinvizChallengeError, FinvizFetchError
 
 DB_PATH = FUNDAMENTALS_DB
 DB_PATH.parent.mkdir(exist_ok=True)
@@ -107,44 +109,48 @@ def parse_snapshot_tables(soup: BeautifulSoup) -> Dict[str, str]:
     return data_dict
 
 
-def get_fundamental_data(ticker: str) -> Optional[Dict]:
-    """Fetch fundamental data for a single ticker from finviz."""
+def get_fundamental_data(ticker: str, page) -> Optional[Dict]:
+    """Fetch fundamental data for a single ticker from finviz.
+
+    ``page`` is the step's one CloakBrowser page. A Cloudflare challenge that
+    does not clear, or a page whose browser is gone, raises and ends the
+    step: it blocks every ticker, so retrying each one would only spend the
+    rest of the run on it (about 100 minutes for 800 tickers).
+    """
     url = f"https://finviz.com/quote.ashx?t={ticker}"
-    headers = {
-        'User-Agent': CONFIG["fundamental_data"]["user_agent"]
-    }
 
     for attempt in range(MAX_RETRIES):
         try:
-            response = requests.get(url, headers=headers, timeout=10)
-            response.raise_for_status()
-
-            soup = BeautifulSoup(response.content, 'html.parser')
-            data_dict = parse_snapshot_tables(soup)
-            if not data_dict:
-                return None
-
-            fundamentals = {
-                'market_cap': parse_finviz_value(data_dict.get('Market Cap')),
-                'shares_float': parse_finviz_value(data_dict.get('Shs Float')),
-                'pe_ratio': parse_finviz_value(data_dict.get('P/E')),
-                'eps_growth_qq': parse_finviz_value(data_dict.get('EPS Q/Q')),
-                'sales_growth_qq': parse_finviz_value(data_dict.get('Sales Q/Q', data_dict.get('Sales Y/Y TTM'))),
-                'short_interest': parse_finviz_value(data_dict.get('Short Float')),
-                'inst_ownership': parse_finviz_value(data_dict.get('Inst Own')),
-                'inst_transactions': parse_finviz_value(data_dict.get('Inst Trans')),
-            }
-
-            return fundamentals
-
-        except requests.RequestException as e:
+            html = finviz_browser.fetch_html(page, url)
+        except FinvizChallengeError:
+            raise
+        except (FinvizFetchError, PlaywrightError) as e:
+            if isinstance(e, PlaywrightError) and finviz_browser.browser_gone(page):
+                raise finviz_browser.FinvizBrowserClosedError(
+                    f"CloakBrowser page is gone while fetching {ticker}"
+                ) from e
             if attempt < MAX_RETRIES - 1:
                 wait_time = (2 ** attempt) * RATE_LIMIT
                 print(f"Error fetching {ticker}, retrying in {wait_time}s: {e}")
                 time.sleep(wait_time)
-            else:
-                print(f"Failed to fetch {ticker} after {MAX_RETRIES} attempts")
-                return None
+                continue
+            print(f"Failed to fetch {ticker} after {MAX_RETRIES} attempts")
+            return None
+
+        data_dict = parse_snapshot_tables(BeautifulSoup(html, 'html.parser'))
+        if not data_dict:
+            return None
+
+        return {
+            'market_cap': parse_finviz_value(data_dict.get('Market Cap')),
+            'shares_float': parse_finviz_value(data_dict.get('Shs Float')),
+            'pe_ratio': parse_finviz_value(data_dict.get('P/E')),
+            'eps_growth_qq': parse_finviz_value(data_dict.get('EPS Q/Q')),
+            'sales_growth_qq': parse_finviz_value(data_dict.get('Sales Q/Q', data_dict.get('Sales Y/Y TTM'))),
+            'short_interest': parse_finviz_value(data_dict.get('Short Float')),
+            'inst_ownership': parse_finviz_value(data_dict.get('Inst Own')),
+            'inst_transactions': parse_finviz_value(data_dict.get('Inst Trans')),
+        }
 
     return None
 
@@ -235,13 +241,14 @@ def batch_fetch_fundamentals(tickers: List[str], refresh_stale: bool = True):
 
     print(f"Fetching fundamentals for {len(to_fetch)} tickers (cached: {len(cached)})")
 
-    for ticker in tqdm(to_fetch, desc="Fetching fundamentals"):
-        fundamentals = get_fundamental_data(ticker)
+    with finviz_browser.open_page() as page:
+        for ticker in tqdm(to_fetch, desc="Fetching fundamentals"):
+            fundamentals = get_fundamental_data(ticker, page)
 
-        if fundamentals:
-            save_to_database(ticker, fundamentals)
+            if fundamentals:
+                save_to_database(ticker, fundamentals)
 
-        time.sleep(RATE_LIMIT)
+            time.sleep(RATE_LIMIT)
 
     print(f"Completed fetching {len(to_fetch)} tickers")
 

@@ -15,8 +15,10 @@ page as "No ticker found." The same page carries every row as numbers in
 ``<script type="application/json" data-ssr-props=...>``, with clean tickers,
 so the doubled-first-letter avatar repair that the HTML once needed is gone.
 
-⛔ Finviz answers 403 to an old Chrome User-Agent. finvizfinance's Chrome/81
-agent blocked this step from 2026-09-29. Send ``fundamental_data.user_agent``.
+⛔ Read the screen through CloakBrowser (``finviz_browser``). From
+2026-11-24 Finviz answered Python ``requests`` from GitHub runners with a
+Cloudflare challenge. A challenge that does not clear raises: it must never
+read as an empty screen.
 
 ⛔ ``Current Volume`` makes this screen time-of-day dependent. Before the open
 no ticker has 750K of current volume, so the screen is empty. The daily
@@ -34,10 +36,10 @@ from datetime import date
 from glob import glob
 from pathlib import Path
 from typing import Dict, List, Optional
-
-import requests
+from urllib.parse import urlencode
 
 from config.settings import CONFIG, SCREENING_OUTPUT_DIR, SHORT_INTEREST_FILE
+from src.data_collection import finviz_browser
 
 logger = logging.getLogger(__name__)
 
@@ -116,16 +118,10 @@ def build_rows(raw_rows: List[Dict]) -> List[Dict]:
     return rows
 
 
-def _get_page(first_row: int) -> str:
-    """Fetch one screener page. ``first_row`` is 1-based, like Finviz's ``r``."""
-    response = requests.get(
-        SCREENER_URL,
-        params={"v": "131", "f": SI_FILTERS, "o": SI_ORDER, "r": str(first_row)},
-        headers={"User-Agent": CONFIG["fundamental_data"]["user_agent"]},
-        timeout=20,
-    )
-    response.raise_for_status()
-    return response.text
+def page_url(first_row: int) -> str:
+    """URL of one screener page. ``first_row`` is 1-based, like Finviz's ``r``."""
+    query = urlencode({"v": "131", "f": SI_FILTERS, "o": SI_ORDER, "r": str(first_row)})
+    return f"{SCREENER_URL}?{query}"
 
 
 def fetch_short_interest() -> Dict:
@@ -137,14 +133,16 @@ def fetch_short_interest() -> Dict:
     pause = CONFIG["fundamental_data"].get("rate_limit_seconds", 2)
     raw_rows: List[Dict] = []
     total = None
-    for page in range(MAX_PAGES):
-        if page:
-            time.sleep(pause)
-        data = parse_screener_page(_get_page(len(raw_rows) + 1))
-        total = data.get("totalCount")
-        raw_rows.extend(data["rows"])
-        if not data["rows"] or (isinstance(total, int) and len(raw_rows) >= total):
-            break
+    with finviz_browser.open_page() as page:
+        for page_number in range(MAX_PAGES):
+            if page_number:
+                time.sleep(pause)
+            html = finviz_browser.fetch_html(page, page_url(len(raw_rows) + 1))
+            data = parse_screener_page(html)
+            total = data.get("totalCount")
+            raw_rows.extend(data["rows"])
+            if not data["rows"] or (isinstance(total, int) and len(raw_rows) >= total):
+                break
 
     if isinstance(total, int) and len(raw_rows) < total:
         logger.warning("SI screen returned %d of %d rows", len(raw_rows), total)

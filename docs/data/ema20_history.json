@@ -37,7 +37,7 @@
             "tickers": [
               {
                 "ticker": "CGON",
-                "theme_size": 7,
+                "theme_size": 8,
                 "rs20": 98,
                 "off_high": -5.0,
                 "days": 17,
@@ -45,7 +45,7 @@
                 "vars_20ema": 2.94,
                 "rs": 100.0,
                 "price": 89.24,
-                "dollar_vol": 171424583,
+                "dollar_vol": 171424722,
                 "adr_pct": 0.0834,
                 "float": "59.5",
                 "eps": "-12",
@@ -73,14 +73,14 @@
               {
                 "ticker": "GME",
                 "theme_size": 3,
-                "rs20": 86,
+                "rs20": 85,
                 "off_high": -6.9,
                 "days": 14,
                 "vars": 8.33,
                 "vars_20ema": 6.56,
                 "rs": 76.9,
                 "price": 26.34,
-                "dollar_vol": 178014754,
+                "dollar_vol": 178014697,
                 "adr_pct": 0.0404,
                 "float": "421.4",
                 "eps": "63",
@@ -601,7 +601,7 @@
             "tickers": [
               {
                 "ticker": "MRVI",
-                "lead": 72,
+                "lead": 73,
                 "gap": 0.45,
                 "off_high": -25.1,
                 "days": 7,
@@ -629,7 +629,7 @@
             "tickers": [
               {
                 "ticker": "MRVI",
-                "lead": 72,
+                "lead": 73,
                 "gap": 0.45,
                 "off_high": -25.1,
                 "days": 7,
@@ -1751,7 +1751,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 41,
+                "lead": 40,
                 "gap": 0.59,
                 "off_high": -53.2,
                 "days": 29,
@@ -2072,7 +2072,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 41,
+                "lead": 40,
                 "gap": 1.06,
                 "off_high": -49.9,
                 "days": 28,
@@ -3040,7 +3040,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 41,
+                "lead": 40,
                 "gap": 0.55,
                 "off_high": -51.1,
                 "days": 27,
@@ -3673,7 +3673,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 41,
+                "lead": 40,
                 "gap": 0.32,
                 "off_high": -52.4,
                 "days": 26,
@@ -3964,7 +3964,7 @@
               {
                 "ticker": "ROIV",
                 "theme_size": 3,
-                "rs20": 86,
+                "rs20": 87,
                 "off_high": -8.9,
                 "days": 19,
                 "vars": 3.05,
@@ -4252,7 +4252,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 41,
+                "lead": 40,
                 "gap": 0.31,
                 "off_high": -52.3,
                 "days": 25,
@@ -5009,7 +5009,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 6
+                "rank": 5
               }
             ],
             "l1": "AI",
@@ -5082,43 +5082,8 @@
         ]
       },
       {
-        "name": "EV & Autonomous",
-        "best_rank": 5,
-        "n": 1,
-        "leaves": [
-          {
-            "name": "EV & Autonomous / ADAS & LiDAR",
-            "tickers": [
-              {
-                "ticker": "OUST",
-                "lead": 59,
-                "gap": 0.71,
-                "off_high": -47.5,
-                "days": 0,
-                "vars": -1.47,
-                "vars_20ema": -1.14,
-                "rs": 65.4,
-                "price": 33.48,
-                "dollar_vol": 92244117,
-                "adr_pct": 0.0815,
-                "float": null,
-                "eps": null,
-                "sales": null,
-                "inst": null,
-                "short": null,
-                "highlight": "ma_split",
-                "rank": 5
-              }
-            ],
-            "l1": "EV & Autonomous",
-            "l2": "ADAS & LiDAR",
-            "l3": null
-          }
-        ]
-      },
-      {
         "name": "Fintech & Crypto",
-        "best_rank": 6,
+        "best_rank": 5,
         "n": 1,
         "leaves": [
           {
@@ -5142,12 +5107,47 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 6
+                "rank": 5
               }
             ],
             "l1": "Fintech & Crypto",
             "l2": "Crypto",
             "l3": "Mining"
+          }
+        ]
+      },
+      {
+        "name": "EV & Autonomous",
+        "best_rank": 6,
+        "n": 1,
+        "leaves": [
+          {
+            "name": "EV & Autonomous / ADAS & LiDAR",
+            "tickers": [
+              {
+                "ticker": "OUST",
+                "lead": 58,
+                "gap": 0.71,
+                "off_high": -47.5,
+                "days": 0,
+                "vars": -1.47,
+                "vars_20ema": -1.14,
+                "rs": 65.4,
+                "price": 33.48,
+                "dollar_vol": 92244117,
+                "adr_pct": 0.0815,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": "ma_split",
+                "rank": 6
+              }
+            ],
+            "l1": "EV & Autonomous",
+            "l2": "ADAS & LiDAR",
+            "l3": null
           }
         ]
       },
@@ -8695,7 +8695,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": 0.16,
                 "off_high": -55.7,
                 "days": 22,
@@ -9107,7 +9107,7 @@
                 "short": 14.4,
                 "highlight": null,
                 "ticker_color": "green",
-                "rank": 7
+                "rank": 8
               }
             ],
             "l1": "AI",
@@ -9154,7 +9154,7 @@
             "tickers": [
               {
                 "ticker": "MRVI",
-                "lead": 68,
+                "lead": 69,
                 "gap": 0.12,
                 "off_high": -25.9,
                 "days": 0,
@@ -9182,7 +9182,7 @@
             "tickers": [
               {
                 "ticker": "MRVI",
-                "lead": 68,
+                "lead": 69,
                 "gap": 0.12,
                 "off_high": -25.9,
                 "days": 0,
@@ -9280,7 +9280,7 @@
             "tickers": [
               {
                 "ticker": "OUST",
-                "lead": 63,
+                "lead": 62,
                 "gap": -0.16,
                 "off_high": -52.2,
                 "days": 20,
@@ -9308,8 +9308,36 @@
       {
         "name": "Fintech & Crypto",
         "best_rank": 7,
-        "n": 1,
+        "n": 2,
         "leaves": [
+          {
+            "name": "Fintech & Crypto / Payments",
+            "tickers": [
+              {
+                "ticker": "PGY",
+                "lead": 40,
+                "gap": 0.16,
+                "off_high": -26.5,
+                "days": 3,
+                "vars": 4.92,
+                "vars_20ema": 2.62,
+                "rs": 57.7,
+                "price": 17.41,
+                "dollar_vol": 37999337,
+                "adr_pct": 0.0744,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": null,
+                "rank": 7
+              }
+            ],
+            "l1": "Fintech & Crypto",
+            "l2": "Payments",
+            "l3": null
+          },
           {
             "name": "Fintech & Crypto / Crypto / Mining",
             "tickers": [
@@ -9332,7 +9360,7 @@
                 "short": 14.4,
                 "highlight": null,
                 "ticker_color": "green",
-                "rank": 7
+                "rank": 8
               }
             ],
             "l1": "Fintech & Crypto",
@@ -9360,7 +9388,7 @@
           8.0
         ]
       },
-      "n_candidates": 7,
+      "n_candidates": 8,
       "n_floor_dropped": 0,
       "n_no_weekly": 0,
       "n_no_daily": 0,
@@ -9433,6 +9461,23 @@
           "ticker_color": null,
           "leaves": [
             "EV & Autonomous / ADAS & LiDAR"
+          ]
+        },
+        {
+          "ticker": "PGY",
+          "d_daily": -0.94,
+          "d_weekly": -0.78,
+          "zone_daily": "under",
+          "zone_weekly": "below",
+          "state": "under_both",
+          "vars": 4.92,
+          "rs": 57.7,
+          "tight": false,
+          "tight_len": null,
+          "highlight": null,
+          "ticker_color": null,
+          "leaves": [
+            "Fintech & Crypto / Payments"
           ]
         },
         {
@@ -9725,7 +9770,7 @@
               },
               {
                 "ticker": "OUST",
-                "lead": 63,
+                "lead": 62,
                 "gap": 0.48,
                 "off_high": -47.4,
                 "days": 19,
@@ -9938,7 +9983,7 @@
             "tickers": [
               {
                 "ticker": "DAVE",
-                "lead": 54,
+                "lead": 55,
                 "gap": 0.4,
                 "off_high": -26.6,
                 "days": 8,
@@ -10513,7 +10558,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 41,
+                "lead": 40,
                 "gap": -0.12,
                 "off_high": -50.2,
                 "days": 16,
@@ -10910,7 +10955,7 @@
             "tickers": [
               {
                 "ticker": "DAVE",
-                "lead": 54,
+                "lead": 55,
                 "gap": -0.09,
                 "off_high": -29.8,
                 "days": 6,
@@ -12042,7 +12087,7 @@
                 "short": null,
                 "highlight": null,
                 "ticker_color": "green",
-                "rank": 7
+                "rank": 6
               }
             ],
             "l1": "AI",
@@ -12163,7 +12208,7 @@
                 "short": null,
                 "highlight": null,
                 "ticker_color": "green",
-                "rank": 7
+                "rank": 6
               }
             ],
             "l1": "AI",
@@ -12195,7 +12240,7 @@
               },
               {
                 "ticker": "POWL",
-                "lead": 41,
+                "lead": 40,
                 "gap": -0.06,
                 "off_high": -48.6,
                 "days": 13,
@@ -12315,7 +12360,7 @@
       },
       {
         "name": "EV & Autonomous",
-        "best_rank": 6,
+        "best_rank": 7,
         "n": 1,
         "leaves": [
           {
@@ -12323,7 +12368,7 @@
             "tickers": [
               {
                 "ticker": "OUST",
-                "lead": 63,
+                "lead": 62,
                 "gap": -0.12,
                 "off_high": -49.6,
                 "days": 15,
@@ -12340,7 +12385,7 @@
                 "short": null,
                 "highlight": null,
                 "ticker_color": "green",
-                "rank": 6
+                "rank": 7
               }
             ],
             "l1": "EV & Autonomous",
@@ -13574,7 +13619,7 @@
               },
               {
                 "ticker": "POWL",
-                "lead": 41,
+                "lead": 40,
                 "gap": -0.11,
                 "off_high": -48.7,
                 "days": 12,
@@ -13729,7 +13774,7 @@
             "tickers": [
               {
                 "ticker": "OUST",
-                "lead": 63,
+                "lead": 62,
                 "gap": 0.04,
                 "off_high": -47.3,
                 "days": 14,
@@ -14832,7 +14877,7 @@
             "tickers": [
               {
                 "ticker": "OUST",
-                "lead": 63,
+                "lead": 62,
                 "gap": -0.2,
                 "off_high": -48.6,
                 "days": 13,
@@ -14912,11 +14957,11 @@
                 "price": 11.81,
                 "dollar_vol": 29930507,
                 "adr_pct": 0.0525,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": null,
                 "rank": 10
               }
@@ -14940,11 +14985,11 @@
                 "price": 11.81,
                 "dollar_vol": 29930507,
                 "adr_pct": 0.0525,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": null,
                 "rank": 10
               }
@@ -16209,11 +16254,11 @@
                 "price": 11.63,
                 "dollar_vol": 31354555,
                 "adr_pct": 0.0506,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": null,
                 "ticker_color": "green",
                 "rank": 4
@@ -16238,11 +16283,11 @@
                 "price": 11.63,
                 "dollar_vol": 31354555,
                 "adr_pct": 0.0506,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": null,
                 "ticker_color": "green",
                 "rank": 4
@@ -16723,11 +16768,11 @@
                 "price": 11.84,
                 "dollar_vol": 33135815,
                 "adr_pct": 0.0514,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": null,
                 "rank": 6
               }
@@ -16751,11 +16796,11 @@
                 "price": 11.84,
                 "dollar_vol": 33135815,
                 "adr_pct": 0.0514,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": null,
                 "rank": 6
               }
@@ -17360,11 +17405,11 @@
                 "price": 11.9,
                 "dollar_vol": 33824181,
                 "adr_pct": 0.0535,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": null,
                 "rank": 1
               }
@@ -17388,11 +17433,11 @@
                 "price": 11.9,
                 "dollar_vol": 33824181,
                 "adr_pct": 0.0535,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": null,
                 "rank": 1
               }
@@ -20453,7 +20498,7 @@
               {
                 "ticker": "CRL",
                 "theme_size": 3,
-                "rs20": 90,
+                "rs20": 89,
                 "off_high": -9.4,
                 "days": 19,
                 "vars": 12.73,
@@ -20872,7 +20917,7 @@
               },
               {
                 "ticker": "STRL",
-                "lead": 63,
+                "lead": 64,
                 "gap": -0.22,
                 "off_high": -50.4,
                 "days": 2,
@@ -20984,7 +21029,7 @@
             "tickers": [
               {
                 "ticker": "STRL",
-                "lead": 63,
+                "lead": 64,
                 "gap": -0.22,
                 "off_high": -50.4,
                 "days": 2,
@@ -21379,7 +21424,7 @@
               {
                 "ticker": "CEG",
                 "theme_size": 4,
-                "rs20": 91,
+                "rs20": 90,
                 "off_high": -9.8,
                 "days": 6,
                 "vars": -2.57,
@@ -21923,7 +21968,7 @@
               },
               {
                 "ticker": "STRL",
-                "lead": 63,
+                "lead": 64,
                 "gap": 0.05,
                 "off_high": -50.2,
                 "days": 1,
@@ -21992,7 +22037,7 @@
               },
               {
                 "ticker": "POWL",
-                "lead": 41,
+                "lead": 40,
                 "gap": 0.26,
                 "off_high": -43.4,
                 "days": 0,
@@ -22027,7 +22072,7 @@
             "tickers": [
               {
                 "ticker": "STRL",
-                "lead": 63,
+                "lead": 64,
                 "gap": 0.05,
                 "off_high": -50.2,
                 "days": 1,
@@ -23009,7 +23054,7 @@
               },
               {
                 "ticker": "OUST",
-                "lead": 63,
+                "lead": 62,
                 "gap": 0.08,
                 "off_high": -37.5,
                 "days": 1,
@@ -23026,7 +23071,7 @@
                 "short": null,
                 "highlight": "ma_up",
                 "ticker_color": "green",
-                "rank": 8
+                "rank": 10
               }
             ],
             "l1": "EV & Autonomous",
@@ -23135,7 +23180,7 @@
               },
               {
                 "ticker": "STRL",
-                "lead": 63,
+                "lead": 64,
                 "gap": 0.62,
                 "off_high": -49.0,
                 "days": 0,
@@ -23152,7 +23197,7 @@
                 "short": null,
                 "highlight": "ma_split",
                 "ticker_color": "green",
-                "rank": 10
+                "rank": 8
               }
             ],
             "l1": "AI",
@@ -23261,7 +23306,7 @@
               },
               {
                 "ticker": "POWL",
-                "lead": 43,
+                "lead": 42,
                 "gap": 0.56,
                 "off_high": -41.4,
                 "days": 1,
@@ -23381,7 +23426,7 @@
       },
       {
         "name": "Clean Energy",
-        "best_rank": 10,
+        "best_rank": 8,
         "n": 3,
         "leaves": [
           {
@@ -23389,7 +23434,7 @@
             "tickers": [
               {
                 "ticker": "STRL",
-                "lead": 63,
+                "lead": 64,
                 "gap": 0.62,
                 "off_high": -49.0,
                 "days": 0,
@@ -23406,7 +23451,7 @@
                 "short": null,
                 "highlight": "ma_split",
                 "ticker_color": "green",
-                "rank": 10
+                "rank": 8
               },
               {
                 "ticker": "MTZ",
@@ -24043,7 +24088,7 @@
               {
                 "ticker": "FSLY",
                 "theme_size": 19,
-                "rs20": 96,
+                "rs20": 95,
                 "off_high": -10.6,
                 "days": 20,
                 "vars": 5.35,
@@ -24107,7 +24152,7 @@
               {
                 "ticker": "FSLY",
                 "theme_size": 19,
-                "rs20": 96,
+                "rs20": 95,
                 "off_high": -10.6,
                 "days": 20,
                 "vars": 5.35,
@@ -24195,8 +24240,44 @@
         ]
       },
       {
-        "name": "Healthcare",
+        "name": "Education",
         "best_rank": 4,
+        "n": 1,
+        "leaves": [
+          {
+            "name": "Education / EdTech & Online Learning",
+            "tickers": [
+              {
+                "ticker": "DUOL",
+                "theme_size": 4,
+                "rs20": 78,
+                "off_high": -10.4,
+                "days": 4,
+                "vars": 0.53,
+                "vars_20ema": 0.56,
+                "rs": 57.7,
+                "price": 149.92,
+                "dollar_vol": 146295262,
+                "adr_pct": 0.0414,
+                "float": "40.1",
+                "eps": "-91",
+                "sales": "14",
+                "inst": "-1.7",
+                "short": 17.2,
+                "highlight": "tight",
+                "ticker_color": "green",
+                "rank": 4
+              }
+            ],
+            "l1": "Education",
+            "l2": "EdTech & Online Learning",
+            "l3": null
+          }
+        ]
+      },
+      {
+        "name": "Healthcare",
+        "best_rank": 5,
         "n": 1,
         "leaves": [
           {
@@ -24220,47 +24301,11 @@
                 "inst": "+2.9",
                 "short": 6.4,
                 "highlight": "tight",
-                "rank": 4
+                "rank": 5
               }
             ],
             "l1": "Healthcare",
             "l2": "Specialty Pharmaceuticals",
-            "l3": null
-          }
-        ]
-      },
-      {
-        "name": "Education",
-        "best_rank": 5,
-        "n": 1,
-        "leaves": [
-          {
-            "name": "Education / EdTech & Online Learning",
-            "tickers": [
-              {
-                "ticker": "DUOL",
-                "theme_size": 3,
-                "rs20": 78,
-                "off_high": -10.4,
-                "days": 4,
-                "vars": 0.53,
-                "vars_20ema": 0.56,
-                "rs": 57.7,
-                "price": 149.92,
-                "dollar_vol": 146295262,
-                "adr_pct": 0.0414,
-                "float": "40.1",
-                "eps": "-91",
-                "sales": "14",
-                "inst": "-1.7",
-                "short": 17.2,
-                "highlight": "tight",
-                "ticker_color": "green",
-                "rank": 5
-              }
-            ],
-            "l1": "Education",
-            "l2": "EdTech & Online Learning",
             "l3": null
           }
         ]
@@ -24449,7 +24494,7 @@
               },
               {
                 "ticker": "OUST",
-                "lead": 63,
+                "lead": 62,
                 "gap": 0.48,
                 "off_high": -38.0,
                 "days": 0,
@@ -24465,7 +24510,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "ma_up",
-                "rank": 6
+                "rank": 7
               }
             ],
             "l1": "EV & Autonomous",
@@ -24520,7 +24565,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "ma_up",
-                "rank": 7
+                "rank": 6
               }
             ],
             "l1": "AI",
@@ -24568,7 +24613,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "ma_up",
-                "rank": 7
+                "rank": 6
               },
               {
                 "ticker": "SITM",
@@ -24648,7 +24693,7 @@
               },
               {
                 "ticker": "POWL",
-                "lead": 43,
+                "lead": 42,
                 "gap": 0.81,
                 "off_high": -42.3,
                 "days": 0,
@@ -24943,7 +24988,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": 0.05,
                 "off_high": -46.4,
                 "days": 1,
@@ -25406,7 +25451,7 @@
               {
                 "ticker": "IT",
                 "theme_size": 5,
-                "rs20": 91,
+                "rs20": 90,
                 "off_high": -4.3,
                 "days": 9,
                 "vars": 2.28,
@@ -26241,7 +26286,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": 0.09,
                 "off_high": -43.9,
                 "days": 0,
@@ -27747,7 +27792,7 @@
               {
                 "ticker": "BRKR",
                 "theme_size": 5,
-                "rs20": 77,
+                "rs20": 78,
                 "off_high": -9.7,
                 "days": 14,
                 "vars": 4.51,
@@ -27790,7 +27835,7 @@
                 "inst": "+0.8",
                 "short": 23.9,
                 "highlight": "ma_up",
-                "rank": 4
+                "rank": 5
               }
             ],
             "l1": "Biotech",
@@ -27818,7 +27863,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "ma_up",
-                "rank": 5
+                "rank": 6
               }
             ],
             "l1": "Biotech",
@@ -27846,7 +27891,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "ma_up",
-                "rank": 5
+                "rank": 6
               }
             ],
             "l1": "Biotech",
@@ -27886,7 +27931,7 @@
               {
                 "ticker": "BRKR",
                 "theme_size": 5,
-                "rs20": 77,
+                "rs20": 78,
                 "off_high": -9.7,
                 "days": 14,
                 "vars": 4.51,
@@ -27913,7 +27958,7 @@
             "tickers": [
               {
                 "ticker": "CERT",
-                "theme_size": 3,
+                "theme_size": 4,
                 "rs20": 93,
                 "off_high": -9.0,
                 "days": 16,
@@ -27929,7 +27974,7 @@
                 "inst": "+0.1",
                 "short": 23.7,
                 "highlight": "ma_up",
-                "rank": 6
+                "rank": 4
               }
             ],
             "l1": "Healthcare",
@@ -27946,6 +27991,26 @@
           {
             "name": "AI / Drug Discovery",
             "tickers": [
+              {
+                "ticker": "CERT",
+                "theme_size": 4,
+                "rs20": 93,
+                "off_high": -9.0,
+                "days": 16,
+                "vars": 8.38,
+                "vars_20ema": 2.82,
+                "rs": 76.9,
+                "price": 9.27,
+                "dollar_vol": 24844368,
+                "adr_pct": 0.0498,
+                "float": "97.1",
+                "eps": "-318",
+                "sales": "-9",
+                "inst": "+0.1",
+                "short": 23.7,
+                "highlight": "ma_up",
+                "rank": 4
+              },
               {
                 "ticker": "ABSI",
                 "theme_size": 4,
@@ -27964,27 +28029,7 @@
                 "inst": "+0.8",
                 "short": 23.9,
                 "highlight": "ma_up",
-                "rank": 4
-              },
-              {
-                "ticker": "CERT",
-                "theme_size": 3,
-                "rs20": 93,
-                "off_high": -9.0,
-                "days": 16,
-                "vars": 8.38,
-                "vars_20ema": 2.82,
-                "rs": 76.9,
-                "price": 9.27,
-                "dollar_vol": 24844368,
-                "adr_pct": 0.0498,
-                "float": "97.1",
-                "eps": "-318",
-                "sales": "-9",
-                "inst": "+0.1",
-                "short": 23.7,
-                "highlight": "ma_up",
-                "rank": 6
+                "rank": 5
               }
             ],
             "l1": "AI",
@@ -28747,7 +28792,7 @@
                 "inst": "-3.1",
                 "short": 8.2,
                 "highlight": "tight",
-                "rank": 5
+                "rank": 6
               }
             ],
             "l1": "Biotech",
@@ -28803,7 +28848,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "ma_up",
-                "rank": 4
+                "rank": 5
               }
             ],
             "l1": "Biotech",
@@ -28831,7 +28876,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "ma_up",
-                "rank": 4
+                "rank": 5
               }
             ],
             "l1": "Biotech",
@@ -28859,7 +28904,7 @@
                 "inst": "-3.1",
                 "short": 8.2,
                 "highlight": "tight",
-                "rank": 5
+                "rank": 6
               }
             ],
             "l1": "Biotech",
@@ -28926,8 +28971,8 @@
             "tickers": [
               {
                 "ticker": "CERT",
-                "theme_size": 3,
-                "rs20": 95,
+                "theme_size": 4,
+                "rs20": 96,
                 "off_high": 0.0,
                 "days": 15,
                 "vars": 9.28,
@@ -28942,7 +28987,7 @@
                 "inst": "+0.1",
                 "short": 23.7,
                 "highlight": "ma_up",
-                "rank": 7
+                "rank": 3
               }
             ],
             "l1": "Healthcare",
@@ -28952,8 +28997,43 @@
         ]
       },
       {
-        "name": "Retail (Multi-Category)",
+        "name": "AI",
         "best_rank": 3,
+        "n": 1,
+        "leaves": [
+          {
+            "name": "AI / Drug Discovery",
+            "tickers": [
+              {
+                "ticker": "CERT",
+                "theme_size": 4,
+                "rs20": 96,
+                "off_high": 0.0,
+                "days": 15,
+                "vars": 9.28,
+                "vars_20ema": 2.23,
+                "rs": 100.0,
+                "price": 10.07,
+                "dollar_vol": 24129872,
+                "adr_pct": 0.0459,
+                "float": "97.1",
+                "eps": "-318",
+                "sales": "-9",
+                "inst": "+0.1",
+                "short": 23.7,
+                "highlight": "ma_up",
+                "rank": 3
+              }
+            ],
+            "l1": "AI",
+            "l2": "Drug Discovery",
+            "l3": null
+          }
+        ]
+      },
+      {
+        "name": "Retail (Multi-Category)",
+        "best_rank": 4,
         "n": 2,
         "leaves": [
           {
@@ -28977,7 +29057,7 @@
                 "inst": "+14.6",
                 "short": 13.2,
                 "highlight": "tight",
-                "rank": 3
+                "rank": 4
               },
               {
                 "ticker": "AEO",
@@ -28997,7 +29077,7 @@
                 "inst": "-5.9",
                 "short": 11.6,
                 "highlight": "tight",
-                "rank": 6
+                "rank": 7
               }
             ],
             "l1": "Retail (Multi-Category)",
@@ -29008,7 +29088,7 @@
       },
       {
         "name": "Consumer",
-        "best_rank": 3,
+        "best_rank": 4,
         "n": 1,
         "leaves": [
           {
@@ -29032,47 +29112,12 @@
                 "inst": "+14.6",
                 "short": 13.2,
                 "highlight": "tight",
-                "rank": 3
+                "rank": 4
               }
             ],
             "l1": "Consumer",
             "l2": "Apparel & Footwear",
             "l3": "Specialty"
-          }
-        ]
-      },
-      {
-        "name": "AI",
-        "best_rank": 7,
-        "n": 1,
-        "leaves": [
-          {
-            "name": "AI / Drug Discovery",
-            "tickers": [
-              {
-                "ticker": "CERT",
-                "theme_size": 3,
-                "rs20": 95,
-                "off_high": 0.0,
-                "days": 15,
-                "vars": 9.28,
-                "vars_20ema": 2.23,
-                "rs": 100.0,
-                "price": 10.07,
-                "dollar_vol": 24129872,
-                "adr_pct": 0.0459,
-                "float": "97.1",
-                "eps": "-318",
-                "sales": "-9",
-                "inst": "+0.1",
-                "short": 23.7,
-                "highlight": "ma_up",
-                "rank": 7
-              }
-            ],
-            "l1": "AI",
-            "l2": "Drug Discovery",
-            "l3": null
           }
         ]
       },
@@ -30053,7 +30098,7 @@
                 "inst": "-3.1",
                 "short": 8.2,
                 "highlight": "ma_up",
-                "rank": 4
+                "rank": 5
               }
             ],
             "l1": "Biotech",
@@ -30110,7 +30155,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 3
+                "rank": 4
               }
             ],
             "l1": "Biotech",
@@ -30138,7 +30183,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 3
+                "rank": 4
               }
             ],
             "l1": "Biotech",
@@ -30166,7 +30211,7 @@
                 "inst": "-3.1",
                 "short": 8.2,
                 "highlight": "ma_up",
-                "rank": 4
+                "rank": 5
               }
             ],
             "l1": "Biotech",
@@ -30235,7 +30280,7 @@
             "tickers": [
               {
                 "ticker": "CERT",
-                "theme_size": 3,
+                "theme_size": 4,
                 "rs20": 90,
                 "off_high": -1.5,
                 "days": 14,
@@ -30251,7 +30296,7 @@
                 "inst": "+0.1",
                 "short": 23.7,
                 "highlight": "tight",
-                "rank": 5
+                "rank": 3
               }
             ],
             "l1": "Healthcare",
@@ -30262,7 +30307,7 @@
       },
       {
         "name": "AI",
-        "best_rank": 5,
+        "best_rank": 3,
         "n": 1,
         "leaves": [
           {
@@ -30270,7 +30315,7 @@
             "tickers": [
               {
                 "ticker": "CERT",
-                "theme_size": 3,
+                "theme_size": 4,
                 "rs20": 90,
                 "off_high": -1.5,
                 "days": 14,
@@ -30286,7 +30331,7 @@
                 "inst": "+0.1",
                 "short": 23.7,
                 "highlight": "tight",
-                "rank": 5
+                "rank": 3
               }
             ],
             "l1": "AI",
@@ -30460,7 +30505,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": 0.61,
                 "off_high": -54.1,
                 "days": 28,
@@ -30543,7 +30588,7 @@
             "tickers": [
               {
                 "ticker": "DAVE",
-                "lead": 59,
+                "lead": 60,
                 "gap": -0.13,
                 "off_high": -25.9,
                 "days": 10,
@@ -31143,7 +31188,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": 0.09,
                 "off_high": -57.5,
                 "days": 27,
@@ -31580,7 +31625,7 @@
       {
         "name": "Biotech",
         "best_rank": 1,
-        "n": 1,
+        "n": 2,
         "leaves": [
           {
             "name": "Biotech / Oncology / General",
@@ -31639,6 +31684,34 @@
             "l1": "Biotech",
             "l2": "Rare Disease",
             "l3": null
+          },
+          {
+            "name": "Biotech / Drug Discovery Platform",
+            "tickers": [
+              {
+                "ticker": "ABSI",
+                "theme_size": 3,
+                "rs20": 93,
+                "off_high": -10.7,
+                "days": 9,
+                "vars": 4.36,
+                "vars_20ema": 2.82,
+                "rs": 100.0,
+                "price": 10.77,
+                "dollar_vol": 36988854,
+                "adr_pct": 0.0779,
+                "float": "149.1",
+                "eps": "3",
+                "sales": "-20",
+                "inst": "+0.8",
+                "short": 23.9,
+                "highlight": "ma_up",
+                "rank": 3
+              }
+            ],
+            "l1": "Biotech",
+            "l2": "Drug Discovery Platform",
+            "l3": null
           }
         ]
       },
@@ -31676,6 +31749,41 @@
             "l3": "Infrastructure"
           }
         ]
+      },
+      {
+        "name": "AI",
+        "best_rank": 3,
+        "n": 1,
+        "leaves": [
+          {
+            "name": "AI / Drug Discovery",
+            "tickers": [
+              {
+                "ticker": "ABSI",
+                "theme_size": 3,
+                "rs20": 93,
+                "off_high": -10.7,
+                "days": 9,
+                "vars": 4.36,
+                "vars_20ema": 2.82,
+                "rs": 100.0,
+                "price": 10.77,
+                "dollar_vol": 36988854,
+                "adr_pct": 0.0779,
+                "float": "149.1",
+                "eps": "3",
+                "sales": "-20",
+                "inst": "+0.8",
+                "short": 23.9,
+                "highlight": "ma_up",
+                "rank": 3
+              }
+            ],
+            "l1": "AI",
+            "l2": "Drug Discovery",
+            "l3": null
+          }
+        ]
       }
     ],
     "zone_map_long": {
@@ -31696,11 +31804,29 @@
           8.0
         ]
       },
-      "n_candidates": 2,
+      "n_candidates": 3,
       "n_floor_dropped": 0,
       "n_no_weekly": 1,
       "n_no_daily": 0,
       "tickers": [
+        {
+          "ticker": "ABSI",
+          "d_daily": 1.57,
+          "d_weekly": 3.03,
+          "zone_daily": "band",
+          "zone_weekly": "normal",
+          "state": "buy_area",
+          "vars": 4.36,
+          "rs": 100.0,
+          "tight": false,
+          "tight_len": null,
+          "highlight": "ma_up",
+          "ticker_color": null,
+          "leaves": [
+            "AI / Drug Discovery",
+            "Biotech / Drug Discovery Platform"
+          ]
+        },
         {
           "ticker": "CORT",
           "d_daily": 0.14,
@@ -31735,7 +31861,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": -0.05,
                 "off_high": -56.9,
                 "days": 26,
@@ -33262,7 +33388,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": -0.04,
                 "off_high": -56.6,
                 "days": 24,
@@ -33806,7 +33932,7 @@
               {
                 "ticker": "NTAP",
                 "theme_size": 44,
-                "rs20": 86,
+                "rs20": 85,
                 "off_high": -3.8,
                 "days": 13,
                 "vars": 9.02,
@@ -33841,7 +33967,7 @@
               {
                 "ticker": "CORT",
                 "theme_size": 3,
-                "rs20": 71,
+                "rs20": 70,
                 "off_high": -8.1,
                 "days": 4,
                 "vars": 10.51,
@@ -33869,7 +33995,7 @@
               {
                 "ticker": "CORT",
                 "theme_size": 3,
-                "rs20": 71,
+                "rs20": 70,
                 "off_high": -8.1,
                 "days": 4,
                 "vars": 10.51,
@@ -34459,7 +34585,7 @@
       {
         "name": "AI",
         "best_rank": 1,
-        "n": 2,
+        "n": 3,
         "leaves": [
           {
             "name": "AI / Data Center / Cloud & Hyperscalers",
@@ -34508,6 +34634,34 @@
             "l1": "AI",
             "l2": "Data Center",
             "l3": "Cloud & Hyperscalers"
+          },
+          {
+            "name": "AI / Drug Discovery",
+            "tickers": [
+              {
+                "ticker": "CERT",
+                "theme_size": 3,
+                "rs20": 87,
+                "off_high": -2.6,
+                "days": 8,
+                "vars": 2.06,
+                "vars_20ema": -1.45,
+                "rs": 100.0,
+                "price": 8.89,
+                "dollar_vol": 19171339,
+                "adr_pct": 0.0407,
+                "float": "97.1",
+                "eps": "-318",
+                "sales": "-9",
+                "inst": "+0.1",
+                "short": 23.7,
+                "highlight": "ma_up",
+                "rank": 4
+              }
+            ],
+            "l1": "AI",
+            "l2": "Drug Discovery",
+            "l3": null
           }
         ]
       },
@@ -34549,7 +34703,7 @@
       {
         "name": "Healthcare",
         "best_rank": 3,
-        "n": 1,
+        "n": 2,
         "leaves": [
           {
             "name": "Healthcare / Diagnostics & Labs",
@@ -34578,6 +34732,34 @@
             "l1": "Healthcare",
             "l2": "Diagnostics & Labs",
             "l3": null
+          },
+          {
+            "name": "Healthcare / CRO & Clinical Services",
+            "tickers": [
+              {
+                "ticker": "CERT",
+                "theme_size": 3,
+                "rs20": 87,
+                "off_high": -2.6,
+                "days": 8,
+                "vars": 2.06,
+                "vars_20ema": -1.45,
+                "rs": 100.0,
+                "price": 8.89,
+                "dollar_vol": 19171339,
+                "adr_pct": 0.0407,
+                "float": "97.1",
+                "eps": "-318",
+                "sales": "-9",
+                "inst": "+0.1",
+                "short": 23.7,
+                "highlight": "ma_up",
+                "rank": 4
+              }
+            ],
+            "l1": "Healthcare",
+            "l2": "CRO & Clinical Services",
+            "l3": null
           }
         ]
       }
@@ -34600,7 +34782,7 @@
           8.0
         ]
       },
-      "n_candidates": 3,
+      "n_candidates": 4,
       "n_floor_dropped": 0,
       "n_no_weekly": 0,
       "n_no_daily": 0,
@@ -34621,6 +34803,24 @@
           "leaves": [
             "Biotech / Immunology",
             "Healthcare / Diagnostics & Labs"
+          ]
+        },
+        {
+          "ticker": "CERT",
+          "d_daily": 1.61,
+          "d_weekly": 3.69,
+          "zone_daily": "band",
+          "zone_weekly": "normal",
+          "state": "buy_area",
+          "vars": 2.06,
+          "rs": 100.0,
+          "tight": false,
+          "tight_len": null,
+          "highlight": "ma_up",
+          "ticker_color": null,
+          "leaves": [
+            "AI / Drug Discovery",
+            "Healthcare / CRO & Clinical Services"
           ]
         },
         {
@@ -34709,7 +34909,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": 0.17,
                 "off_high": -56.8,
                 "days": 22,
@@ -34868,7 +35068,7 @@
             "tickers": [
               {
                 "ticker": "DAVE",
-                "lead": 59,
+                "lead": 60,
                 "gap": -0.1,
                 "off_high": -28.8,
                 "days": 4,
@@ -35221,7 +35421,7 @@
               {
                 "ticker": "FSLY",
                 "theme_size": 46,
-                "rs20": 97,
+                "rs20": 96,
                 "off_high": -14.8,
                 "days": 8,
                 "vars": 1.84,
@@ -35277,7 +35477,7 @@
               {
                 "ticker": "FSLY",
                 "theme_size": 46,
-                "rs20": 97,
+                "rs20": 96,
                 "off_high": -14.8,
                 "days": 8,
                 "vars": 1.84,
@@ -35494,7 +35694,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": 0.61,
                 "off_high": -54.2,
                 "days": 21,
@@ -36227,7 +36427,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 87,
+                "lead": 86,
                 "gap": 0.67,
                 "off_high": -42.8,
                 "days": 59,
@@ -36275,7 +36475,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": 0.46,
                 "off_high": -53.5,
                 "days": 20,
@@ -36830,7 +37030,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 87,
+                "lead": 86,
                 "gap": 0.15,
                 "off_high": -43.9,
                 "days": 58,
@@ -36921,7 +37121,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": -0.17,
                 "off_high": -55.0,
                 "days": 19,
@@ -37031,8 +37231,43 @@
         ]
       },
       {
-        "name": "Cybersecurity",
+        "name": "Fintech & Crypto",
         "best_rank": 6,
+        "n": 1,
+        "leaves": [
+          {
+            "name": "Fintech & Crypto / Consumer Finance",
+            "tickers": [
+              {
+                "ticker": "DAVE",
+                "lead": 60,
+                "gap": -0.01,
+                "off_high": -26.3,
+                "days": 1,
+                "vars": -2.75,
+                "vars_20ema": -0.71,
+                "rs": 23.1,
+                "price": 337.82,
+                "dollar_vol": 119317153,
+                "adr_pct": 0.059,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": null,
+                "rank": 6
+              }
+            ],
+            "l1": "Fintech & Crypto",
+            "l2": "Consumer Finance",
+            "l3": null
+          }
+        ]
+      },
+      {
+        "name": "Cybersecurity",
+        "best_rank": 7,
         "n": 1,
         "leaves": [
           {
@@ -37057,7 +37292,7 @@
                 "short": 5.7,
                 "highlight": "tight",
                 "ticker_color": "green",
-                "rank": 6
+                "rank": 7
               }
             ],
             "l1": "Cybersecurity",
@@ -37068,7 +37303,7 @@
       },
       {
         "name": "EV & Autonomous",
-        "best_rank": 6,
+        "best_rank": 7,
         "n": 1,
         "leaves": [
           {
@@ -37093,46 +37328,11 @@
                 "short": 5.7,
                 "highlight": "tight",
                 "ticker_color": "green",
-                "rank": 6
+                "rank": 7
               }
             ],
             "l1": "EV & Autonomous",
             "l2": "ADAS & LiDAR",
-            "l3": null
-          }
-        ]
-      },
-      {
-        "name": "Fintech & Crypto",
-        "best_rank": 7,
-        "n": 1,
-        "leaves": [
-          {
-            "name": "Fintech & Crypto / Consumer Finance",
-            "tickers": [
-              {
-                "ticker": "DAVE",
-                "lead": 59,
-                "gap": -0.01,
-                "off_high": -26.3,
-                "days": 1,
-                "vars": -2.75,
-                "vars_20ema": -0.71,
-                "rs": 23.1,
-                "price": 337.82,
-                "dollar_vol": 119317153,
-                "adr_pct": 0.059,
-                "float": null,
-                "eps": null,
-                "sales": null,
-                "inst": null,
-                "short": null,
-                "highlight": null,
-                "rank": 7
-              }
-            ],
-            "l1": "Fintech & Crypto",
-            "l2": "Consumer Finance",
             "l3": null
           }
         ]
@@ -37352,7 +37552,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": 0.75,
                 "off_high": -46.9,
                 "days": 18,
@@ -38336,7 +38536,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": 0.67,
                 "off_high": -45.2,
                 "days": 17,
@@ -41410,7 +41610,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": 0.05,
                 "off_high": -53.8,
                 "days": 12,
@@ -41828,7 +42028,7 @@
             "tickers": [
               {
                 "ticker": "OUST",
-                "lead": 63,
+                "lead": 62,
                 "gap": 0.19,
                 "off_high": -43.2,
                 "days": 15,
@@ -41997,7 +42197,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": -0.18,
                 "off_high": -48.2,
                 "days": 11,
@@ -42627,7 +42827,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": 0.33,
                 "off_high": -52.3,
                 "days": 11,
@@ -43105,7 +43305,7 @@
             "tickers": [
               {
                 "ticker": "OUST",
-                "lead": 63,
+                "lead": 62,
                 "gap": 0.27,
                 "off_high": -41.2,
                 "days": 14,
@@ -43275,7 +43475,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": 1.44,
                 "off_high": -45.1,
                 "days": 10,
@@ -47591,7 +47791,7 @@
               {
                 "ticker": "HOOD",
                 "theme_size": 12,
-                "rs20": 81,
+                "rs20": 80,
                 "off_high": -13.8,
                 "days": 9,
                 "vars": -2.09,
@@ -47633,7 +47833,7 @@
                 "vars_20ema": -8.08,
                 "rs": 69.2,
                 "price": 35.79,
-                "dollar_vol": 99753111,
+                "dollar_vol": 99753110,
                 "adr_pct": 0.042,
                 "float": null,
                 "eps": null,
@@ -47682,7 +47882,7 @@
       {
         "name": "Biotech",
         "best_rank": 3,
-        "n": 6,
+        "n": 7,
         "leaves": [
           {
             "name": "Biotech / Oncology / General",
@@ -47874,6 +48074,34 @@
             "l3": null
           },
           {
+            "name": "Biotech / Genomics & Diagnostics Platforms",
+            "tickers": [
+              {
+                "ticker": "TEM",
+                "theme_size": 3,
+                "rs20": 96,
+                "off_high": -14.7,
+                "days": 17,
+                "vars": -2.38,
+                "vars_20ema": -6.66,
+                "rs": 69.2,
+                "price": 62.27,
+                "dollar_vol": 475723675,
+                "adr_pct": 0.0753,
+                "float": "109.4",
+                "eps": "82",
+                "sales": "23",
+                "inst": "+2.6",
+                "short": 21.8,
+                "highlight": "tight",
+                "rank": 10
+              }
+            ],
+            "l1": "Biotech",
+            "l2": "Genomics & Diagnostics Platforms",
+            "l3": null
+          },
+          {
             "name": "Biotech / Ophthalmology",
             "tickers": [
               {
@@ -47894,7 +48122,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 10
+                "rank": 11
               }
             ],
             "l1": "Biotech",
@@ -47922,7 +48150,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 10
+                "rank": 11
               }
             ],
             "l1": "Biotech",
@@ -47997,7 +48225,7 @@
       {
         "name": "AI",
         "best_rank": 9,
-        "n": 1,
+        "n": 2,
         "leaves": [
           {
             "name": "AI / Drug Discovery",
@@ -48027,6 +48255,34 @@
             "l1": "AI",
             "l2": "Drug Discovery",
             "l3": null
+          },
+          {
+            "name": "AI / Software & Analytics",
+            "tickers": [
+              {
+                "ticker": "TEM",
+                "theme_size": 3,
+                "rs20": 96,
+                "off_high": -14.7,
+                "days": 17,
+                "vars": -2.38,
+                "vars_20ema": -6.66,
+                "rs": 69.2,
+                "price": 62.27,
+                "dollar_vol": 475723675,
+                "adr_pct": 0.0753,
+                "float": "109.4",
+                "eps": "82",
+                "sales": "23",
+                "inst": "+2.6",
+                "short": 21.8,
+                "highlight": "tight",
+                "rank": 10
+              }
+            ],
+            "l1": "AI",
+            "l2": "Software & Analytics",
+            "l3": null
           }
         ]
       }
@@ -48049,7 +48305,7 @@
           8.0
         ]
       },
-      "n_candidates": 10,
+      "n_candidates": 11,
       "n_floor_dropped": 0,
       "n_no_weekly": 0,
       "n_no_daily": 0,
@@ -48209,6 +48465,24 @@
           "ticker_color": "green",
           "leaves": [
             "Metals & Mining / Diversified"
+          ]
+        },
+        {
+          "ticker": "TEM",
+          "d_daily": 0.36,
+          "d_weekly": 1.3,
+          "zone_daily": "band",
+          "zone_weekly": "normal",
+          "state": "buy_area",
+          "vars": -2.38,
+          "rs": 69.2,
+          "tight": true,
+          "tight_len": 3,
+          "highlight": "tight",
+          "ticker_color": null,
+          "leaves": [
+            "AI / Software & Analytics",
+            "Biotech / Genomics & Diagnostics Platforms"
           ]
         },
         {
@@ -48700,7 +48974,7 @@
               {
                 "ticker": "HOOD",
                 "theme_size": 15,
-                "rs20": 83,
+                "rs20": 84,
                 "off_high": -12.7,
                 "days": 8,
                 "vars": -3.65,
@@ -48818,7 +49092,7 @@
             "tickers": [
               {
                 "ticker": "HTFL",
-                "theme_size": 6,
+                "theme_size": 7,
                 "rs20": 99,
                 "off_high": -1.6,
                 "days": 20,
@@ -48838,7 +49112,7 @@
               },
               {
                 "ticker": "TEM",
-                "theme_size": 6,
+                "theme_size": 7,
                 "rs20": 94,
                 "off_high": -13.6,
                 "days": 16,
@@ -48855,7 +49129,7 @@
                 "short": 21.8,
                 "highlight": "ma_up",
                 "ticker_color": "green",
-                "rank": 6
+                "rank": 5
               }
             ],
             "l1": "AI",
@@ -48902,7 +49176,7 @@
             "tickers": [
               {
                 "ticker": "HTFL",
-                "theme_size": 6,
+                "theme_size": 7,
                 "rs20": 99,
                 "off_high": -1.6,
                 "days": 20,
@@ -48962,69 +49236,11 @@
         "n": 9,
         "leaves": [
           {
-            "name": "Biotech / Oncology / General",
-            "tickers": [
-              {
-                "ticker": "KURA",
-                "theme_size": 6,
-                "rs20": 95,
-                "off_high": -9.0,
-                "days": 14,
-                "vars": -2.44,
-                "vars_20ema": -4.39,
-                "rs": 88.5,
-                "price": 12.65,
-                "dollar_vol": 26693687,
-                "adr_pct": 0.058,
-                "float": null,
-                "eps": null,
-                "sales": null,
-                "inst": null,
-                "short": null,
-                "highlight": "ma_up",
-                "ticker_color": "green",
-                "rank": 5
-              }
-            ],
-            "l1": "Biotech",
-            "l2": "Oncology",
-            "l3": "General"
-          },
-          {
-            "name": "Biotech / Oncology / Precision",
-            "tickers": [
-              {
-                "ticker": "KURA",
-                "theme_size": 6,
-                "rs20": 95,
-                "off_high": -9.0,
-                "days": 14,
-                "vars": -2.44,
-                "vars_20ema": -4.39,
-                "rs": 88.5,
-                "price": 12.65,
-                "dollar_vol": 26693687,
-                "adr_pct": 0.058,
-                "float": null,
-                "eps": null,
-                "sales": null,
-                "inst": null,
-                "short": null,
-                "highlight": "ma_up",
-                "ticker_color": "green",
-                "rank": 5
-              }
-            ],
-            "l1": "Biotech",
-            "l2": "Oncology",
-            "l3": "Precision"
-          },
-          {
             "name": "Biotech / Genomics & Diagnostics Platforms",
             "tickers": [
               {
                 "ticker": "TEM",
-                "theme_size": 6,
+                "theme_size": 7,
                 "rs20": 94,
                 "off_high": -13.6,
                 "days": 16,
@@ -49041,7 +49257,7 @@
                 "short": 21.8,
                 "highlight": "ma_up",
                 "ticker_color": "green",
-                "rank": 6
+                "rank": 5
               },
               {
                 "ticker": "CAI",
@@ -49091,6 +49307,64 @@
             "l3": null
           },
           {
+            "name": "Biotech / Oncology / General",
+            "tickers": [
+              {
+                "ticker": "KURA",
+                "theme_size": 6,
+                "rs20": 95,
+                "off_high": -9.0,
+                "days": 14,
+                "vars": -2.44,
+                "vars_20ema": -4.39,
+                "rs": 88.5,
+                "price": 12.65,
+                "dollar_vol": 26693687,
+                "adr_pct": 0.058,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": "ma_up",
+                "ticker_color": "green",
+                "rank": 6
+              }
+            ],
+            "l1": "Biotech",
+            "l2": "Oncology",
+            "l3": "General"
+          },
+          {
+            "name": "Biotech / Oncology / Precision",
+            "tickers": [
+              {
+                "ticker": "KURA",
+                "theme_size": 6,
+                "rs20": 95,
+                "off_high": -9.0,
+                "days": 14,
+                "vars": -2.44,
+                "vars_20ema": -4.39,
+                "rs": 88.5,
+                "price": 12.65,
+                "dollar_vol": 26693687,
+                "adr_pct": 0.058,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": "ma_up",
+                "ticker_color": "green",
+                "rank": 6
+              }
+            ],
+            "l1": "Biotech",
+            "l2": "Oncology",
+            "l3": "Precision"
+          },
+          {
             "name": "Biotech / Neuroscience",
             "tickers": [
               {
@@ -49125,11 +49399,11 @@
                 "price": 13.51,
                 "dollar_vol": 36748517,
                 "adr_pct": 0.0567,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": "ma_up",
                 "rank": 13
               },
@@ -49249,11 +49523,11 @@
                 "price": 13.51,
                 "dollar_vol": 36748517,
                 "adr_pct": 0.0567,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": "ma_up",
                 "rank": 13
               }
@@ -50305,7 +50579,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": 0.01,
                 "off_high": -46.8,
                 "days": 4,
@@ -50759,7 +51033,7 @@
             "tickers": [
               {
                 "ticker": "TEM",
-                "theme_size": 5,
+                "theme_size": 6,
                 "rs20": 96,
                 "off_high": -12.2,
                 "days": 15,
@@ -50822,7 +51096,7 @@
             "tickers": [
               {
                 "ticker": "TEM",
-                "theme_size": 5,
+                "theme_size": 6,
                 "rs20": 96,
                 "off_high": -12.2,
                 "days": 15,
@@ -50936,11 +51210,11 @@
                 "price": 13.73,
                 "dollar_vol": 37111016,
                 "adr_pct": 0.0571,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": "ma_up",
                 "rank": 6
               }
@@ -50964,11 +51238,11 @@
                 "price": 13.73,
                 "dollar_vol": 37111016,
                 "adr_pct": 0.0571,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": "ma_up",
                 "rank": 6
               }
@@ -51429,7 +51703,7 @@
               },
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": -0.23,
                 "off_high": -51.5,
                 "days": 4,
@@ -51510,7 +51784,7 @@
               },
               {
                 "ticker": "COHR",
-                "lead": 57,
+                "lead": 58,
                 "gap": 0.11,
                 "off_high": -32.9,
                 "days": 7,
@@ -51526,7 +51800,7 @@
                 "inst": "-0.6",
                 "short": 6.3,
                 "highlight": null,
-                "rank": 21
+                "rank": 19
               },
               {
                 "ticker": "POET",
@@ -51602,7 +51876,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 19
+                "rank": 20
               },
               {
                 "ticker": "AEIS",
@@ -51614,7 +51888,7 @@
                 "vars_20ema": -12.68,
                 "rs": 23.1,
                 "price": 286.94,
-                "dollar_vol": 193553196,
+                "dollar_vol": 193553194,
                 "adr_pct": 0.0544,
                 "float": null,
                 "eps": null,
@@ -51663,7 +51937,7 @@
                 "vars_20ema": -12.68,
                 "rs": 23.1,
                 "price": 286.94,
-                "dollar_vol": 193553196,
+                "dollar_vol": 193553194,
                 "adr_pct": 0.0544,
                 "float": null,
                 "eps": null,
@@ -51881,7 +52155,7 @@
                 "vars_20ema": -12.68,
                 "rs": 23.1,
                 "price": 286.94,
-                "dollar_vol": 193553196,
+                "dollar_vol": 193553194,
                 "adr_pct": 0.0544,
                 "float": null,
                 "eps": null,
@@ -51987,7 +52261,7 @@
                 "vars_20ema": -13.43,
                 "rs": 50.0,
                 "price": 15.77,
-                "dollar_vol": 44576338,
+                "dollar_vol": 44576337,
                 "adr_pct": 0.0474,
                 "float": null,
                 "eps": null,
@@ -52007,7 +52281,7 @@
       },
       {
         "name": "Clean Energy",
-        "best_rank": 20,
+        "best_rank": 21,
         "n": 1,
         "leaves": [
           {
@@ -52032,7 +52306,7 @@
                 "short": null,
                 "highlight": null,
                 "ticker_color": "green",
-                "rank": 20
+                "rank": 21
               }
             ],
             "l1": "Clean Energy",
@@ -52121,7 +52395,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": 0.28,
                 "off_high": -42.3,
                 "days": 3,
@@ -52822,7 +53096,7 @@
               {
                 "ticker": "SRPT",
                 "theme_size": 9,
-                "rs20": 92,
+                "rs20": 93,
                 "off_high": -9.5,
                 "days": 15,
                 "vars": -11.87,
@@ -52850,7 +53124,7 @@
               {
                 "ticker": "SRPT",
                 "theme_size": 9,
-                "rs20": 92,
+                "rs20": 93,
                 "off_high": -9.5,
                 "days": 15,
                 "vars": -11.87,
@@ -53629,7 +53903,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": -0.08,
                 "off_high": -45.6,
                 "days": 2,
@@ -54914,7 +55188,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": 0.1,
                 "off_high": -42.9,
                 "days": 1,
@@ -56207,7 +56481,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": 0.39,
                 "off_high": -44.2,
                 "days": 0,
@@ -56551,7 +56825,7 @@
               {
                 "ticker": "MNDY",
                 "theme_size": 6,
-                "rs20": 79,
+                "rs20": 78,
                 "off_high": -3.1,
                 "days": 20,
                 "vars": -6.36,
@@ -56703,11 +56977,11 @@
                 "price": 14.2,
                 "dollar_vol": 36331866,
                 "adr_pct": 0.06,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": "tight",
                 "rank": 6
               }
@@ -56731,11 +57005,11 @@
                 "price": 14.2,
                 "dollar_vol": 36331866,
                 "adr_pct": 0.06,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": "tight",
                 "rank": 6
               }
@@ -57097,7 +57371,7 @@
               },
               {
                 "ticker": "AAOI",
-                "lead": 80,
+                "lead": 79,
                 "gap": 0.39,
                 "off_high": -46.6,
                 "days": 0,
@@ -57138,7 +57412,7 @@
               },
               {
                 "ticker": "COHR",
-                "lead": 57,
+                "lead": 58,
                 "gap": -0.22,
                 "off_high": -34.2,
                 "days": 3,
@@ -57154,7 +57428,7 @@
                 "inst": "-0.6",
                 "short": 6.3,
                 "highlight": null,
-                "rank": 11
+                "rank": 10
               },
               {
                 "ticker": "POET",
@@ -57291,7 +57565,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 10
+                "rank": 11
               }
             ],
             "l1": "AI",
@@ -58203,11 +58477,11 @@
                 "price": 13.33,
                 "dollar_vol": 36042890,
                 "adr_pct": 0.0578,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": "tight",
                 "rank": 9
               }
@@ -58231,11 +58505,11 @@
                 "price": 13.33,
                 "dollar_vol": 36042890,
                 "adr_pct": 0.0578,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": "tight",
                 "rank": 9
               }
@@ -58507,7 +58781,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 82,
+                "lead": 81,
                 "gap": 0.18,
                 "off_high": -44.8,
                 "days": 1,
@@ -58859,7 +59133,7 @@
             "tickers": [
               {
                 "ticker": "IONQ",
-                "lead": 40,
+                "lead": 41,
                 "gap": 0.44,
                 "off_high": -43.6,
                 "days": 0,
@@ -59332,7 +59606,7 @@
               {
                 "ticker": "CMPS",
                 "theme_size": 4,
-                "rs20": 82,
+                "rs20": 81,
                 "off_high": -10.3,
                 "days": 11,
                 "vars": 1.82,
@@ -59341,11 +59615,11 @@
                 "price": 13.82,
                 "dollar_vol": 36698150,
                 "adr_pct": 0.0591,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": "tight",
                 "rank": 5
               }
@@ -59360,7 +59634,7 @@
               {
                 "ticker": "CMPS",
                 "theme_size": 4,
-                "rs20": 82,
+                "rs20": 81,
                 "off_high": -10.3,
                 "days": 11,
                 "vars": 1.82,
@@ -59369,11 +59643,11 @@
                 "price": 13.82,
                 "dollar_vol": 36698150,
                 "adr_pct": 0.0591,
-                "float": "139.4",
-                "eps": "78",
+                "float": null,
+                "eps": null,
                 "sales": null,
-                "inst": "+7.6",
-                "short": 11.8,
+                "inst": null,
+                "short": null,
                 "highlight": "tight",
                 "rank": 5
               }
@@ -59644,7 +59918,7 @@
             "tickers": [
               {
                 "ticker": "AAOI",
-                "lead": 82,
+                "lead": 81,
                 "gap": 0.64,
                 "off_high": -47.7,
                 "days": 0,
@@ -59725,7 +59999,7 @@
               },
               {
                 "ticker": "COHR",
-                "lead": 57,
+                "lead": 58,
                 "gap": -0.13,
                 "off_high": -34.7,
                 "days": 1,
@@ -59741,7 +60015,7 @@
                 "inst": "-0.6",
                 "short": 6.3,
                 "highlight": "ma_split",
-                "rank": 20
+                "rank": 18
               },
               {
                 "ticker": "POET",
@@ -59810,7 +60084,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "ma_split",
-                "rank": 19
+                "rank": 20
               },
               {
                 "ticker": "AEIS",
@@ -59822,7 +60096,7 @@
                 "vars_20ema": -11.1,
                 "rs": 23.1,
                 "price": 294.05,
-                "dollar_vol": 217849847,
+                "dollar_vol": 217849846,
                 "adr_pct": 0.0615,
                 "float": null,
                 "eps": null,
@@ -59966,7 +60240,7 @@
                 "vars_20ema": -11.1,
                 "rs": 23.1,
                 "price": 294.05,
-                "dollar_vol": 217849847,
+                "dollar_vol": 217849846,
                 "adr_pct": 0.0615,
                 "float": null,
                 "eps": null,
@@ -60127,7 +60401,7 @@
                 "vars_20ema": -11.1,
                 "rs": 23.1,
                 "price": 294.05,
-                "dollar_vol": 217849847,
+                "dollar_vol": 217849846,
                 "adr_pct": 0.0615,
                 "float": null,
                 "eps": null,
@@ -60217,7 +60491,7 @@
             "tickers": [
               {
                 "ticker": "OUST",
-                "lead": 63,
+                "lead": 62,
                 "gap": 0.13,
                 "off_high": -37.2,
                 "days": 1,
@@ -60295,7 +60569,7 @@
                 "vars_20ema": -11.49,
                 "rs": 38.5,
                 "price": 15.8,
-                "dollar_vol": 47168710,
+                "dollar_vol": 47168711,
                 "adr_pct": 0.0508,
                 "float": null,
                 "eps": null,
@@ -60314,7 +60588,7 @@
       },
       {
         "name": "Telecom",
-        "best_rank": 18,
+        "best_rank": 19,
         "n": 1,
         "leaves": [
           {
@@ -60338,7 +60612,7 @@
                 "inst": "-5.5",
                 "short": 18.8,
                 "highlight": null,
-                "rank": 18
+                "rank": 19
               }
             ],
             "l1": "Telecom",
@@ -60366,7 +60640,7 @@
                 "inst": "-5.5",
                 "short": 18.8,
                 "highlight": null,
-                "rank": 18
+                "rank": 19
               }
             ],
             "l1": "Telecom",
@@ -60886,43 +61160,8 @@
     },
     "long": [
       {
-        "name": "Biotech",
-        "best_rank": 1,
-        "n": 1,
-        "leaves": [
-          {
-            "name": "Biotech / Cell & Gene Therapy",
-            "tickers": [
-              {
-                "ticker": "TSHA",
-                "theme_size": 10,
-                "rs20": 75,
-                "off_high": -11.9,
-                "days": 11,
-                "vars": -6.24,
-                "vars_20ema": -5.39,
-                "rs": 88.5,
-                "price": 6.43,
-                "dollar_vol": 16458705,
-                "adr_pct": 0.063,
-                "float": "274.6",
-                "eps": "-4",
-                "sales": null,
-                "inst": "+4.9",
-                "short": 20.1,
-                "highlight": "ma_up",
-                "rank": 1
-              }
-            ],
-            "l1": "Biotech",
-            "l2": "Cell & Gene Therapy",
-            "l3": null
-          }
-        ]
-      },
-      {
         "name": "Software & Internet",
-        "best_rank": 2,
+        "best_rank": 1,
         "n": 7,
         "leaves": [
           {
@@ -60946,7 +61185,7 @@
                 "inst": "-3.2",
                 "short": 3.5,
                 "highlight": "tight",
-                "rank": 2
+                "rank": 1
               }
             ],
             "l1": "Software & Internet",
@@ -60974,7 +61213,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 3
+                "rank": 2
               },
               {
                 "ticker": "MNDY",
@@ -61055,7 +61294,7 @@
                 "vars_20ema": -14.13,
                 "rs": 100.0,
                 "price": 60.61,
-                "dollar_vol": 528463117,
+                "dollar_vol": 528463122,
                 "adr_pct": 0.0479,
                 "float": "444.9",
                 "eps": "148",
@@ -61123,7 +61362,7 @@
       },
       {
         "name": "AI",
-        "best_rank": 2,
+        "best_rank": 1,
         "n": 2,
         "leaves": [
           {
@@ -61147,7 +61386,7 @@
                 "inst": "-3.2",
                 "short": 3.5,
                 "highlight": "tight",
-                "rank": 2
+                "rank": 1
               },
               {
                 "ticker": "NOW",
@@ -61167,11 +61406,46 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 3
+                "rank": 2
               }
             ],
             "l1": "AI",
             "l2": "Software & Analytics",
+            "l3": null
+          }
+        ]
+      },
+      {
+        "name": "Biotech",
+        "best_rank": 3,
+        "n": 1,
+        "leaves": [
+          {
+            "name": "Biotech / Cell & Gene Therapy",
+            "tickers": [
+              {
+                "ticker": "TSHA",
+                "theme_size": 9,
+                "rs20": 75,
+                "off_high": -11.9,
+                "days": 11,
+                "vars": -6.24,
+                "vars_20ema": -5.39,
+                "rs": 88.5,
+                "price": 6.43,
+                "dollar_vol": 16458705,
+                "adr_pct": 0.063,
+                "float": "274.6",
+                "eps": "-4",
+                "sales": null,
+                "inst": "+4.9",
+                "short": 20.1,
+                "highlight": "ma_up",
+                "rank": 3
+              }
+            ],
+            "l1": "Biotech",
+            "l2": "Cell & Gene Therapy",
             "l3": null
           }
         ]
@@ -61672,7 +61946,7 @@
               },
               {
                 "ticker": "COHR",
-                "lead": 57,
+                "lead": 58,
                 "gap": 0.24,
                 "off_high": -30.4,
                 "days": 0,
@@ -61688,7 +61962,7 @@
                 "inst": "-0.6",
                 "short": 6.3,
                 "highlight": "ma_split",
-                "rank": 14
+                "rank": 12
               },
               {
                 "ticker": "POET",
@@ -62002,7 +62276,7 @@
             "tickers": [
               {
                 "ticker": "OUST",
-                "lead": 63,
+                "lead": 62,
                 "gap": 0.82,
                 "off_high": -32.6,
                 "days": 0,
@@ -62029,7 +62303,7 @@
       },
       {
         "name": "Telecom",
-        "best_rank": 12,
+        "best_rank": 13,
         "n": 2,
         "leaves": [
           {
@@ -62054,7 +62328,7 @@
                 "short": 18.8,
                 "highlight": null,
                 "ticker_color": "green",
-                "rank": 12
+                "rank": 13
               }
             ],
             "l1": "Telecom",
@@ -62083,7 +62357,7 @@
                 "short": 18.8,
                 "highlight": null,
                 "ticker_color": "green",
-                "rank": 12
+                "rank": 13
               }
             ],
             "l1": "Telecom",
@@ -62122,7 +62396,7 @@
       },
       {
         "name": "Clean Energy",
-        "best_rank": 13,
+        "best_rank": 14,
         "n": 3,
         "leaves": [
           {
@@ -62146,7 +62420,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "ma_split",
-                "rank": 13
+                "rank": 14
               }
             ],
             "l1": "Clean Energy",
@@ -62909,7 +63183,7 @@
                 "vars_20ema": -14.22,
                 "rs": 88.5,
                 "price": 57.48,
-                "dollar_vol": 518903698,
+                "dollar_vol": 518903701,
                 "adr_pct": 0.0468,
                 "float": "444.9",
                 "eps": "148",
@@ -63334,7 +63608,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 87,
+                "lead": 86,
                 "gap": 0.13,
                 "off_high": -33.3,
                 "days": 35,
@@ -63459,7 +63733,7 @@
                 "vars_20ema": -0.66,
                 "rs": 38.5,
                 "price": 533.93,
-                "dollar_vol": 4086695293,
+                "dollar_vol": 4086695246,
                 "adr_pct": 0.0538,
                 "float": null,
                 "eps": null,
@@ -64452,7 +64726,7 @@
                 "vars_20ema": -10.5,
                 "rs": 100.0,
                 "price": 348.32,
-                "dollar_vol": 220851466,
+                "dollar_vol": 220851465,
                 "adr_pct": 0.0585,
                 "float": null,
                 "eps": null,
@@ -64480,7 +64754,7 @@
                 "vars_20ema": -10.5,
                 "rs": 100.0,
                 "price": 348.32,
-                "dollar_vol": 220851466,
+                "dollar_vol": 220851465,
                 "adr_pct": 0.0585,
                 "float": null,
                 "eps": null,
@@ -64571,7 +64845,7 @@
                 "vars_20ema": -10.5,
                 "rs": 100.0,
                 "price": 348.32,
-                "dollar_vol": 220851466,
+                "dollar_vol": 220851465,
                 "adr_pct": 0.0585,
                 "float": null,
                 "eps": null,
@@ -64942,7 +65216,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 87,
+                "lead": 86,
                 "gap": -0.17,
                 "off_high": -34.9,
                 "days": 34,
@@ -65336,7 +65610,7 @@
                 "vars_20ema": -10.1,
                 "rs": 26.9,
                 "price": 15.75,
-                "dollar_vol": 48083718,
+                "dollar_vol": 48083719,
                 "adr_pct": 0.0517,
                 "float": null,
                 "eps": null,
@@ -66078,7 +66352,7 @@
       {
         "name": "Software & Internet",
         "best_rank": 1,
-        "n": 5,
+        "n": 4,
         "leaves": [
           {
             "name": "Software & Internet / SaaS & Vertical",
@@ -66103,27 +66377,6 @@
                 "highlight": "tight",
                 "ticker_color": "green",
                 "rank": 1
-              },
-              {
-                "ticker": "MNDY",
-                "theme_size": 7,
-                "rs20": 70,
-                "off_high": -10.1,
-                "days": 14,
-                "vars": -10.1,
-                "vars_20ema": -7.59,
-                "rs": 50.0,
-                "price": 87.52,
-                "dollar_vol": 165326042,
-                "adr_pct": 0.0671,
-                "float": null,
-                "eps": null,
-                "sales": null,
-                "inst": null,
-                "short": null,
-                "highlight": "tight",
-                "ticker_color": "green",
-                "rank": 2
               }
             ],
             "l1": "Software & Internet",
@@ -66151,7 +66404,7 @@
                 "inst": "-1.4",
                 "short": 5.4,
                 "highlight": "tight",
-                "rank": 3
+                "rank": 2
               },
               {
                 "ticker": "CTSH",
@@ -66163,7 +66416,7 @@
                 "vars_20ema": -14.37,
                 "rs": 88.5,
                 "price": 58.14,
-                "dollar_vol": 524745091,
+                "dollar_vol": 524745095,
                 "adr_pct": 0.0467,
                 "float": "444.9",
                 "eps": "148",
@@ -66171,7 +66424,7 @@
                 "inst": "-7.8",
                 "short": 4.6,
                 "highlight": "tight",
-                "rank": 4
+                "rank": 3
               },
               {
                 "ticker": "IT",
@@ -66191,7 +66444,7 @@
                 "inst": "-8.8",
                 "short": 10.1,
                 "highlight": "tight",
-                "rank": 5
+                "rank": 4
               }
             ],
             "l1": "Software & Internet",
@@ -66238,7 +66491,7 @@
       },
       {
         "name": "Space",
-        "best_rank": 6,
+        "best_rank": 5,
         "n": 1,
         "leaves": [
           {
@@ -66263,7 +66516,7 @@
                 "short": null,
                 "highlight": "tight",
                 "ticker_color": "green",
-                "rank": 6
+                "rank": 5
               }
             ],
             "l1": "Space",
@@ -66291,7 +66544,7 @@
           8.0
         ]
       },
-      "n_candidates": 6,
+      "n_candidates": 5,
       "n_floor_dropped": 0,
       "n_no_weekly": 0,
       "n_no_daily": 0,
@@ -66345,23 +66598,6 @@
           "ticker_color": null,
           "leaves": [
             "Software & Internet / BPO & IT Services"
-          ]
-        },
-        {
-          "ticker": "MNDY",
-          "d_daily": 0.14,
-          "d_weekly": 0.38,
-          "zone_daily": "band",
-          "zone_weekly": "normal",
-          "state": "buy_area",
-          "vars": -10.1,
-          "rs": 50.0,
-          "tight": true,
-          "tight_len": 10,
-          "highlight": "tight",
-          "ticker_color": "green",
-          "leaves": [
-            "Software & Internet / SaaS & Vertical"
           ]
         },
         {
@@ -66591,7 +66827,7 @@
                 "vars_20ema": 0.18,
                 "rs": 30.8,
                 "price": 533.17,
-                "dollar_vol": 3942313195,
+                "dollar_vol": 3942313177,
                 "adr_pct": 0.0555,
                 "float": null,
                 "eps": null,
@@ -66758,7 +66994,7 @@
               },
               {
                 "ticker": "PUMP",
-                "lead": 69,
+                "lead": 70,
                 "gap": 0.06,
                 "off_high": -37.6,
                 "days": 54,
@@ -68117,7 +68353,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 87,
+                "lead": 86,
                 "gap": 0.01,
                 "off_high": -36.6,
                 "days": 32,
@@ -68303,7 +68539,7 @@
                 "vars_20ema": 0.66,
                 "rs": 50.0,
                 "price": 546.74,
-                "dollar_vol": 3831889424,
+                "dollar_vol": 3831889406,
                 "adr_pct": 0.0555,
                 "float": null,
                 "eps": null,
@@ -68523,7 +68759,7 @@
               },
               {
                 "ticker": "PUMP",
-                "lead": 69,
+                "lead": 70,
                 "gap": 0.22,
                 "off_high": -37.4,
                 "days": 53,
@@ -69978,17 +70214,17 @@
             "name": "AI / Semiconductor Equipment",
             "tickers": [
               {
-                "ticker": "LRCX",
-                "lead": 53,
-                "gap": 0.25,
-                "off_high": -29.0,
-                "days": 27,
-                "vars": -4.59,
-                "vars_20ema": -1.39,
-                "rs": 38.5,
-                "price": 311.08,
-                "dollar_vol": 3353732590,
-                "adr_pct": 0.0656,
+                "ticker": "AMAT",
+                "lead": 52,
+                "gap": 0.19,
+                "off_high": -28.9,
+                "days": 19,
+                "vars": -2.24,
+                "vars_20ema": 0.99,
+                "rs": 19.2,
+                "price": 524.26,
+                "dollar_vol": 3863034921,
+                "adr_pct": 0.0596,
                 "float": null,
                 "eps": null,
                 "sales": null,
@@ -69999,17 +70235,17 @@
                 "rank": 16
               },
               {
-                "ticker": "AMAT",
+                "ticker": "LRCX",
                 "lead": 52,
-                "gap": 0.19,
-                "off_high": -28.9,
-                "days": 19,
-                "vars": -2.24,
-                "vars_20ema": 0.99,
-                "rs": 19.2,
-                "price": 524.26,
-                "dollar_vol": 3863034914,
-                "adr_pct": 0.0596,
+                "gap": 0.25,
+                "off_high": -29.0,
+                "days": 27,
+                "vars": -4.59,
+                "vars_20ema": -1.39,
+                "rs": 38.5,
+                "price": 311.08,
+                "dollar_vol": 3353732590,
+                "adr_pct": 0.0656,
                 "float": null,
                 "eps": null,
                 "sales": null,
@@ -70056,7 +70292,7 @@
               },
               {
                 "ticker": "PUMP",
-                "lead": 69,
+                "lead": 70,
                 "gap": 0.01,
                 "off_high": -37.0,
                 "days": 52,
@@ -71314,7 +71550,7 @@
                 "vars_20ema": -3.92,
                 "rs": 42.3,
                 "price": 364.73,
-                "dollar_vol": 1331881576,
+                "dollar_vol": 1331881583,
                 "adr_pct": 0.0754,
                 "float": null,
                 "eps": null,
@@ -71323,26 +71559,6 @@
                 "short": null,
                 "highlight": "tight",
                 "rank": 20
-              },
-              {
-                "ticker": "LRCX",
-                "lead": 53,
-                "gap": 0.39,
-                "off_high": -30.1,
-                "days": 26,
-                "vars": -4.33,
-                "vars_20ema": -1.06,
-                "rs": 19.2,
-                "price": 306.07,
-                "dollar_vol": 3419394374,
-                "adr_pct": 0.0667,
-                "float": null,
-                "eps": null,
-                "sales": null,
-                "inst": null,
-                "short": null,
-                "highlight": null,
-                "rank": 21
               },
               {
                 "ticker": "AMAT",
@@ -71354,8 +71570,28 @@
                 "vars_20ema": 1.33,
                 "rs": 7.7,
                 "price": 520.78,
-                "dollar_vol": 3873748897,
+                "dollar_vol": 3873748862,
                 "adr_pct": 0.0606,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": null,
+                "rank": 21
+              },
+              {
+                "ticker": "LRCX",
+                "lead": 52,
+                "gap": 0.39,
+                "off_high": -30.1,
+                "days": 26,
+                "vars": -4.33,
+                "vars_20ema": -1.06,
+                "rs": 19.2,
+                "price": 306.07,
+                "dollar_vol": 3419394374,
+                "adr_pct": 0.0667,
                 "float": null,
                 "eps": null,
                 "sales": null,
@@ -71401,7 +71637,7 @@
               },
               {
                 "ticker": "PUMP",
-                "lead": 69,
+                "lead": 70,
                 "gap": -0.01,
                 "off_high": -37.2,
                 "days": 51,
@@ -71889,7 +72125,7 @@
                 "vars_20ema": -3.92,
                 "rs": 42.3,
                 "price": 364.73,
-                "dollar_vol": 1331881576,
+                "dollar_vol": 1331881583,
                 "adr_pct": 0.0754,
                 "float": null,
                 "eps": null,
@@ -72750,7 +72986,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 17
+                "rank": 16
               }
             ],
             "l1": "AI",
@@ -72762,7 +72998,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 87,
+                "lead": 86,
                 "gap": -0.25,
                 "off_high": -35.5,
                 "days": 29,
@@ -72899,7 +73135,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 17
+                "rank": 16
               },
               {
                 "ticker": "PENG",
@@ -72959,27 +73195,6 @@
             "name": "AI / Semiconductor Equipment",
             "tickers": [
               {
-                "ticker": "LRCX",
-                "lead": 53,
-                "gap": 0.18,
-                "off_high": -29.0,
-                "days": 25,
-                "vars": -3.69,
-                "vars_20ema": -0.71,
-                "rs": 30.8,
-                "price": 311.02,
-                "dollar_vol": 3472922402,
-                "adr_pct": 0.066,
-                "float": null,
-                "eps": null,
-                "sales": null,
-                "inst": null,
-                "short": null,
-                "highlight": null,
-                "ticker_color": "green",
-                "rank": 16
-              },
-              {
                 "ticker": "AMAT",
                 "lead": 52,
                 "gap": 0.29,
@@ -72989,8 +73204,29 @@
                 "vars_20ema": 1.67,
                 "rs": 26.9,
                 "price": 537.75,
-                "dollar_vol": 3907958616,
+                "dollar_vol": 3907958560,
                 "adr_pct": 0.0592,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": null,
+                "ticker_color": "green",
+                "rank": 17
+              },
+              {
+                "ticker": "LRCX",
+                "lead": 52,
+                "gap": 0.18,
+                "off_high": -29.0,
+                "days": 25,
+                "vars": -3.69,
+                "vars_20ema": -0.71,
+                "rs": 30.8,
+                "price": 311.02,
+                "dollar_vol": 3472922402,
+                "adr_pct": 0.066,
                 "float": null,
                 "eps": null,
                 "sales": null,
@@ -73176,7 +73412,7 @@
                 "gap": 0.66,
                 "off_high": -33.9,
                 "days": 16,
-                "vars": 8.05,
+                "vars": 8.06,
                 "vars_20ema": 9.8,
                 "rs": 38.5,
                 "price": 8.98,
@@ -73212,7 +73448,7 @@
                 "gap": 0.66,
                 "off_high": -33.9,
                 "days": 16,
-                "vars": 8.05,
+                "vars": 8.06,
                 "vars_20ema": 9.8,
                 "rs": 38.5,
                 "price": 8.98,
@@ -73557,7 +73793,7 @@
           "zone_daily": "band",
           "zone_weekly": "normal",
           "state": "buy_area",
-          "vars": 8.05,
+          "vars": 8.06,
           "rs": 38.5,
           "tight": false,
           "tight_len": null,
@@ -74361,8 +74597,29 @@
                 "rank": 15
               },
               {
+                "ticker": "AMAT",
+                "lead": 52,
+                "gap": 0.12,
+                "off_high": -28.7,
+                "days": 16,
+                "vars": -1.42,
+                "vars_20ema": 1.98,
+                "rs": 19.2,
+                "price": 526.12,
+                "dollar_vol": 3974162685,
+                "adr_pct": 0.0607,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": null,
+                "ticker_color": "green",
+                "rank": 21
+              },
+              {
                 "ticker": "LRCX",
-                "lead": 53,
+                "lead": 52,
                 "gap": 0.12,
                 "off_high": -30.3,
                 "days": 24,
@@ -74378,27 +74635,6 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 21
-              },
-              {
-                "ticker": "AMAT",
-                "lead": 52,
-                "gap": 0.12,
-                "off_high": -28.7,
-                "days": 16,
-                "vars": -1.42,
-                "vars_20ema": 1.98,
-                "rs": 19.2,
-                "price": 526.12,
-                "dollar_vol": 3974162741,
-                "adr_pct": 0.0607,
-                "float": null,
-                "eps": null,
-                "sales": null,
-                "inst": null,
-                "short": null,
-                "highlight": null,
-                "ticker_color": "green",
                 "rank": 22
               }
             ],
@@ -75667,7 +75903,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 24
+                "rank": 23
               }
             ],
             "l1": "AI",
@@ -75888,26 +76124,6 @@
                 "rank": 17
               },
               {
-                "ticker": "LRCX",
-                "lead": 53,
-                "gap": 0.47,
-                "off_high": -29.9,
-                "days": 23,
-                "vars": -2.91,
-                "vars_20ema": -0.08,
-                "rs": 19.2,
-                "price": 307.09,
-                "dollar_vol": 3589397430,
-                "adr_pct": 0.0659,
-                "float": null,
-                "eps": null,
-                "sales": null,
-                "inst": null,
-                "short": null,
-                "highlight": null,
-                "rank": 23
-              },
-              {
                 "ticker": "AMAT",
                 "lead": 52,
                 "gap": 0.47,
@@ -75917,8 +76133,28 @@
                 "vars_20ema": 2.34,
                 "rs": 19.2,
                 "price": 532.87,
-                "dollar_vol": 4287655685,
+                "dollar_vol": 4287655598,
                 "adr_pct": 0.0617,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": null,
+                "rank": 24
+              },
+              {
+                "ticker": "LRCX",
+                "lead": 52,
+                "gap": 0.47,
+                "off_high": -29.9,
+                "days": 23,
+                "vars": -2.91,
+                "vars_20ema": -0.08,
+                "rs": 19.2,
+                "price": 307.09,
+                "dollar_vol": 3589397430,
+                "adr_pct": 0.0659,
                 "float": null,
                 "eps": null,
                 "sales": null,
@@ -75994,7 +76230,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 24
+                "rank": 23
               },
               {
                 "ticker": "PENG",
@@ -77729,8 +77965,29 @@
                 "rank": 23
               },
               {
+                "ticker": "AMAT",
+                "lead": 52,
+                "gap": 0.35,
+                "off_high": -26.1,
+                "days": 14,
+                "vars": -0.38,
+                "vars_20ema": 2.66,
+                "rs": 26.9,
+                "price": 545.21,
+                "dollar_vol": 4359301209,
+                "adr_pct": 0.0624,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": null,
+                "ticker_color": "green",
+                "rank": 29
+              },
+              {
                 "ticker": "LRCX",
-                "lead": 53,
+                "lead": 52,
                 "gap": 0.32,
                 "off_high": -27.5,
                 "days": 22,
@@ -77746,27 +78003,6 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 29
-              },
-              {
-                "ticker": "AMAT",
-                "lead": 52,
-                "gap": 0.35,
-                "off_high": -26.1,
-                "days": 14,
-                "vars": -0.38,
-                "vars_20ema": 2.66,
-                "rs": 26.9,
-                "price": 545.21,
-                "dollar_vol": 4359301296,
-                "adr_pct": 0.0624,
-                "float": null,
-                "eps": null,
-                "sales": null,
-                "inst": null,
-                "short": null,
-                "highlight": null,
-                "ticker_color": "green",
                 "rank": 30
               }
             ],
@@ -78299,7 +78535,7 @@
                 "vars_20ema": -13.25,
                 "rs": 34.6,
                 "price": 16.46,
-                "dollar_vol": 175458265,
+                "dollar_vol": 175458264,
                 "adr_pct": 0.0503,
                 "float": null,
                 "eps": null,
@@ -79515,7 +79751,7 @@
               },
               {
                 "ticker": "COHR",
-                "lead": 87,
+                "lead": 88,
                 "gap": 0.03,
                 "off_high": -34.5,
                 "days": 22,
@@ -79571,7 +79807,7 @@
                 "vars_20ema": -2.57,
                 "rs": 53.8,
                 "price": 365.43,
-                "dollar_vol": 1335895289,
+                "dollar_vol": 1335895309,
                 "adr_pct": 0.0748,
                 "float": null,
                 "eps": null,
@@ -79939,7 +80175,7 @@
                 "vars_20ema": -2.57,
                 "rs": 53.8,
                 "price": 365.43,
-                "dollar_vol": 1335895289,
+                "dollar_vol": 1335895309,
                 "adr_pct": 0.0748,
                 "float": null,
                 "eps": null,
@@ -80784,7 +81020,7 @@
                 "short": null,
                 "highlight": null,
                 "ticker_color": "green",
-                "rank": 14
+                "rank": 13
               }
             ],
             "l1": "AI",
@@ -80905,26 +81141,6 @@
                 "rank": 12
               },
               {
-                "ticker": "LRCX",
-                "lead": 53,
-                "gap": 0.18,
-                "off_high": -33.2,
-                "days": 20,
-                "vars": 0.06,
-                "vars_20ema": 0.71,
-                "rs": 7.7,
-                "price": 292.71,
-                "dollar_vol": 3672716764,
-                "adr_pct": 0.0648,
-                "float": null,
-                "eps": null,
-                "sales": null,
-                "inst": null,
-                "short": null,
-                "highlight": null,
-                "rank": 13
-              },
-              {
                 "ticker": "AMAT",
                 "lead": 52,
                 "gap": 0.0,
@@ -80934,8 +81150,28 @@
                 "vars_20ema": 3.22,
                 "rs": 11.5,
                 "price": 506.36,
-                "dollar_vol": 4589507841,
+                "dollar_vol": 4589507734,
                 "adr_pct": 0.0643,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": null,
+                "rank": 14
+              },
+              {
+                "ticker": "LRCX",
+                "lead": 52,
+                "gap": 0.18,
+                "off_high": -33.2,
+                "days": 20,
+                "vars": 0.06,
+                "vars_20ema": 0.71,
+                "rs": 7.7,
+                "price": 292.71,
+                "dollar_vol": 3672716764,
+                "adr_pct": 0.0648,
                 "float": null,
                 "eps": null,
                 "sales": null,
@@ -81039,7 +81275,7 @@
                 "short": null,
                 "highlight": null,
                 "ticker_color": "green",
-                "rank": 14
+                "rank": 13
               }
             ],
             "l1": "AI",
@@ -81890,7 +82126,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 8
+                "rank": 7
               }
             ],
             "l1": "AI",
@@ -81910,7 +82146,7 @@
                 "vars_20ema": -2.3,
                 "rs": 53.8,
                 "price": 365.12,
-                "dollar_vol": 1392029592,
+                "dollar_vol": 1392029612,
                 "adr_pct": 0.08,
                 "float": null,
                 "eps": null,
@@ -81943,7 +82179,7 @@
               },
               {
                 "ticker": "LRCX",
-                "lead": 53,
+                "lead": 52,
                 "gap": 0.15,
                 "off_high": -32.1,
                 "days": 19,
@@ -81959,7 +82195,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 7
+                "rank": 8
               }
             ],
             "l1": "AI",
@@ -82035,7 +82271,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 8
+                "rank": 7
               }
             ],
             "l1": "AI",
@@ -82097,7 +82333,7 @@
                 "vars_20ema": -2.3,
                 "rs": 53.8,
                 "price": 365.12,
-                "dollar_vol": 1392029592,
+                "dollar_vol": 1392029612,
                 "adr_pct": 0.08,
                 "float": null,
                 "eps": null,
@@ -82484,7 +82720,7 @@
                 "vars_20ema": -2.35,
                 "rs": 11.5,
                 "price": 319.08,
-                "dollar_vol": 1375264292,
+                "dollar_vol": 1375264313,
                 "adr_pct": 0.081,
                 "float": null,
                 "eps": null,
@@ -82547,7 +82783,7 @@
                 "vars_20ema": -2.35,
                 "rs": 11.5,
                 "price": 319.08,
-                "dollar_vol": 1375264292,
+                "dollar_vol": 1375264313,
                 "adr_pct": 0.081,
                 "float": null,
                 "eps": null,
@@ -83277,7 +83513,7 @@
                 "vars_20ema": 7.8,
                 "rs": 15.4,
                 "price": 900.06,
-                "dollar_vol": 43351132066,
+                "dollar_vol": 43351132379,
                 "adr_pct": 0.0688,
                 "float": null,
                 "eps": null,
@@ -83417,7 +83653,7 @@
                 "vars_20ema": -11.97,
                 "rs": 23.1,
                 "price": 16.19,
-                "dollar_vol": 159336363,
+                "dollar_vol": 159336362,
                 "adr_pct": 0.0488,
                 "float": null,
                 "eps": null,
@@ -84097,7 +84333,7 @@
                 "vars_20ema": 7.75,
                 "rs": 15.4,
                 "price": 920.81,
-                "dollar_vol": 46099832690,
+                "dollar_vol": 46099833530,
                 "adr_pct": 0.0676,
                 "float": null,
                 "eps": null,
@@ -84125,7 +84361,7 @@
                 "vars_20ema": -2.1,
                 "rs": 30.8,
                 "price": 349.56,
-                "dollar_vol": 1555768057,
+                "dollar_vol": 1555768077,
                 "adr_pct": 0.0767,
                 "float": null,
                 "eps": null,
@@ -84165,7 +84401,7 @@
                 "vars_20ema": 3.71,
                 "rs": 7.7,
                 "price": 534.87,
-                "dollar_vol": 6374040253,
+                "dollar_vol": 6374040139,
                 "adr_pct": 0.0676,
                 "float": null,
                 "eps": null,
@@ -84416,7 +84652,7 @@
                 "vars_20ema": -2.1,
                 "rs": 30.8,
                 "price": 349.56,
-                "dollar_vol": 1555768057,
+                "dollar_vol": 1555768077,
                 "adr_pct": 0.0767,
                 "float": null,
                 "eps": null,
@@ -84451,7 +84687,7 @@
                 "vars_20ema": -11.8,
                 "rs": 26.9,
                 "price": 16.28,
-                "dollar_vol": 160796509,
+                "dollar_vol": 160796510,
                 "adr_pct": 0.0487,
                 "float": null,
                 "eps": null,
@@ -85048,7 +85284,7 @@
                 "vars_20ema": -3.72,
                 "rs": 88.5,
                 "price": 144.89,
-                "dollar_vol": 113983186,
+                "dollar_vol": 113983184,
                 "adr_pct": 0.0406,
                 "float": null,
                 "eps": null,
@@ -85243,7 +85479,7 @@
               },
               {
                 "ticker": "COHR",
-                "lead": 87,
+                "lead": 88,
                 "gap": 0.15,
                 "off_high": -28.8,
                 "days": 15,
@@ -85292,7 +85528,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 87,
+                "lead": 86,
                 "gap": -0.07,
                 "off_high": -26.1,
                 "days": 18,
@@ -85444,7 +85680,7 @@
               },
               {
                 "ticker": "PUMP",
-                "lead": 69,
+                "lead": 70,
                 "gap": 0.8,
                 "off_high": -33.5,
                 "days": 39,
@@ -85487,7 +85723,7 @@
                 "vars_20ema": -11.54,
                 "rs": 26.9,
                 "price": 16.42,
-                "dollar_vol": 164318069,
+                "dollar_vol": 164318070,
                 "adr_pct": 0.0501,
                 "float": null,
                 "eps": null,
@@ -86252,7 +86488,7 @@
                 "vars_20ema": -3.89,
                 "rs": 69.2,
                 "price": 138.26,
-                "dollar_vol": 114094253,
+                "dollar_vol": 114094252,
                 "adr_pct": 0.0408,
                 "float": null,
                 "eps": null,
@@ -86406,7 +86642,7 @@
             "tickers": [
               {
                 "ticker": "COHR",
-                "lead": 87,
+                "lead": 88,
                 "gap": -0.23,
                 "off_high": -29.0,
                 "days": 14,
@@ -86475,7 +86711,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 87,
+                "lead": 86,
                 "gap": -0.25,
                 "off_high": -26.6,
                 "days": 17,
@@ -86588,7 +86824,7 @@
                 "vars_20ema": 3.81,
                 "rs": 7.7,
                 "price": 552.5,
-                "dollar_vol": 6910418023,
+                "dollar_vol": 6910417992,
                 "adr_pct": 0.0689,
                 "float": null,
                 "eps": null,
@@ -86663,7 +86899,7 @@
               },
               {
                 "ticker": "PUMP",
-                "lead": 69,
+                "lead": 70,
                 "gap": 0.41,
                 "off_high": -26.5,
                 "days": 38,
@@ -86706,7 +86942,7 @@
                 "vars_20ema": -11.25,
                 "rs": 69.2,
                 "price": 17.28,
-                "dollar_vol": 167933232,
+                "dollar_vol": 167933233,
                 "adr_pct": 0.0503,
                 "float": null,
                 "eps": null,
@@ -86825,7 +87061,7 @@
                 "vars_20ema": -4.14,
                 "rs": 30.8,
                 "price": 18.01,
-                "dollar_vol": 54982892,
+                "dollar_vol": 54982891,
                 "adr_pct": 0.0619,
                 "float": null,
                 "eps": null,
@@ -87708,7 +87944,7 @@
             "tickers": [
               {
                 "ticker": "POWL",
-                "lead": 87,
+                "lead": 86,
                 "gap": -0.25,
                 "off_high": -25.5,
                 "days": 16,
@@ -87867,7 +88103,7 @@
               },
               {
                 "ticker": "PUMP",
-                "lead": 69,
+                "lead": 70,
                 "gap": -0.21,
                 "off_high": -28.5,
                 "days": 37,
@@ -87945,7 +88181,7 @@
                 "vars_20ema": -10.98,
                 "rs": 46.2,
                 "price": 16.84,
-                "dollar_vol": 168839820,
+                "dollar_vol": 168839821,
                 "adr_pct": 0.0505,
                 "float": null,
                 "eps": null,
@@ -91730,7 +91966,7 @@
               {
                 "ticker": "ACRS",
                 "theme_size": 4,
-                "rs20": 93,
+                "rs20": 94,
                 "off_high": -8.4,
                 "days": 19,
                 "vars": 1.11,
@@ -91745,7 +91981,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 11
+                "rank": 10
               }
             ],
             "l1": "Biotech",
@@ -91858,7 +92094,7 @@
                 "short": 3.2,
                 "highlight": "tight",
                 "ticker_color": "green",
-                "rank": 10
+                "rank": 11
               }
             ],
             "l1": "Cybersecurity",
@@ -92301,7 +92537,7 @@
                 "vars_20ema": 8.08,
                 "rs": 0.0,
                 "price": 827.64,
-                "dollar_vol": 4898484579,
+                "dollar_vol": 4898484537,
                 "adr_pct": 0.0797,
                 "float": null,
                 "eps": null,
@@ -92321,7 +92557,7 @@
                 "vars_20ema": 8.27,
                 "rs": 3.8,
                 "price": 904.14,
-                "dollar_vol": 55380046801,
+                "dollar_vol": 55380047992,
                 "adr_pct": 0.071,
                 "float": null,
                 "eps": null,
@@ -92521,7 +92757,7 @@
               },
               {
                 "ticker": "PUMP",
-                "lead": 69,
+                "lead": 70,
                 "gap": 0.57,
                 "off_high": -27.4,
                 "days": 33,
@@ -92592,7 +92828,7 @@
                 "vars_20ema": -9.62,
                 "rs": 19.2,
                 "price": 16.81,
-                "dollar_vol": 186885198,
+                "dollar_vol": 186885199,
                 "adr_pct": 0.0541,
                 "float": null,
                 "eps": null,
@@ -93932,7 +94168,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 6
+                "rank": 7
               },
               {
                 "ticker": "MXL",
@@ -94075,7 +94311,7 @@
               },
               {
                 "ticker": "PUMP",
-                "lead": 69,
+                "lead": 70,
                 "gap": 0.1,
                 "off_high": -25.7,
                 "days": 32,
@@ -94091,7 +94327,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 7
+                "rank": 6
               }
             ],
             "l1": "Oil & Gas",
@@ -94118,7 +94354,7 @@
                 "vars_20ema": -9.31,
                 "rs": 34.6,
                 "price": 16.9,
-                "dollar_vol": 191880505,
+                "dollar_vol": 191880506,
                 "adr_pct": 0.0537,
                 "float": null,
                 "eps": null,
@@ -97618,7 +97854,7 @@
                 "vars_20ema": -8.97,
                 "rs": 15.4,
                 "price": 16.92,
-                "dollar_vol": 205204115,
+                "dollar_vol": 205204116,
                 "adr_pct": 0.0572,
                 "float": null,
                 "eps": null,
@@ -99437,7 +99673,7 @@
                 "vars_20ema": -8.68,
                 "rs": 34.6,
                 "price": 17.13,
-                "dollar_vol": 208072941,
+                "dollar_vol": 208072943,
                 "adr_pct": 0.0584,
                 "float": null,
                 "eps": null,
@@ -99996,7 +100232,7 @@
               {
                 "ticker": "TRVI",
                 "theme_size": 3,
-                "rs20": 95,
+                "rs20": 96,
                 "off_high": -8.7,
                 "days": 17,
                 "vars": 2.38,
@@ -101202,14 +101438,14 @@
               {
                 "ticker": "GPN",
                 "theme_size": 11,
-                "rs20": 81,
+                "rs20": 82,
                 "off_high": -11.1,
                 "days": 8,
                 "vars": -5.27,
                 "vars_20ema": -6.54,
                 "rs": 76.9,
                 "price": 72.8,
-                "dollar_vol": 277531533,
+                "dollar_vol": 277531532,
                 "adr_pct": 0.0415,
                 "float": "219.9",
                 "eps": "-89",
@@ -102468,7 +102704,7 @@
                 "vars_20ema": -7.97,
                 "rs": 34.6,
                 "price": 17.28,
-                "dollar_vol": 218586835,
+                "dollar_vol": 218586836,
                 "adr_pct": 0.0617,
                 "float": null,
                 "eps": null,
@@ -103388,7 +103624,7 @@
                 "vars_20ema": 10.09,
                 "rs": 0.0,
                 "price": 819.5,
-                "dollar_vol": 4651792900,
+                "dollar_vol": 4651792851,
                 "adr_pct": 0.0823,
                 "float": null,
                 "eps": null,
@@ -103464,7 +103700,7 @@
                 "vars_20ema": 14.06,
                 "rs": 19.2,
                 "price": 245.18,
-                "dollar_vol": 18410776872,
+                "dollar_vol": 18410776992,
                 "adr_pct": 0.1026,
                 "float": null,
                 "eps": null,
@@ -103568,7 +103804,7 @@
                 "vars_20ema": 14.06,
                 "rs": 19.2,
                 "price": 245.18,
-                "dollar_vol": 18410776872,
+                "dollar_vol": 18410776992,
                 "adr_pct": 0.1026,
                 "float": null,
                 "eps": null,
@@ -103736,7 +103972,7 @@
                 "vars_20ema": -7.77,
                 "rs": 53.8,
                 "price": 17.79,
-                "dollar_vol": 218084279,
+                "dollar_vol": 218084280,
                 "adr_pct": 0.0607,
                 "float": null,
                 "eps": null,
@@ -105019,7 +105255,7 @@
                 "vars_20ema": -7.71,
                 "rs": 26.9,
                 "price": 17.01,
-                "dollar_vol": 216556494,
+                "dollar_vol": 216556496,
                 "adr_pct": 0.0601,
                 "float": null,
                 "eps": null,
@@ -107480,7 +107716,7 @@
                 "vars_20ema": -0.25,
                 "rs": 69.2,
                 "price": 347.81,
-                "dollar_vol": 387216758,
+                "dollar_vol": 387216757,
                 "adr_pct": 0.0586,
                 "float": null,
                 "eps": null,
@@ -107508,7 +107744,7 @@
                 "vars_20ema": -0.25,
                 "rs": 69.2,
                 "price": 347.81,
-                "dollar_vol": 387216758,
+                "dollar_vol": 387216757,
                 "adr_pct": 0.0586,
                 "float": null,
                 "eps": null,
@@ -107599,7 +107835,7 @@
                 "vars_20ema": -0.25,
                 "rs": 69.2,
                 "price": 347.81,
-                "dollar_vol": 387216758,
+                "dollar_vol": 387216757,
                 "adr_pct": 0.0586,
                 "float": null,
                 "eps": null,
@@ -107954,7 +108190,7 @@
                 "vars_20ema": -0.29,
                 "rs": 96.2,
                 "price": 374.82,
-                "dollar_vol": 308294074,
+                "dollar_vol": 308294075,
                 "adr_pct": 0.0566,
                 "float": null,
                 "eps": null,
@@ -107989,7 +108225,7 @@
                 "vars_20ema": -0.29,
                 "rs": 96.2,
                 "price": 374.82,
-                "dollar_vol": 308294074,
+                "dollar_vol": 308294075,
                 "adr_pct": 0.0566,
                 "float": null,
                 "eps": null,
@@ -108057,7 +108293,7 @@
                 "vars_20ema": -0.29,
                 "rs": 96.2,
                 "price": 374.82,
-                "dollar_vol": 308294074,
+                "dollar_vol": 308294075,
                 "adr_pct": 0.0566,
                 "float": null,
                 "eps": null,
@@ -108337,7 +108573,7 @@
                 "vars_20ema": 8.28,
                 "rs": 73.1,
                 "price": 36.04,
-                "dollar_vol": 124628103,
+                "dollar_vol": 124628102,
                 "adr_pct": 0.0453,
                 "float": "143.2",
                 "eps": "1491",
@@ -109219,7 +109455,7 @@
                 "vars_20ema": -0.41,
                 "rs": 92.3,
                 "price": 364.64,
-                "dollar_vol": 314886102,
+                "dollar_vol": 314886103,
                 "adr_pct": 0.0575,
                 "float": null,
                 "eps": null,
@@ -109248,7 +109484,7 @@
                 "vars_20ema": -0.41,
                 "rs": 92.3,
                 "price": 364.64,
-                "dollar_vol": 314886102,
+                "dollar_vol": 314886103,
                 "adr_pct": 0.0575,
                 "float": null,
                 "eps": null,
@@ -109324,7 +109560,7 @@
                 "vars_20ema": -0.41,
                 "rs": 92.3,
                 "price": 364.64,
-                "dollar_vol": 314886102,
+                "dollar_vol": 314886103,
                 "adr_pct": 0.0575,
                 "float": null,
                 "eps": null,
@@ -110344,7 +110580,7 @@
                 "vars_20ema": -6.09,
                 "rs": 23.1,
                 "price": 17.97,
-                "dollar_vol": 225470156,
+                "dollar_vol": 225470155,
                 "adr_pct": 0.061,
                 "float": null,
                 "eps": null,
@@ -110928,6 +111164,42 @@
             "l3": null
           }
         ]
+      },
+      {
+        "name": "Software & Internet",
+        "best_rank": 6,
+        "n": 1,
+        "leaves": [
+          {
+            "name": "Software & Internet / Ads & Marketing Tech",
+            "tickers": [
+              {
+                "ticker": "DV",
+                "theme_size": 3,
+                "rs20": 73,
+                "off_high": -11.6,
+                "days": 13,
+                "vars": -8.44,
+                "vars_20ema": -8.15,
+                "rs": 61.5,
+                "price": 10.33,
+                "dollar_vol": 29760715,
+                "adr_pct": 0.0412,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": "tight",
+                "ticker_color": "green",
+                "rank": 6
+              }
+            ],
+            "l1": "Software & Internet",
+            "l2": "Ads & Marketing Tech",
+            "l3": null
+          }
+        ]
       }
     ],
     "zone_map_long": {
@@ -110948,7 +111220,7 @@
           8.0
         ]
       },
-      "n_candidates": 5,
+      "n_candidates": 6,
       "n_floor_dropped": 0,
       "n_no_weekly": 0,
       "n_no_daily": 0,
@@ -111038,6 +111310,23 @@
           "leaves": [
             "Biotech / Neuroscience",
             "Biotech / Psychedelic Medicine"
+          ]
+        },
+        {
+          "ticker": "DV",
+          "d_daily": 0.2,
+          "d_weekly": -0.04,
+          "zone_daily": "band",
+          "zone_weekly": "below",
+          "state": "weekly_broken",
+          "vars": -8.44,
+          "rs": 61.5,
+          "tight": true,
+          "tight_len": 10,
+          "highlight": "tight",
+          "ticker_color": "green",
+          "leaves": [
+            "Software & Internet / Ads & Marketing Tech"
           ]
         }
       ]
@@ -111205,7 +111494,7 @@
                 "vars_20ema": -6.92,
                 "rs": 26.9,
                 "price": 50.04,
-                "dollar_vol": 235976991,
+                "dollar_vol": 235976993,
                 "adr_pct": 0.0474,
                 "float": null,
                 "eps": null,
@@ -112264,7 +112553,7 @@
                 "vars_20ema": -5.28,
                 "rs": 30.8,
                 "price": 19.38,
-                "dollar_vol": 223586529,
+                "dollar_vol": 223586530,
                 "adr_pct": 0.0598,
                 "float": null,
                 "eps": null,
@@ -112292,7 +112581,7 @@
                 "vars_20ema": -6.58,
                 "rs": 26.9,
                 "price": 51.48,
-                "dollar_vol": 240008342,
+                "dollar_vol": 240008344,
                 "adr_pct": 0.0454,
                 "float": null,
                 "eps": null,
@@ -112759,7 +113048,7 @@
               {
                 "ticker": "ADPT",
                 "theme_size": 3,
-                "rs20": 94,
+                "rs20": 93,
                 "off_high": -13.0,
                 "days": 18,
                 "vars": -7.53,
@@ -112842,7 +113131,7 @@
               {
                 "ticker": "ADPT",
                 "theme_size": 3,
-                "rs20": 94,
+                "rs20": 93,
                 "off_high": -13.0,
                 "days": 18,
                 "vars": -7.53,
@@ -112869,7 +113158,7 @@
       {
         "name": "Software & Internet",
         "best_rank": 2,
-        "n": 1,
+        "n": 2,
         "leaves": [
           {
             "name": "Software & Internet / BPO & IT Services",
@@ -112898,6 +113187,34 @@
             "l1": "Software & Internet",
             "l2": "BPO & IT Services",
             "l3": null
+          },
+          {
+            "name": "Software & Internet / Ads & Marketing Tech",
+            "tickers": [
+              {
+                "ticker": "DV",
+                "theme_size": 3,
+                "rs20": 77,
+                "off_high": -9.9,
+                "days": 11,
+                "vars": -7.99,
+                "vars_20ema": -8.17,
+                "rs": 84.6,
+                "price": 10.53,
+                "dollar_vol": 31653987,
+                "adr_pct": 0.043,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": "tight",
+                "rank": 6
+              }
+            ],
+            "l1": "Software & Internet",
+            "l2": "Ads & Marketing Tech",
+            "l3": null
           }
         ]
       }
@@ -112920,7 +113237,7 @@
           8.0
         ]
       },
-      "n_candidates": 5,
+      "n_candidates": 6,
       "n_floor_dropped": 0,
       "n_no_weekly": 0,
       "n_no_daily": 0,
@@ -112993,6 +113310,23 @@
           "leaves": [
             "Biotech / Neuroscience",
             "Biotech / Psychedelic Medicine"
+          ]
+        },
+        {
+          "ticker": "DV",
+          "d_daily": 0.69,
+          "d_weekly": 0.35,
+          "zone_daily": "band",
+          "zone_weekly": "normal",
+          "state": "buy_area",
+          "vars": -7.99,
+          "rs": 84.6,
+          "tight": true,
+          "tight_len": 10,
+          "highlight": "tight",
+          "ticker_color": null,
+          "leaves": [
+            "Software & Internet / Ads & Marketing Tech"
           ]
         },
         {
@@ -113121,7 +113455,7 @@
                 "vars_20ema": -4.91,
                 "rs": 23.1,
                 "price": 18.87,
-                "dollar_vol": 226314509,
+                "dollar_vol": 226314508,
                 "adr_pct": 0.0606,
                 "float": null,
                 "eps": null,
@@ -113586,7 +113920,7 @@
               {
                 "ticker": "ADPT",
                 "theme_size": 3,
-                "rs20": 94,
+                "rs20": 93,
                 "off_high": -11.8,
                 "days": 17,
                 "vars": -7.0,
@@ -113602,7 +113936,7 @@
                 "short": 8.3,
                 "highlight": "ma_up",
                 "ticker_color": "green",
-                "rank": 2
+                "rank": 3
               }
             ],
             "l1": "Biotech",
@@ -113612,46 +113946,38 @@
         ]
       },
       {
-        "name": "Healthcare",
+        "name": "Software & Internet",
         "best_rank": 2,
-        "n": 1,
+        "n": 2,
         "leaves": [
           {
-            "name": "Healthcare / Diagnostics & Labs",
+            "name": "Software & Internet / Ads & Marketing Tech",
             "tickers": [
               {
-                "ticker": "ADPT",
-                "theme_size": 3,
-                "rs20": 94,
-                "off_high": -11.8,
-                "days": 17,
-                "vars": -7.0,
-                "vars_20ema": -6.91,
-                "rs": 80.8,
-                "price": 17.46,
-                "dollar_vol": 36450476,
-                "adr_pct": 0.0709,
-                "float": "157.1",
-                "eps": "-74",
-                "sales": "-11",
-                "inst": "+3.3",
-                "short": 8.3,
-                "highlight": "ma_up",
-                "ticker_color": "green",
+                "ticker": "DV",
+                "theme_size": 4,
+                "rs20": 75,
+                "off_high": -12.3,
+                "days": 10,
+                "vars": -8.51,
+                "vars_20ema": -8.19,
+                "rs": 53.8,
+                "price": 10.25,
+                "dollar_vol": 32214690,
+                "adr_pct": 0.0435,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": "tight",
                 "rank": 2
               }
             ],
-            "l1": "Healthcare",
-            "l2": "Diagnostics & Labs",
+            "l1": "Software & Internet",
+            "l2": "Ads & Marketing Tech",
             "l3": null
-          }
-        ]
-      },
-      {
-        "name": "Software & Internet",
-        "best_rank": 3,
-        "n": 1,
-        "leaves": [
+          },
           {
             "name": "Software & Internet / BPO & IT Services",
             "tickers": [
@@ -113673,11 +113999,47 @@
                 "inst": "-1.0",
                 "short": 6.0,
                 "highlight": "tight",
-                "rank": 3
+                "rank": 4
               }
             ],
             "l1": "Software & Internet",
             "l2": "BPO & IT Services",
+            "l3": null
+          }
+        ]
+      },
+      {
+        "name": "Healthcare",
+        "best_rank": 3,
+        "n": 1,
+        "leaves": [
+          {
+            "name": "Healthcare / Diagnostics & Labs",
+            "tickers": [
+              {
+                "ticker": "ADPT",
+                "theme_size": 3,
+                "rs20": 93,
+                "off_high": -11.8,
+                "days": 17,
+                "vars": -7.0,
+                "vars_20ema": -6.91,
+                "rs": 80.8,
+                "price": 17.46,
+                "dollar_vol": 36450476,
+                "adr_pct": 0.0709,
+                "float": "157.1",
+                "eps": "-74",
+                "sales": "-11",
+                "inst": "+3.3",
+                "short": 8.3,
+                "highlight": "ma_up",
+                "ticker_color": "green",
+                "rank": 3
+              }
+            ],
+            "l1": "Healthcare",
+            "l2": "Diagnostics & Labs",
             "l3": null
           }
         ]
@@ -113701,7 +114063,7 @@
           8.0
         ]
       },
-      "n_candidates": 3,
+      "n_candidates": 4,
       "n_floor_dropped": 0,
       "n_no_weekly": 0,
       "n_no_daily": 0,
@@ -113739,6 +114101,23 @@
           "ticker_color": null,
           "leaves": [
             "Software & Internet / BPO & IT Services"
+          ]
+        },
+        {
+          "ticker": "DV",
+          "d_daily": 0.17,
+          "d_weekly": -0.2,
+          "zone_daily": "band",
+          "zone_weekly": "below",
+          "state": "weekly_broken",
+          "vars": -8.51,
+          "rs": 53.8,
+          "tight": true,
+          "tight_len": 10,
+          "highlight": "tight",
+          "ticker_color": null,
+          "leaves": [
+            "Software & Internet / Ads & Marketing Tech"
           ]
         },
         {
@@ -114378,15 +114757,44 @@
       {
         "name": "Software & Internet",
         "best_rank": 1,
-        "n": 2,
+        "n": 3,
         "leaves": [
+          {
+            "name": "Software & Internet / Ads & Marketing Tech",
+            "tickers": [
+              {
+                "ticker": "DV",
+                "theme_size": 4,
+                "rs20": 87,
+                "off_high": -12.7,
+                "days": 9,
+                "vars": -8.59,
+                "vars_20ema": -8.15,
+                "rs": 53.8,
+                "price": 10.2,
+                "dollar_vol": 33288287,
+                "adr_pct": 0.0445,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": "tight",
+                "ticker_color": "green",
+                "rank": 1
+              }
+            ],
+            "l1": "Software & Internet",
+            "l2": "Ads & Marketing Tech",
+            "l3": null
+          },
           {
             "name": "Software & Internet / E-commerce",
             "tickers": [
               {
                 "ticker": "ETSY",
                 "theme_size": 4,
-                "rs20": 88,
+                "rs20": 87,
                 "off_high": -3.3,
                 "days": 16,
                 "vars": -2.58,
@@ -114401,7 +114809,7 @@
                 "inst": "-9.2",
                 "short": 16.9,
                 "highlight": "tight",
-                "rank": 1
+                "rank": 2
               }
             ],
             "l1": "Software & Internet",
@@ -114429,7 +114837,7 @@
                 "inst": "-1.0",
                 "short": 6.0,
                 "highlight": "tight",
-                "rank": 3
+                "rank": 4
               }
             ],
             "l1": "Software & Internet",
@@ -114440,7 +114848,7 @@
       },
       {
         "name": "Biotech",
-        "best_rank": 2,
+        "best_rank": 3,
         "n": 1,
         "leaves": [
           {
@@ -114449,7 +114857,7 @@
               {
                 "ticker": "ADPT",
                 "theme_size": 3,
-                "rs20": 95,
+                "rs20": 94,
                 "off_high": -11.1,
                 "days": 16,
                 "vars": -7.08,
@@ -114464,7 +114872,7 @@
                 "inst": "+3.3",
                 "short": 8.3,
                 "highlight": "ma_up",
-                "rank": 2
+                "rank": 3
               }
             ],
             "l1": "Biotech",
@@ -114475,7 +114883,7 @@
       },
       {
         "name": "Healthcare",
-        "best_rank": 2,
+        "best_rank": 3,
         "n": 1,
         "leaves": [
           {
@@ -114484,7 +114892,7 @@
               {
                 "ticker": "ADPT",
                 "theme_size": 3,
-                "rs20": 95,
+                "rs20": 94,
                 "off_high": -11.1,
                 "days": 16,
                 "vars": -7.08,
@@ -114499,7 +114907,7 @@
                 "inst": "+3.3",
                 "short": 8.3,
                 "highlight": "ma_up",
-                "rank": 2
+                "rank": 3
               }
             ],
             "l1": "Healthcare",
@@ -114510,7 +114918,7 @@
       },
       {
         "name": "Fintech & Crypto",
-        "best_rank": 4,
+        "best_rank": 5,
         "n": 1,
         "leaves": [
           {
@@ -114534,7 +114942,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "tight",
-                "rank": 4
+                "rank": 5
               }
             ],
             "l1": "Fintech & Crypto",
@@ -114562,7 +114970,7 @@
           8.0
         ]
       },
-      "n_candidates": 4,
+      "n_candidates": 5,
       "n_floor_dropped": 0,
       "n_no_weekly": 0,
       "n_no_daily": 0,
@@ -114617,6 +115025,23 @@
           "ticker_color": null,
           "leaves": [
             "Fintech & Crypto / Consumer Finance"
+          ]
+        },
+        {
+          "ticker": "DV",
+          "d_daily": 0.08,
+          "d_weekly": -0.33,
+          "zone_daily": "band",
+          "zone_weekly": "below",
+          "state": "weekly_broken",
+          "vars": -8.59,
+          "rs": 53.8,
+          "tight": true,
+          "tight_len": 10,
+          "highlight": "tight",
+          "ticker_color": "green",
+          "leaves": [
+            "Software & Internet / Ads & Marketing Tech"
           ]
         },
         {
@@ -115137,7 +115562,7 @@
                 "inst": "+3.3",
                 "short": 8.3,
                 "highlight": "ma_up",
-                "rank": 7
+                "rank": 8
               }
             ],
             "l1": "Biotech",
@@ -115166,7 +115591,7 @@
                 "short": 8.8,
                 "highlight": "tight",
                 "ticker_color": "green",
-                "rank": 10
+                "rank": 11
               }
             ],
             "l1": "Biotech",
@@ -115195,7 +115620,7 @@
                 "short": 8.8,
                 "highlight": "tight",
                 "ticker_color": "green",
-                "rank": 10
+                "rank": 11
               }
             ],
             "l1": "Biotech",
@@ -115251,7 +115676,7 @@
                 "inst": "+3.3",
                 "short": 8.3,
                 "highlight": "ma_up",
-                "rank": 7
+                "rank": 8
               }
             ],
             "l1": "Healthcare",
@@ -115423,9 +115848,38 @@
       },
       {
         "name": "Software & Internet",
-        "best_rank": 8,
-        "n": 1,
+        "best_rank": 7,
+        "n": 2,
         "leaves": [
+          {
+            "name": "Software & Internet / Ads & Marketing Tech",
+            "tickers": [
+              {
+                "ticker": "DV",
+                "theme_size": 4,
+                "rs20": 82,
+                "off_high": -12.5,
+                "days": 8,
+                "vars": -5.55,
+                "vars_20ema": -8.11,
+                "rs": 53.8,
+                "price": 10.23,
+                "dollar_vol": 33902377,
+                "adr_pct": 0.0461,
+                "float": null,
+                "eps": null,
+                "sales": null,
+                "inst": null,
+                "short": null,
+                "highlight": "tight",
+                "ticker_color": "green",
+                "rank": 7
+              }
+            ],
+            "l1": "Software & Internet",
+            "l2": "Ads & Marketing Tech",
+            "l3": null
+          },
           {
             "name": "Software & Internet / BPO & IT Services",
             "tickers": [
@@ -115448,7 +115902,7 @@
                 "short": 6.0,
                 "highlight": "ma_up",
                 "ticker_color": "green",
-                "rank": 8
+                "rank": 9
               }
             ],
             "l1": "Software & Internet",
@@ -115459,7 +115913,7 @@
       },
       {
         "name": "Fintech & Crypto",
-        "best_rank": 9,
+        "best_rank": 10,
         "n": 1,
         "leaves": [
           {
@@ -115483,7 +115937,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "ma_up",
-                "rank": 9
+                "rank": 10
               }
             ],
             "l1": "Fintech & Crypto",
@@ -115511,7 +115965,7 @@
           8.0
         ]
       },
-      "n_candidates": 10,
+      "n_candidates": 11,
       "n_floor_dropped": 0,
       "n_no_weekly": 0,
       "n_no_daily": 0,
@@ -115636,6 +116090,23 @@
           "leaves": [
             "Biotech / Neuroscience",
             "Biotech / Psychedelic Medicine"
+          ]
+        },
+        {
+          "ticker": "DV",
+          "d_daily": 0.15,
+          "d_weekly": -0.27,
+          "zone_daily": "band",
+          "zone_weekly": "below",
+          "state": "weekly_broken",
+          "vars": -5.55,
+          "rs": 53.8,
+          "tight": true,
+          "tight_len": 9,
+          "highlight": "tight",
+          "ticker_color": "green",
+          "leaves": [
+            "Software & Internet / Ads & Marketing Tech"
           ]
         },
         {
@@ -116161,7 +116632,7 @@
               {
                 "ticker": "M",
                 "theme_size": 4,
-                "rs20": 93,
+                "rs20": 92,
                 "off_high": -3.3,
                 "days": 15,
                 "vars": 0.56,
@@ -117204,7 +117675,7 @@
               {
                 "ticker": "ETSY",
                 "theme_size": 4,
-                "rs20": 86,
+                "rs20": 85,
                 "off_high": -3.0,
                 "days": 13,
                 "vars": -1.37,
@@ -118083,7 +118554,7 @@
               {
                 "ticker": "NET",
                 "theme_size": 9,
-                "rs20": 93,
+                "rs20": 92,
                 "off_high": -10.5,
                 "days": 12,
                 "vars": 1.4,
@@ -118197,7 +118668,7 @@
               {
                 "ticker": "NET",
                 "theme_size": 9,
-                "rs20": 93,
+                "rs20": 92,
                 "off_high": -10.5,
                 "days": 12,
                 "vars": 1.4,
@@ -118795,7 +119266,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": null,
-                "rank": 4
+                "rank": 5
               }
             ],
             "l1": "Biotech",
@@ -118806,7 +119277,7 @@
       },
       {
         "name": "Metals & Mining",
-        "best_rank": 5,
+        "best_rank": 4,
         "n": 1,
         "leaves": [
           {
@@ -118814,7 +119285,7 @@
             "tickers": [
               {
                 "ticker": "TGB",
-                "lead": 64,
+                "lead": 65,
                 "gap": 0.14,
                 "off_high": -28.1,
                 "days": 0,
@@ -118830,7 +119301,7 @@
                 "inst": null,
                 "short": null,
                 "highlight": "ma_up",
-                "rank": 5
+                "rank": 4
               }
             ],
             "l1": "Metals & Mining",
@@ -119199,7 +119670,7 @@
                 "vars_20ema": -7.74,
                 "rs": 80.8,
                 "price": 280.87,
-                "dollar_vol": 3300253182,
+                "dollar_vol": 3300253075,
                 "adr_pct": 0.0448,
                 "float": null,
                 "eps": null,
@@ -119282,7 +119753,7 @@
                 "vars_20ema": -7.74,
                 "rs": 80.8,
                 "price": 280.87,
-                "dollar_vol": 3300253182,
+                "dollar_vol": 3300253075,
                 "adr_pct": 0.0448,
                 "float": null,
                 "eps": null,
@@ -119645,7 +120116,7 @@
                 "vars_20ema": -2.45,
                 "rs": 7.7,
                 "price": 19.73,
-                "dollar_vol": 286203195,
+                "dollar_vol": 286203199,
                 "adr_pct": 0.0574,
                 "float": null,
                 "eps": null,
@@ -120143,7 +120614,7 @@
               {
                 "ticker": "BIRK",
                 "theme_size": 3,
-                "rs20": 74,
+                "rs20": 73,
                 "off_high": -10.7,
                 "days": 9,
                 "vars": -8.57,
@@ -120475,7 +120946,7 @@
                 "vars_20ema": -2.17,
                 "rs": 11.5,
                 "price": 19.73,
-                "dollar_vol": 294302285,
+                "dollar_vol": 294302288,
                 "adr_pct": 0.0581,
                 "float": null,
                 "eps": null,
@@ -121029,7 +121500,7 @@
                 "vars_20ema": -1.9,
                 "rs": 61.5,
                 "price": 20.95,
-                "dollar_vol": 291255871,
+                "dollar_vol": 291255874,
                 "adr_pct": 0.0581,
                 "float": null,
                 "eps": null,
@@ -121507,7 +121978,7 @@
                 "vars_20ema": 6.28,
                 "rs": 80.8,
                 "price": 392.22,
-                "dollar_vol": 1333213276,
+                "dollar_vol": 1333213296,
                 "adr_pct": 0.0564,
                 "float": null,
                 "eps": null,
@@ -121542,7 +122013,7 @@
                 "vars_20ema": 6.28,
                 "rs": 80.8,
                 "price": 392.22,
-                "dollar_vol": 1333213276,
+                "dollar_vol": 1333213296,
                 "adr_pct": 0.0564,
                 "float": null,
                 "eps": null,
@@ -121864,7 +122335,7 @@
                 "vars_20ema": -1.61,
                 "rs": 50.0,
                 "price": 20.79,
-                "dollar_vol": 292456047,
+                "dollar_vol": 292456048,
                 "adr_pct": 0.0576,
                 "float": null,
                 "eps": null,
@@ -122184,7 +122655,7 @@
               {
                 "ticker": "TE",
                 "theme_size": 5,
-                "rs20": 98,
+                "rs20": 97,
                 "off_high": -8.9,
                 "days": 18,
                 "vars": -3.51,
@@ -122212,7 +122683,7 @@
               {
                 "ticker": "ENPH",
                 "theme_size": 5,
-                "rs20": 97,
+                "rs20": 96,
                 "off_high": -13.6,
                 "days": 18,
                 "vars": 0.72,
@@ -122247,7 +122718,7 @@
               {
                 "ticker": "WEN",
                 "theme_size": 5,
-                "rs20": 81,
+                "rs20": 80,
                 "off_high": -7.1,
                 "days": 16,
                 "vars": -9.64,

@@ -117,9 +117,21 @@ jobs:
           key: fundamentals-db-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: fundamentals-db-
 
+      # Steps 7 and 7b read Finviz through CloakBrowser, which downloads its
+      # own Chromium (about 200 MB) to ~/.cloakbrowser on first launch. The
+      # key follows the lockfile, so a new cloakbrowser version saves a new
+      # entry and the old binary is not kept.
+      - name: Restore CloakBrowser binary cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cloakbrowser
+          key: cloakbrowser-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+          restore-keys: cloakbrowser-${{ runner.os }}-
+
       - name: Run daily workflow
         env:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          CLOAKBROWSER_LICENSE_KEY: ${{ secrets.CLOAKBROWSER_LICENSE_KEY }}
         run: |
           uv run python run_daily_workflow.py
 

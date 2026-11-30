@@ -7,13 +7,15 @@ a broken fetch keeps the workflow green and the tab shows an old roster.
 whose rows live only in an embedded JSON block. A parser that finds nothing
 must raise, not report an empty market.
 
-**The User-Agent.** Finviz answers 403 to an old Chrome agent. That blocked
-this step from 2026-09-29 to 2026-11-18.
+**A Cloudflare challenge.** From 2026-11-24 Finviz challenged GitHub
+runners. A challenge that does not clear must stop the fetch, not return an
+empty roster.
 
 **Paging.** The page holds 20 rows; the screen held 252 on 2026-11-18. Reading
 one page drops most of the roster with nothing on screen to say so.
 """
 
+import contextlib
 import json
 import tempfile
 import unittest
@@ -21,6 +23,7 @@ from pathlib import Path
 from unittest import mock
 
 from src.data_collection import fetch_short_interest as si
+from src.data_collection import finviz_browser
 
 
 def _row(ticker, short, **numbers):
@@ -76,18 +79,26 @@ class BuildRowsTests(unittest.TestCase):
 
 class FetchTests(unittest.TestCase):
     def _fetch(self, pages):
-        get = mock.Mock(side_effect=pages)
-        with mock.patch.object(si, "_get_page", get), \
+        page = object()
+        opened = mock.Mock(return_value=contextlib.nullcontext(page))
+        fetch = mock.Mock(side_effect=pages)
+        with mock.patch.object(si.finviz_browser, "open_page", opened), \
+                mock.patch.object(si.finviz_browser, "fetch_html", fetch), \
                 mock.patch.object(si.time, "sleep"):
-            return si.fetch_short_interest(), get
+            out = si.fetch_short_interest()
+        # One browser for the whole screen, one page for every request.
+        opened.assert_called_once_with()
+        self.assertTrue(all(c.args[0] is page for c in fetch.call_args_list))
+        return out, fetch
 
     def test_reads_every_page(self):
         first = [_row(f"A{i}", 50.0 - i) for i in range(20)]
         second = [_row("LAST", 10.5)]
-        out, get = self._fetch([_page(first, total=21), _page(second, total=21)])
+        out, fetch = self._fetch([_page(first, total=21), _page(second, total=21)])
 
         self.assertEqual(len(out["rows"]), 21)
-        self.assertEqual([c.args[0] for c in get.call_args_list], [1, 21])
+        self.assertEqual([c.args[1] for c in fetch.call_args_list],
+                         [si.page_url(1), si.page_url(21)])
 
     def test_an_empty_screen_warns(self):
         with self.assertLogs(si.logger, level="WARNING") as logs:
@@ -96,16 +107,17 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(out["rows"], [])
         self.assertTrue(any("no rows" in m.lower() for m in logs.output))
 
-    def test_requests_the_screen_with_the_configured_user_agent(self):
-        response = mock.Mock(text=_page([]))
-        with mock.patch.object(si.requests, "get", return_value=response) as get:
-            si._get_page(1)
+    def test_a_challenge_that_never_clears_raises(self):
+        with self.assertRaises(finviz_browser.FinvizChallengeError):
+            self._fetch(finviz_browser.FinvizChallengeError("still challenged"))
 
-        _, kwargs = get.call_args
-        self.assertEqual(kwargs["headers"]["User-Agent"],
-                         si.CONFIG["fundamental_data"]["user_agent"])
-        self.assertEqual(kwargs["params"]["f"], si.SI_FILTERS)
-        self.assertEqual(kwargs["params"]["o"], "-shortinterestshare")
+    def test_the_page_url_carries_the_screen(self):
+        url = si.page_url(21)
+        self.assertTrue(url.startswith(si.SCREENER_URL + "?"))
+        self.assertIn("v=131", url)
+        self.assertIn("o=-shortinterestshare", url)
+        self.assertIn("r=21", url)
+        self.assertIn("f=" + si.SI_FILTERS.replace(",", "%2C"), url)
 
 
 class WriteTests(unittest.TestCase):

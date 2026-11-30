@@ -118,7 +118,7 @@ jobs:
           restore-keys: fundamentals-db-
 
       # Steps 7 and 7b read Finviz through CloakBrowser, which downloads its
-      # own Chromium (about 200 MB) to ~/.cloakbrowser on first launch. The
+      # own Chromium (516 MB on Windows, 2026-11-29) to ~/.cloakbrowser on first launch. The
       # key follows the lockfile, so a new cloakbrowser version saves a new
       # entry and the old binary is not kept.
       - name: Restore CloakBrowser binary cache

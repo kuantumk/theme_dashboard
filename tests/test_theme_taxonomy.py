@@ -11,14 +11,16 @@ class TaxonomyPathTests(unittest.TestCase):
         # A relative config path read as {} from tests/, and lru_cache kept it.
         load_taxonomy.cache_clear()
         cwd = os.getcwd()
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
+        # Return to cwd before the temp folder is deleted: Windows refuses to
+        # delete the current working directory.
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
                 os.chdir(tmp)
                 self.assertTrue(load_taxonomy())
                 self.assertTrue(validate_path("AI / Data Center / Memory"))
-        finally:
-            os.chdir(cwd)
-            load_taxonomy.cache_clear()
+            finally:
+                os.chdir(cwd)
+                load_taxonomy.cache_clear()
 
 
 class StrictTagTests(unittest.TestCase):

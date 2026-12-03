@@ -23,9 +23,10 @@ LA = ZoneInfo("America/Los_Angeles")
 
 class SessionWindowTests(unittest.TestCase):
     def test_the_task_time_names_that_session(self):
-        # 13:40 Pacific is 16:40 New York, in both winter and summer.
-        self.assertEqual(push.session_date(datetime(2026, 12, 3, 13, 40, tzinfo=LA)), "2026-12-03")
-        self.assertEqual(push.session_date(datetime(2027, 6, 3, 13, 40, tzinfo=LA)), "2027-06-03")
+        # The task fires at 13:30-13:45 Pacific, 16:30-16:45 New York, in both
+        # winter and summer.
+        self.assertEqual(push.session_date(datetime(2026, 12, 3, 13, 37, tzinfo=LA)), "2026-12-03")
+        self.assertEqual(push.session_date(datetime(2027, 6, 3, 13, 37, tzinfo=LA)), "2027-06-03")
 
     def test_before_the_close_is_refused(self):
         # Before the open the Current Volume leg leaves about one row.

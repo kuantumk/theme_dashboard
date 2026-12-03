@@ -5,49 +5,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 import src.themes.tag_new_tickers as tagger
-from src.themes.tag_new_tickers import (
-    ThemeSyncResult,
-    apply_google_sheet_ground_truth,
-    themes_match,
-    write_sync_audit,
-)
+from src.themes.tag_new_tickers import ThemeSyncResult, write_sync_audit
 from src.themes.theme_registry import filter_untagged, is_untagged
-
-
-class ThemeSyncTests(unittest.TestCase):
-    def test_google_sheet_ground_truth_freezes_locked_canonical_tags(self) -> None:
-        # git_locked_themes (default true) freezes existing canonical tags: the
-        # sheet never overwrites them, but the ticker is still treated as ground
-        # truth so it won't fall back into Gemini classification. Re-tagging an
-        # existing ticker requires the explicit `python -m src.themes.retag` CLI.
-        existing = {"VSTS": ["Aerospace & Defense / Components"]}
-        google_sheet = {"VSTS": ["Business Services / Uniform Rental & Workplace Supplies"]}
-
-        updated, ground_truth_tickers, updates = apply_google_sheet_ground_truth(
-            ticker_themes=existing,
-            tickers={"VSTS"},
-            google_sheet_themes=google_sheet,
-        )
-
-        self.assertEqual(updated["VSTS"], ["Aerospace & Defense / Components"])
-        self.assertEqual(ground_truth_tickers, {"VSTS"})
-        self.assertEqual(updates, [])
-
-    def test_theme_match_ignores_array_order(self) -> None:
-        self.assertTrue(
-            themes_match(
-                ["AI - Infra / Optics", "AI - Infra / Power/Cooling"],
-                ["AI - Infra / Power/Cooling", "AI - Infra / Optics"],
-            )
-        )
 
 
 class SyncAuditTests(unittest.TestCase):
     def test_sync_audit_includes_untagged_and_profile_candidates(self) -> None:
         result = ThemeSyncResult(
-            ticker_themes={},
-            google_sheet_tickers=[],
-            google_sheet_updates=[],
             profile_candidates=["AIM", "SGL"],
             untagged_tickers=["AIM"],
         )
@@ -84,7 +48,7 @@ class UntaggedPredicateTests(unittest.TestCase):
 
 
 class SlimmedSyncTests(unittest.TestCase):
-    def test_sync_surfaces_untagged_without_classifying(self) -> None:
+    def test_sync_surfaces_untagged_without_writing_tags(self) -> None:
         store = {
             "OLD": ["AI / Data Center / Memory"],
             "UNC": ["Uncategorized"],
@@ -92,42 +56,15 @@ class SlimmedSyncTests(unittest.TestCase):
         }
         warmed = []
 
-        def fake_save(mapping):
-            store.clear()
-            store.update({k: list(v) for k, v in mapping.items()})
-
-        with patch.object(tagger, "load_existing_themes", side_effect=lambda: {k: list(v) for k, v in store.items()}), \
-             patch.object(tagger, "import_google_sheet_themes", return_value={"SHT": ["Space / Launch"]}), \
-             patch.object(tagger, "ensure_company_profiles", side_effect=lambda t: warmed.extend(t) or {}), \
-             patch.object(tagger, "save_ticker_themes", side_effect=fake_save), \
-             patch.object(tagger, "load_ticker_themes", side_effect=lambda: {k: list(v) for k, v in store.items()}), \
-             patch.object(tagger, "write_sync_audit", return_value="unused.json"):
-            result = tagger.sync_screened_ticker_themes({"OLD", "UNC", "SGL", "NEW", "SHT"})
+        with patch.object(tagger, "load_ticker_themes", side_effect=lambda: {k: list(v) for k, v in store.items()}),              patch.object(tagger, "ensure_company_profiles", side_effect=lambda t: warmed.extend(t) or {}),              patch("src.themes.theme_registry.save_ticker_themes") as save,              patch.object(tagger, "write_sync_audit", return_value="unused.json"):
+            result = tagger.sync_screened_ticker_themes({"OLD", "UNC", "SGL", "NEW"})
 
         # Untagged worklist: missing entry + Uncategorized-only; Singleton-only excluded.
         self.assertEqual(result.untagged_tickers, ["NEW", "UNC"])
-        # Sheet onboarding for a brand-new ticker still works.
-        self.assertEqual(store["SHT"], ["Space / Launch"])
-        # Existing canonical tags untouched.
-        self.assertEqual(store["OLD"], ["AI / Data Center / Memory"])
         # Profile cache warmed for the broader generic set (Singleton included).
         self.assertEqual(sorted(warmed), ["NEW", "SGL", "UNC"])
-        # No classification happened: the untagged ticker was not written.
-        self.assertNotIn("NEW", store)
-
-    def test_sync_survives_sheet_failure(self) -> None:
-        store = {"UNC": ["Uncategorized"]}
-
-        with patch.object(tagger, "load_existing_themes", side_effect=lambda: {k: list(v) for k, v in store.items()}), \
-             patch.object(tagger, "import_google_sheet_themes", side_effect=RuntimeError("sheet down")), \
-             patch.object(tagger, "ensure_company_profiles", side_effect=lambda t: {}), \
-             patch.object(tagger, "save_ticker_themes", side_effect=lambda m: None), \
-             patch.object(tagger, "load_ticker_themes", side_effect=lambda: {k: list(v) for k, v in store.items()}), \
-             patch.object(tagger, "write_sync_audit", return_value="unused.json"):
-            result = tagger.sync_screened_ticker_themes({"UNC", "NEW"})
-
-        self.assertEqual(result.untagged_tickers, ["NEW", "UNC"])
-        self.assertEqual(result.google_sheet_tickers, [])
+        # The retag CLI is the only write path for tags.
+        save.assert_not_called()
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ Runs the complete stock screening pipeline:
 5. Run all screeners (5b: EMA20 cross setups)
 6. Consolidate results
 7. Fetch fundamentals for screened tickers (7b: short interest)
-8. Sync Google Sheet ground truth + surface untagged tickers
+8. Warm company profiles + surface untagged tickers
 9. Analyze theme strength (9b: L1 radar)
 10. Generate daily report
 
@@ -219,14 +219,13 @@ def run_daily_workflow():
                  lambda: fetch_and_write_short_interest(date_str), critical=False)
 
         # LLM classification happens in the weekday audit routine, not here.
-        sync_result = run_step("8. Sync Sheet ground truth + surface untagged tickers",
+        sync_result = run_step("8. Warm company profiles + surface untagged tickers",
                                lambda: sync_screened_ticker_themes(all_tickers),
                                critical=False)
         untagged_tickers = sync_result.untagged_tickers if sync_result else []
         if sync_result:
             logger.info(
-                f"Theme sync: {len(sync_result.google_sheet_updates)} sheet updates, "
-                f"{len(sync_result.profile_candidates)} profiles warmed, "
+                f"Theme sync: {len(sync_result.profile_candidates)} profiles warmed, "
                 f"{len(untagged_tickers)} untagged awaiting routine"
             )
 

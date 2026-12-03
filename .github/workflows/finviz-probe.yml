@@ -1,0 +1,74 @@
+name: Finviz challenge probe
+
+# Reads Finviz from a GitHub runner the way steps 7 and 7b do, and uploads
+# what the browser saw when Finviz refused a page. Commits and deploys
+# nothing. Run it by hand to find out why step 7b's Cloudflare challenge
+# does not clear on a runner (first seen 2026-12-02) while it passes from a
+# home machine.
+
+on:
+  workflow_dispatch:
+    inputs:
+      quotes:
+        description: "Quote pages to read before the SI screen (step 7 reads 30-100)"
+        default: "0"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      # The free CloakBrowser key allows one browser session at a time, so a
+      # probe during the daily run could fail that run's Finviz steps.
+      - name: Stop if the daily workflow is running
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          running=$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow daily-screening.yml \
+            --status in_progress --json databaseId --jq length)
+          if [ "${running}" != "0" ]; then
+            echo "::error::daily-screening is running; start the probe after it ends."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      # Same install as the daily run, so the probe's browser has the same
+      # system libraries.
+      - name: Install Python dependencies
+        run: |
+          uv sync --locked
+          uv run playwright install --with-deps chromium
+
+      # Restore only: the daily workflow owns this cache.
+      - name: Restore CloakBrowser binary cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cloakbrowser
+          key: cloakbrowser-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+          restore-keys: cloakbrowser-${{ runner.os }}-
+
+      - name: Probe Finviz
+        env:
+          CLOAKBROWSER_LICENSE_KEY: ${{ secrets.CLOAKBROWSER_LICENSE_KEY }}
+          FINVIZ_EVIDENCE_DIR: finviz-evidence
+          QUOTES: ${{ inputs.quotes }}
+        run: uv run python tools/probe_finviz.py --quotes "${QUOTES}"
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: finviz-evidence-${{ github.run_id }}
+          path: finviz-evidence
+          if-no-files-found: ignore
+          retention-days: 14

@@ -60,7 +60,7 @@ uv run python -m unittest discover -s tests
 5. **Screeners** pattern filters (listed in `config/workflow_config.yaml`) run sequentially in one process (`run_screener.py --all`): each master parquet is read once, zero-filled, and every screener is applied to its own copy → per-screener `*.parquet`. Masters are chosen by the date in their file name, newest first. Then **step 5b** finds the EMA20 cross setups for the 20EMA tab → `screening_output/ema20/*.parquet` (non-critical; see 20EMA tab below).
 6. **Consolidate** union all screener tickers and the 20EMA setups (derived from the per-screener parquet) → committed `data/screened_union.json` (`{date, tickers}`, the tag-audit routine's worklist). No `.txt` is written.
 7. **Fundamentals** float, EPS Q/Q, Sales Q/Q, Inst Trans and short% from Finviz quote pages → `data/fundamentals.db` (SQLite, 7-day cache). The file is gitignored, so CI keeps it between runs with `actions/cache` (a new key each run, restoring the newest). Without that, every run fetched all ~800 screened tickers at 2 s each, about 30 minutes of a 47-minute job (2026-11-19 to 11-24). With it, a run fetches only new tickers and rows older than 7 days, so the fundamental columns can be up to 7 days old. **⛔ Steps 7 and 7b read Finviz through CloakBrowser (`src/data_collection/finviz_browser.py`), not an HTTP client.** From 2026-11-24 Finviz answered Python `requests` from GitHub runners with a Cloudflare managed challenge (403, `cf-mitigated: challenge`, title "Just a moment..."), while the same request from a home machine got 200. CloakBrowser is a patched Chromium that sets its own Chrome identity, so no User-Agent is configured. Each step opens one browser, reuses one page and closes it before the next step: the free key allows one session at a time. A challenge is waited out in 1-second steps that read the cookies (the CloakBrowser README says `page.wait_for_timeout()` and one long sleep make it fail), up to 30 s. A challenge that stays up raises; in step 7 it ends the step instead of a 30 s wait on every ticker. CI reads the key from the `CLOAKBROWSER_LICENSE_KEY` secret and caches its Chromium (516 MB measured on Windows) in `~/.cloakbrowser`. Auto-update stays on, and a step after the run deletes every build but the newest, because CloakBrowser keeps old builds and the restored cache would otherwise gain one each time `uv.lock` changes. Both steps are non-critical, so a missing key or a failed launch keeps the run green and leaves stale Finviz data. Then **step 7b** runs one Finviz Ownership screen for the SI tab → committed `data/short_interest.json` (non-critical; see SI Tab below)
-8. **Theme Sync** Google Sheet ground truth + profile-cache warming + untagged surfacing → `data/ticker_themes.json` (no LLM here — classification happens in the weekday tag-audit routine, see Theme Taxonomy below)
+8. **Theme Sync** profile-cache warming + untagged surfacing. It reads `data/ticker_themes.json` and never writes it (no LLM here — classification happens in the weekday tag-audit routine, see Theme Taxonomy below)
 9. **Theme Scoring** dual-metric (strength + confirmation) with actionability overlay
 10. **Report** markdown daily report → `reports/` (includes "Untagged tickers awaiting audit")
 
@@ -197,7 +197,7 @@ Two of the user's other repos depend on this one, and neither shows up in a grep
 - **`src/data_collection/`** — external data: yfinance prices, Finviz fundamentals, barchart breadth
 - **`src/indicators/`** — technical indicator calculation and RS_STS% (PERCENTRANK vs SPY)
 - **`src/screening/`** — master table generation + screeners in `screeners/` subdir
-- **`src/themes/`** — Sheet ground-truth sync (`tag_new_tickers.py`), retag CLI, theme strength scoring, Google Sheets import
+- **`src/themes/`** — step 8 sync (`tag_new_tickers.py`), retag CLI, theme strength scoring
 - **`src/reporting/`** — daily markdown reports, dashboard JSON export, earnings pivot scanner
 - **`docs/`** — GitHub Pages web dashboard (index.html, app.js, style.css + data JSONs)
 - **`docs/solutions/`** — documented solutions to past problems (bugs, architecture patterns, conventions), organized by category with YAML frontmatter (`module`, `tags`, `problem_type`). Relevant when implementing or debugging in an area one of them covers — several record vendor-API traps that cost a full session to diagnose the first time.
@@ -412,28 +412,26 @@ Theme Viz, VARS Viz, Momentum Viz, 20EMA Viz, Volume Viz and ETF Viz each plot t
 
 **Trading-narrative separation**: `Clean Energy` and `Oil & Gas` are sibling L1s, never children of a generic `Energy` node — fuel-cell stocks (BE, FCEL) never share L1 with oilfield-services stocks (PUMP, HAL).
 
-**Three sources, one canonical form** — and which one wins matters:
+**Two sources, one canonical form:**
 
-| Source | Format today | Authority |
-|--------|--------------|-----------|
+| Source | Format | Authority |
+|--------|--------|-----------|
 | `config/theme_taxonomy.yaml` | Tree of `L1 → L2 → L3` | **Schema** — `validate_path` rejects anything not here |
 | `data/ticker_themes.json` | `{ticker: ["L1 / L2 / L3"]}` slash-delimited | **Ground truth** for tags |
-| Google Sheet (`google_sheet_gid`) | Free-form labels, often legacy (`"AI - Memory & Storage"`, `"Drones"`, `"Solar"`) | **Human curation input only** — never overrides existing canonical tags |
 
-The Sheet is *not* synced to the new taxonomy. Live code translates its labels through the `OLD_TO_NEW` table in `src/themes/legacy_aliases.py` (the alias map the May 2026 migration produced; the one-shot migration script itself is deleted) on every import, then validates each result against the taxonomy. Anything that fails to resolve to a valid path is dropped with a `Sheet alias guard dropped` log line. When you spot one of those, add the new alias to `OLD_TO_NEW` — don't edit the Sheet to match. **market_history** maps its pre-taxonomy tags with `normalize_legacy_themes` from the same module, so keep that function.
-
-**`apply_google_sheet_ground_truth` defences** (`src/themes/tag_new_tickers.py`):
-1. Keep a label that is already a valid stored tag; otherwise alias-remap it via `legacy_aliases.normalize_legacy_theme`.
-2. Validate the result with the strict `theme_taxonomy.is_valid_tag` (which also rejects a bare L1 whose L1 has children); drop on failure. The lenient `validate_path` let the Sheet's bare `Space` / `Nuclear` / `Cybersecurity` labels skip their remap and land as bare-L1 tags.
-3. Honour `git_locked_themes: true` — never overwrite a ticker that already has canonical tags. Brand-new tickers and ones whose only existing tag is `Uncategorized`/`Singleton` *do* accept the sheet's value (so onboarding still works). To re-tag an existing canonical ticker, use the explicit CLI (`--paths` is required — the caller supplies the judgment):
+**The retag CLI is the only write path for tags**, for corrections and first-time classification alike, used by humans and by the tag-audit routine. `--paths` is required: the caller supplies the judgment.
    ```bash
    uv run python -m src.themes.retag --ticker NVDA --reason "Announced AI infra pivot" \
      --paths "AI / Data Center / Cloud & Hyperscalers"
    ```
 
+**The Google Sheet's theme tab is not a source.** Step 8 read it until 2026-12, under a lock that let it write only tickers with no canonical tag. On 2026-12-02 all 241 of its tickers already had canonical tags in the repo, and no daily run had changed a tag since 2026-07-02, so the read was removed. Its labels are the old coarse ones (70 of 241 disagreed with the repo). Do not bring the read back: in May 2026 it silently re-introduced 114 legacy labels. The same spreadsheet's Lev ETF and Industry tabs still feed the dashboard, which is why `GOOGLE_SHEET_ID` stays.
+
+`src/themes/legacy_aliases.py` keeps the `OLD_TO_NEW` table the May 2026 migration produced. `resolve_l1` reads it for display, and **market_history** maps its pre-taxonomy tags with `normalize_legacy_themes`, so keep that function.
+
 **Display-layer defensive parsing** — `theme_taxonomy.resolve_l1(name)` is a total helper used by `export_dashboard_data.py:_attach_hierarchy`. It recognises canonical paths, known legacy aliases, and unknown `"L1 - rest"` prefixes where the prefix is still a real taxonomy L1 — so a stray legacy label like `"AI - Some New Concept"` still buckets into the AI L1 instead of becoming an orphan. Strict callers (the retag CLI, audit tooling) should still use `validate_path`; `resolve_l1` is for rendering only.
 
-**Bare-L1 paths: when valid** — A one-segment path like `"Quantum Computing"` is valid *only* for L1s with no children in `theme_taxonomy.yaml` (currently `Quantum Computing` and `Singleton`). For any L1 with children — `Space`, `Cybersecurity`, `Nuclear`, `AI`, etc. — a bare-L1 path is a **tagging bug**, even though `validate_path` accepts it (the validator returns True whenever L2 is `None`, regardless of whether the L1 has children). Use `is_valid_tag` wherever a tag is written — the Sheet sync and the retag CLI both do. Symptom: the leaf is a bare L1 name in every leaf list and zone-map cluster row.
+**Bare-L1 paths: when valid** — A one-segment path like `"Quantum Computing"` is valid *only* for L1s with no children in `theme_taxonomy.yaml` (currently `Quantum Computing` and `Singleton`). For any L1 with children — `Space`, `Cybersecurity`, `Nuclear`, `AI`, etc. — a bare-L1 path is a **tagging bug**, even though `validate_path` accepts it (the validator returns True whenever L2 is `None`, regardless of whether the L1 has children). Use `is_valid_tag` wherever a tag is written — the retag CLI does. Symptom: the leaf is a bare L1 name in every leaf list and zone-map cluster row.
 
 When auto-tagging, retagging, or hand-editing an L1-with-children ticker, the classifier MUST pick an L2. If no existing L2 fits, add one to `theme_taxonomy.yaml` or fall back to `Singleton`. **Never write a bare-L1 path for an L1 with children.** Audit existing tags with:
 
@@ -451,7 +449,7 @@ for ticker, paths in ticker_themes.items():
 
 **Audit tooling** — `uv run python tools/audit_theme_tags.py` (exit 1 on `[BUG]` findings only) covers the mechanical checks plus the `[UNTAGGED]` worklist (`data/screened_union.json` — the committed `{date, tickers}` the daily workflow writes — diffed against `data/ticker_themes.json` via `theme_registry.is_untagged`: missing/empty/`Uncategorized`-only; `Singleton`-only excluded). The `audit-theme-tags` skill (`.claude/skills/audit-theme-tags/SKILL.md`) wraps it with the AI-judgment phases — it's both the routine's playbook and the interactive one.
 
-**Auto-tagging vs locking** — `git_locked_themes: true` originally short-circuited the (since-removed) 30-day Gemini revalidation loop. After the May 2026 regression (the Sheet sync silently re-introduced 114 legacy labels), the lock also applies to `apply_google_sheet_ground_truth`. Any future code that mutates `data/ticker_themes.json` (new screener, audit job, etc.) MUST consult this flag before overwriting an existing ticker. The retag CLI is the only sanctioned bypass — used by humans and by the tag-audit routine alike.
+**No automated path writes a tag.** The daily workflow only reads `data/ticker_themes.json`. Any future code that wants to change a tag (new screener, audit job, etc.) goes through the retag CLI, never a direct write.
 
 
 ### Day-pattern Ticker Coloring
@@ -636,7 +634,7 @@ These suppress only the EMA/SMA rows while keeping the main series title, OHLC, 
 
 All workflow parameters live in `config/workflow_config.yaml` (lookback windows, RS thresholds, screener list, scoring coefficients, theme settings).
 
-Environment variables (`.env`): `GOOGLE_SHEET_ID` (theme taxonomy sheet), `CLOAKBROWSER_LICENSE_KEY` (CloakBrowser key for the Finviz steps 7 and 7b; locally `uv run python -m cloakbrowser login` saves it to `~/.cloakbrowser/license.key` instead).
+Environment variables (`.env`): `GOOGLE_SHEET_ID` (the spreadsheet whose Lev ETF and Industry tabs feed the ETF tabs), `CLOAKBROWSER_LICENSE_KEY` (CloakBrowser key for the Finviz steps 7 and 7b; locally `uv run python -m cloakbrowser login` saves it to `~/.cloakbrowser/license.key` instead).
 
 ## CI/CD
 

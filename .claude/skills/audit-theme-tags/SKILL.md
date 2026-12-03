@@ -26,7 +26,7 @@ Triggers:
 | 2 | **Bare-L1 paths** are valid ONLY for L1s with empty `children:` (currently `Quantum Computing` and `Singleton`). Every other L1 requires at least L2. | `tools/audit_theme_tags.py` — `validate_path` does NOT catch this |
 | 3 | **1–3 paths per ticker.** Use multiple paths for genuinely diversified businesses (AMZN = `Software & Internet / E-commerce` + `AI / Data Center / Cloud & Hyperscalers`). | `tools/audit_theme_tags.py` flags >3 |
 | 4 | **`Singleton` is the escape hatch** for tickers with no peer group. Don't shoehorn a Singleton into a generic L1 just to avoid the label. | Human/AI judgment |
-| 5 | **Existing tags are git-locked.** Sheet sync and any other automated path WILL NOT overwrite a canonical tag. The `retag` CLI is the only sanctioned write path — for corrections AND for first-time classification. | `tag_new_tickers.py:apply_google_sheet_ground_truth` |
+| 5 | **The `retag` CLI is the only write path** — for corrections AND for first-time classification. The daily workflow reads tags and never writes them. | `src/themes/retag.py` |
 
 ## Workflow
 
@@ -161,7 +161,7 @@ When running interactively, stop at the PR. When running as the weekday routine,
 ## Anti-patterns
 
 - **Don't run between 1:30 PM and ~5:00 PM PT on weekdays** — the daily-screening workflow starts at 1:30 PM PT and its results commit lands 4:01–4:57 PM PT (observed range); racing it means rebasing against a moving main and auditing a half-updated worklist. The routine is scheduled at 5:30 PM PT for this reason.
-- **Don't bulk-rewrite after a taxonomy edit.** This skill is for ongoing quality, not migration; a taxonomy rename is a deliberate one-off change made with the retag CLI (the May 2026 migration script is deleted — it rebuilt tags from a stale snapshot and ignored `git_locked_themes`).
+- **Don't bulk-rewrite after a taxonomy edit.** This skill is for ongoing quality, not migration; a taxonomy rename is a deliberate one-off change made with the retag CLI (the May 2026 migration script is deleted — it rebuilt tags from a stale snapshot and overwrote existing canonical tags).
 - **Don't bypass the retag CLI** by hand-editing `data/ticker_themes.json`. The CLI validates against the taxonomy and appends an audit trail; hand-edits do neither.
 - **Don't `--paths` your way around a bare-L1 finding** without picking a real L2. If no existing L2 fits, add one to `theme_taxonomy.yaml` first, then retag.
 - **Don't churn Singletons.** `Singleton`-only tickers are excluded from `[UNTAGGED]` on purpose — they were deliberately classified. Only the capped, evidence-based rescue pass in Phase 4 revisits them.

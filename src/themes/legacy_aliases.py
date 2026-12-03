@@ -1,17 +1,12 @@
 """Legacy theme label aliasing.
 
-Bridges historical theme strings (still present in the curated Google Sheet
-and in any cached LLM output) to the canonical hierarchical paths defined in
-``config/theme_taxonomy.yaml``.
+Bridges historical theme strings (in back-dated files and archives) to the
+canonical hierarchical paths defined in ``config/theme_taxonomy.yaml``.
 
 ``OLD_TO_NEW`` below is the alias table the May 2026 taxonomy migration
-produced. Live code (``apply_google_sheet_ground_truth``, the dashboard
-exporter, …) translates stale labels through it on the fly, and the
-market_history archive maps pre-taxonomy tags with ``normalize_legacy_themes``.
-
-When a new stale label appears in the Google Sheet that has no mapping here,
-``normalize_legacy_theme`` returns ``None`` and the caller drops it. Add the
-new entry to ``OLD_TO_NEW`` and the correction propagates automatically.
+produced. ``theme_taxonomy.resolve_l1`` translates stale labels through it
+for display, and the market_history archive maps pre-taxonomy tags with
+``normalize_legacy_themes``. An unknown label maps to ``None``.
 """
 
 from __future__ import annotations

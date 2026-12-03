@@ -56,14 +56,7 @@ themes:
   metadata_file: "data/ticker_themes.json"
   company_metadata_file: "data/ticker_company_metadata.json"
   review_state_file: "data/theme_review_state.json"
-  google_sheet_gid: "2036042729"
   company_metadata_cache_days: 90
-
-  # When true, existing tickers in data/ticker_themes.json are treated as
-  # ground truth: the Sheet sync never overwrites a canonical tag, and the
-  # explicit `python -m src.themes.retag` CLI is the only sanctioned mutation
-  # path (used by humans and by the weekday audit routine).
-  git_locked_themes: true
 
   dashboard_theme_limit: 30
   dashboard_tickers_per_theme: 10

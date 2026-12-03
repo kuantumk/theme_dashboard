@@ -36,6 +36,7 @@ from src.data_collection.barchart_breadth import get_market_breadth, write_marke
 from src.data_collection.fetch_fundamental_data import batch_fetch_fundamentals
 from src.data_collection.fetch_short_interest import (
     fetch_short_interest,
+    roster_date,
     write_short_interest,
 )
 from src.screening.run_screener import master_files_by_date
@@ -165,6 +166,14 @@ def latest_master():
 
 
 def fetch_and_write_short_interest(date_str):
+    # Finviz can show a GitHub runner an interactive "Verify you are human"
+    # check on this screen after step 7's quote pages, so a scheduled task on
+    # the user's machine pushes the session's roster before this run
+    # (scripts/push_short_interest.py). The fetch below is the fallback for a
+    # day that push did not happen.
+    if roster_date() == date_str:
+        logger.info(f"Short interest: the {date_str} roster is already in the repo; skipping the fetch")
+        return
     # The screen carries a Current Volume leg, so it must run after the
     # close: before the open it returns an empty table.
     payload = fetch_short_interest()

@@ -21,9 +21,10 @@ Cloudflare challenge. A challenge that does not clear raises: it must never
 read as an empty screen.
 
 ⛔ ``Current Volume`` makes this screen time-of-day dependent. Before the open
-no ticker has 750K of current volume, so the screen is empty. The daily
-workflow runs after the close, where current volume is the full session. Keep
-this step inside that workflow.
+no ticker has 750K of current volume, so the screen is empty. Run it only
+after the close, where current volume is the full session: the user's
+scheduled task (``scripts/push_short_interest.py``) and the daily workflow's
+fallback both do.
 """
 
 import argparse
@@ -170,6 +171,18 @@ def latest_session_date() -> str:
     if masters:
         return Path(masters[-1]).stem.replace("master_", "")
     return date.today().isoformat()
+
+
+def roster_date(path=None) -> Optional[str]:
+    """Session date of the roster on disk, or None when it has no rows."""
+    path = Path(path) if path is not None else SHORT_INTEREST_FILE
+    if not path.exists():
+        return None
+    with open(path, encoding="utf-8") as fh:
+        payload = json.load(fh)
+    if not payload.get("rows"):
+        return None
+    return payload.get("date") or None
 
 
 def write_short_interest(payload: Dict, report_date: str, out_file=None) -> Path:

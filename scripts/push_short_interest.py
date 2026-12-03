@@ -1,7 +1,8 @@
 """Fetch the SI screen on this machine and push the roster to main.
 
-A Windows scheduled task runs this after the close and before the daily
-workflow's 22:15 UTC dispatch (see ``register_si_task.ps1``). The daily run
+The Claude desktop scheduled task ``si-roster-push`` (weekdays 13:30
+Pacific, Sonnet 5.5) runs this after the close and before the daily
+workflow's 22:15 UTC dispatch. The daily run
 finds this session's roster in ``data/short_interest.json`` and skips its own
 fetch. Finviz can show a GitHub runner an interactive "Verify you are human"
 check on this screen after step 7's quote pages (2026-12-02/03); from this

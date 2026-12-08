@@ -1,33 +1,174 @@
 {
-  "report_date": "2026-12-07",
-  "down": [],
+  "report_date": "2026-12-08",
+  "down": [
+    {
+      "name": "EV & Autonomous",
+      "best_rank": 1,
+      "avg_perf_1w": -13.4,
+      "n": 1,
+      "leaves": [
+        {
+          "name": "EV & Autonomous / EV Manufacturers",
+          "avg_perf_1w": -13.4,
+          "tickers": [
+            {
+              "ticker": "NIO",
+              "perf_1w": -13.4,
+              "streak": 6,
+              "vars": -15.43,
+              "vars_20ema": -13.9,
+              "rs": 0.0,
+              "price": 2.32,
+              "dollar_vol": 151293691,
+              "adr_pct": 0.0492,
+              "float": "2340.0",
+              "eps": "94",
+              "sales": "65",
+              "inst": "-2.9",
+              "short": 4.9,
+              "highlight": null,
+              "rank": 1
+            }
+          ],
+          "l1": "EV & Autonomous",
+          "l2": "EV Manufacturers",
+          "l3": null
+        }
+      ]
+    },
+    {
+      "name": "Retail (Multi-Category)",
+      "best_rank": 2,
+      "avg_perf_1w": -12.7,
+      "n": 1,
+      "leaves": [
+        {
+          "name": "Retail (Multi-Category) / Specialty Apparel",
+          "avg_perf_1w": -12.7,
+          "tickers": [
+            {
+              "ticker": "GAP",
+              "perf_1w": -12.7,
+              "streak": 6,
+              "vars": 2.35,
+              "vars_20ema": 4.01,
+              "rs": 26.9,
+              "price": 20.38,
+              "dollar_vol": 189207619,
+              "adr_pct": 0.0469,
+              "float": "230.6",
+              "eps": "39",
+              "sales": "2",
+              "inst": "-2.6",
+              "short": 8.9,
+              "highlight": null,
+              "rank": 2
+            }
+          ],
+          "l1": "Retail (Multi-Category)",
+          "l2": "Specialty Apparel",
+          "l3": null
+        }
+      ]
+    },
+    {
+      "name": "Consumer",
+      "best_rank": 3,
+      "avg_perf_1w": -10.2,
+      "n": 1,
+      "leaves": [
+        {
+          "name": "Consumer / Apparel & Footwear / Athletic",
+          "avg_perf_1w": -10.2,
+          "tickers": [
+            {
+              "ticker": "VFC",
+              "perf_1w": -10.2,
+              "streak": 6,
+              "vars": 6.4,
+              "vars_20ema": 7.45,
+              "rs": 3.8,
+              "price": 18.57,
+              "dollar_vol": 182071038,
+              "adr_pct": 0.0429,
+              "float": "368.3",
+              "eps": "48",
+              "sales": "-4",
+              "inst": "+0.8",
+              "short": 8.4,
+              "highlight": null,
+              "rank": 3
+            }
+          ],
+          "l1": "Consumer",
+          "l2": "Apparel & Footwear",
+          "l3": "Athletic"
+        }
+      ]
+    },
+    {
+      "name": "AI",
+      "best_rank": 4,
+      "avg_perf_1w": -7.7,
+      "n": 1,
+      "leaves": [
+        {
+          "name": "AI / Data Center / Chips & Processors",
+          "avg_perf_1w": -7.7,
+          "tickers": [
+            {
+              "ticker": "QCOM",
+              "perf_1w": -7.7,
+              "streak": 6,
+              "vars": 1.6,
+              "vars_20ema": 1.11,
+              "rs": 15.4,
+              "price": 156.7,
+              "dollar_vol": 2051240401,
+              "adr_pct": 0.0485,
+              "float": "1060.0",
+              "eps": "140",
+              "sales": "-8",
+              "inst": "+0.3",
+              "short": 3.4,
+              "highlight": null,
+              "rank": 4
+            }
+          ],
+          "l1": "AI",
+          "l2": "Data Center",
+          "l3": "Chips & Processors"
+        }
+      ]
+    }
+  ],
   "up": [
     {
       "name": "AI",
       "best_rank": 1,
-      "avg_perf_1w": 15.1,
+      "avg_perf_1w": 19.4,
       "n": 2,
       "leaves": [
         {
           "name": "AI / Software & Analytics",
-          "avg_perf_1w": 16.2,
+          "avg_perf_1w": 21.2,
           "tickers": [
             {
               "ticker": "GTLB",
-              "perf_1w": 16.2,
-              "streak": 7,
-              "vars": 13.59,
-              "vars_20ema": 11.1,
+              "perf_1w": 21.2,
+              "streak": 8,
+              "vars": 13.11,
+              "vars_20ema": 11.29,
               "rs": 100.0,
-              "price": 53.71,
-              "dollar_vol": 196503730,
-              "adr_pct": 0.0605,
+              "price": 57.64,
+              "dollar_vol": 198901812,
+              "adr_pct": 0.0596,
               "float": "144.7",
               "eps": "-136",
               "sales": "20",
               "inst": "-3.1",
               "short": 9.8,
-              "highlight": "tight",
+              "highlight": "ma_split",
               "rank": 1
             }
           ],
@@ -37,18 +178,18 @@
         },
         {
           "name": "AI / Data Center / Cloud & Hyperscalers",
-          "avg_perf_1w": 13.9,
+          "avg_perf_1w": 17.7,
           "tickers": [
             {
               "ticker": "AKAM",
-              "perf_1w": 13.9,
-              "streak": 7,
-              "vars": 1.6,
-              "vars_20ema": -2.86,
-              "rs": 96.2,
-              "price": 107.22,
-              "dollar_vol": 663138418,
-              "adr_pct": 0.0529,
+              "perf_1w": 17.7,
+              "streak": 8,
+              "vars": 1.28,
+              "vars_20ema": -2.46,
+              "rs": 100.0,
+              "price": 113.62,
+              "dollar_vol": 657418716,
+              "adr_pct": 0.0522,
               "float": "141.0",
               "eps": "-20",
               "sales": "6",
@@ -67,29 +208,29 @@
     {
       "name": "Software & Internet",
       "best_rank": 1,
-      "avg_perf_1w": 16.2,
+      "avg_perf_1w": 21.2,
       "n": 1,
       "leaves": [
         {
           "name": "Software & Internet / DevOps & Data",
-          "avg_perf_1w": 16.2,
+          "avg_perf_1w": 21.2,
           "tickers": [
             {
               "ticker": "GTLB",
-              "perf_1w": 16.2,
-              "streak": 7,
-              "vars": 13.59,
-              "vars_20ema": 11.1,
+              "perf_1w": 21.2,
+              "streak": 8,
+              "vars": 13.11,
+              "vars_20ema": 11.29,
               "rs": 100.0,
-              "price": 53.71,
-              "dollar_vol": 196503730,
-              "adr_pct": 0.0605,
+              "price": 57.64,
+              "dollar_vol": 198901812,
+              "adr_pct": 0.0596,
               "float": "144.7",
               "eps": "-136",
               "sales": "20",
               "inst": "-3.1",
               "short": 9.8,
-              "highlight": "tight",
+              "highlight": "ma_split",
               "rank": 1
             }
           ],
@@ -102,23 +243,23 @@
     {
       "name": "Cybersecurity",
       "best_rank": 2,
-      "avg_perf_1w": 13.9,
+      "avg_perf_1w": 17.7,
       "n": 1,
       "leaves": [
         {
           "name": "Cybersecurity / Generalist",
-          "avg_perf_1w": 13.9,
+          "avg_perf_1w": 17.7,
           "tickers": [
             {
               "ticker": "AKAM",
-              "perf_1w": 13.9,
-              "streak": 7,
-              "vars": 1.6,
-              "vars_20ema": -2.86,
-              "rs": 96.2,
-              "price": 107.22,
-              "dollar_vol": 663138418,
-              "adr_pct": 0.0529,
+              "perf_1w": 17.7,
+              "streak": 8,
+              "vars": 1.28,
+              "vars_20ema": -2.46,
+              "rs": 100.0,
+              "price": 113.62,
+              "dollar_vol": 657418716,
+              "adr_pct": 0.0522,
               "float": "141.0",
               "eps": "-20",
               "sales": "6",
@@ -135,67 +276,32 @@
       ]
     },
     {
-      "name": "Consumer",
-      "best_rank": 3,
-      "avg_perf_1w": 12.1,
-      "n": 1,
-      "leaves": [
-        {
-          "name": "Consumer / Home Goods & Furnishings",
-          "avg_perf_1w": 12.1,
-          "tickers": [
-            {
-              "ticker": "SN",
-              "perf_1w": 12.1,
-              "streak": 8,
-              "vars": 17.23,
-              "vars_20ema": 14.5,
-              "rs": 100.0,
-              "price": 264.23,
-              "dollar_vol": 578973644,
-              "adr_pct": 0.0405,
-              "float": "86.3",
-              "eps": "80",
-              "sales": "21",
-              "inst": "+2.2",
-              "short": 8.6,
-              "highlight": "tight",
-              "rank": 3
-            }
-          ],
-          "l1": "Consumer",
-          "l2": "Home Goods & Furnishings",
-          "l3": null
-        }
-      ]
-    },
-    {
       "name": "Power & Utilities",
-      "best_rank": 4,
-      "avg_perf_1w": -1.6,
+      "best_rank": 3,
+      "avg_perf_1w": 4.8,
       "n": 1,
       "leaves": [
         {
           "name": "Power & Utilities / Diversified Utilities",
-          "avg_perf_1w": -1.6,
+          "avg_perf_1w": 4.8,
           "tickers": [
             {
               "ticker": "BIP",
-              "perf_1w": -1.6,
-              "streak": 7,
-              "vars": 10.35,
-              "vars_20ema": 7.93,
-              "rs": 100.0,
-              "price": 47.73,
-              "dollar_vol": 161553309,
-              "adr_pct": 0.0425,
+              "perf_1w": 4.8,
+              "streak": 8,
+              "vars": 9.05,
+              "vars_20ema": 8.04,
+              "rs": 92.3,
+              "price": 47.72,
+              "dollar_vol": 162418691,
+              "adr_pct": 0.0422,
               "float": "448.6",
               "eps": "-106",
               "sales": "10",
               "inst": "-47.9",
               "short": 0.6,
-              "highlight": "ma_up",
-              "rank": 4
+              "highlight": "tight",
+              "rank": 3
             }
           ],
           "l1": "Power & Utilities",

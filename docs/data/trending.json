@@ -1,33 +1,60 @@
 {
-  "report_date": "2026-12-10",
+  "report_date": "2026-12-11",
   "down": [
     {
       "name": "Biotech",
       "best_rank": 1,
-      "avg_perf_1w": -10.6,
-      "n": 2,
+      "avg_perf_1w": -12.8,
+      "n": 5,
       "leaves": [
         {
+          "name": "Biotech / Cardiovascular",
+          "avg_perf_1w": -20.9,
+          "tickers": [
+            {
+              "ticker": "CYTK",
+              "perf_1w": -20.9,
+              "streak": 6,
+              "vars": -8.72,
+              "vars_20ema": -7.65,
+              "rs": 3.8,
+              "price": 49.64,
+              "dollar_vol": 120340513,
+              "adr_pct": 0.0481,
+              "float": "134.4",
+              "eps": "46",
+              "sales": "2356",
+              "inst": "+5.1",
+              "short": 12.8,
+              "highlight": null,
+              "rank": 1
+            }
+          ],
+          "l1": "Biotech",
+          "l2": "Cardiovascular",
+          "l3": null
+        },
+        {
           "name": "Biotech / Genomics & Diagnostics Platforms",
-          "avg_perf_1w": -11.1,
+          "avg_perf_1w": -11.7,
           "tickers": [
             {
               "ticker": "BRKR",
-              "perf_1w": -11.1,
-              "streak": 6,
-              "vars": 2.66,
-              "vars_20ema": 2.55,
-              "rs": 3.8,
-              "price": 54.61,
-              "dollar_vol": 109734235,
-              "adr_pct": 0.049,
+              "perf_1w": -11.7,
+              "streak": 7,
+              "vars": 2.38,
+              "vars_20ema": 2.53,
+              "rs": 0.0,
+              "price": 53.77,
+              "dollar_vol": 109573270,
+              "adr_pct": 0.0487,
               "float": "111.3",
               "eps": "-96",
               "sales": "2",
               "inst": "-4.4",
               "short": 8.6,
               "highlight": null,
-              "rank": 1
+              "rank": 6
             }
           ],
           "l1": "Biotech",
@@ -35,30 +62,111 @@
           "l3": null
         },
         {
-          "name": "Biotech / Immunology",
-          "avg_perf_1w": -10.2,
+          "name": "Biotech / Targeted Protein Degradation",
+          "avg_perf_1w": -11.2,
           "tickers": [
             {
-              "ticker": "ABVX",
-              "perf_1w": -10.2,
+              "ticker": "KYMR",
+              "perf_1w": -11.2,
               "streak": 6,
-              "vars": -9.46,
-              "vars_20ema": -9.44,
-              "rs": 11.5,
-              "price": 71.92,
-              "dollar_vol": 158870708,
-              "adr_pct": 0.0677,
-              "float": "79.3",
-              "eps": "-98",
+              "vars": 10.06,
+              "vars_20ema": 8.65,
+              "rs": 53.8,
+              "price": 153.05,
+              "dollar_vol": 416826658,
+              "adr_pct": 0.0625,
+              "float": "76.7",
+              "eps": "-40",
+              "sales": "-100",
+              "inst": "+8.9",
+              "short": 9.6,
+              "highlight": "ma_up",
+              "rank": 8
+            }
+          ],
+          "l1": "Biotech",
+          "l2": "Targeted Protein Degradation",
+          "l3": null
+        },
+        {
+          "name": "Biotech / Dermatology",
+          "avg_perf_1w": -10.5,
+          "tickers": [
+            {
+              "ticker": "ORKA",
+              "perf_1w": -10.5,
+              "streak": 6,
+              "vars": 4.07,
+              "vars_20ema": 4.58,
+              "rs": 23.1,
+              "price": 94.07,
+              "dollar_vol": 114593984,
+              "adr_pct": 0.0536,
+              "float": "60.2",
+              "eps": "-2",
               "sales": null,
-              "inst": "+2.3",
-              "short": 5.8,
-              "highlight": null,
-              "rank": 2
+              "inst": "+4.0",
+              "short": 11.6,
+              "highlight": "tight",
+              "rank": 9
+            }
+          ],
+          "l1": "Biotech",
+          "l2": "Dermatology",
+          "l3": null
+        },
+        {
+          "name": "Biotech / Immunology",
+          "avg_perf_1w": -10.5,
+          "tickers": [
+            {
+              "ticker": "ORKA",
+              "perf_1w": -10.5,
+              "streak": 6,
+              "vars": 4.07,
+              "vars_20ema": 4.58,
+              "rs": 23.1,
+              "price": 94.07,
+              "dollar_vol": 114593984,
+              "adr_pct": 0.0536,
+              "float": "60.2",
+              "eps": "-2",
+              "sales": null,
+              "inst": "+4.0",
+              "short": 11.6,
+              "highlight": "tight",
+              "rank": 9
             }
           ],
           "l1": "Biotech",
           "l2": "Immunology",
+          "l3": null
+        },
+        {
+          "name": "Biotech / Infectious Disease & Vaccines",
+          "avg_perf_1w": -9.5,
+          "tickers": [
+            {
+              "ticker": "PCVX",
+              "perf_1w": -9.5,
+              "streak": 6,
+              "vars": 1.77,
+              "vars_20ema": 1.85,
+              "rs": 11.5,
+              "price": 47.49,
+              "dollar_vol": 142187825,
+              "adr_pct": 0.0599,
+              "float": "154.7",
+              "eps": "-28",
+              "sales": null,
+              "inst": "+2.8",
+              "short": 9.9,
+              "highlight": null,
+              "rank": 10
+            }
+          ],
+          "l1": "Biotech",
+          "l2": "Infectious Disease & Vaccines",
           "l3": null
         }
       ]
@@ -66,30 +174,57 @@
     {
       "name": "Healthcare",
       "best_rank": 1,
-      "avg_perf_1w": -11.1,
-      "n": 1,
+      "avg_perf_1w": -16.3,
+      "n": 2,
       "leaves": [
         {
+          "name": "Healthcare / Specialty Pharmaceuticals",
+          "avg_perf_1w": -20.9,
+          "tickers": [
+            {
+              "ticker": "CYTK",
+              "perf_1w": -20.9,
+              "streak": 6,
+              "vars": -8.72,
+              "vars_20ema": -7.65,
+              "rs": 3.8,
+              "price": 49.64,
+              "dollar_vol": 120340513,
+              "adr_pct": 0.0481,
+              "float": "134.4",
+              "eps": "46",
+              "sales": "2356",
+              "inst": "+5.1",
+              "short": 12.8,
+              "highlight": null,
+              "rank": 1
+            }
+          ],
+          "l1": "Healthcare",
+          "l2": "Specialty Pharmaceuticals",
+          "l3": null
+        },
+        {
           "name": "Healthcare / Diagnostics & Labs",
-          "avg_perf_1w": -11.1,
+          "avg_perf_1w": -11.7,
           "tickers": [
             {
               "ticker": "BRKR",
-              "perf_1w": -11.1,
-              "streak": 6,
-              "vars": 2.66,
-              "vars_20ema": 2.55,
-              "rs": 3.8,
-              "price": 54.61,
-              "dollar_vol": 109734235,
-              "adr_pct": 0.049,
+              "perf_1w": -11.7,
+              "streak": 7,
+              "vars": 2.38,
+              "vars_20ema": 2.53,
+              "rs": 0.0,
+              "price": 53.77,
+              "dollar_vol": 109573270,
+              "adr_pct": 0.0487,
               "float": "111.3",
               "eps": "-96",
               "sales": "2",
               "inst": "-4.4",
               "short": 8.6,
               "highlight": null,
-              "rank": 1
+              "rank": 6
             }
           ],
           "l1": "Healthcare",
@@ -99,137 +234,159 @@
       ]
     },
     {
-      "name": "Oil & Gas",
-      "best_rank": 3,
-      "avg_perf_1w": -9.6,
-      "n": 1,
+      "name": "Cybersecurity",
+      "best_rank": 2,
+      "avg_perf_1w": -13.2,
+      "n": 2,
       "leaves": [
         {
-          "name": "Oil & Gas / LNG & Natural Gas",
-          "avg_perf_1w": -9.6,
+          "name": "Cybersecurity / Endpoint",
+          "avg_perf_1w": -13.4,
           "tickers": [
             {
-              "ticker": "VG",
-              "perf_1w": -9.6,
+              "ticker": "CRWD",
+              "perf_1w": -13.4,
               "streak": 6,
-              "vars": 0.46,
-              "vars_20ema": 2.08,
-              "rs": 26.9,
-              "price": 11.4,
-              "dollar_vol": 123729247,
-              "adr_pct": 0.0404,
-              "float": "536.0",
-              "eps": "449",
-              "sales": "43",
-              "inst": "+0.5",
-              "short": 9.6,
-              "highlight": "tight",
+              "vars": 6.95,
+              "vars_20ema": 5.66,
+              "rs": 69.2,
+              "price": 231.4,
+              "dollar_vol": 3153375225,
+              "adr_pct": 0.0654,
+              "float": "998.1",
+              "eps": "170",
+              "sales": "28",
+              "inst": "-0.2",
+              "short": 3.0,
+              "highlight": "ma_split",
+              "ticker_color": "green",
+              "rank": 2
+            }
+          ],
+          "l1": "Cybersecurity",
+          "l2": "Endpoint",
+          "l3": null
+        },
+        {
+          "name": "Cybersecurity / Network",
+          "avg_perf_1w": -13.1,
+          "tickers": [
+            {
+              "ticker": "ZS",
+              "perf_1w": -13.1,
+              "streak": 6,
+              "vars": 15.06,
+              "vars_20ema": 12.72,
+              "rs": 76.9,
+              "price": 257.98,
+              "dollar_vol": 983661519,
+              "adr_pct": 0.0672,
+              "float": "106.9",
+              "eps": "-130",
+              "sales": "20",
+              "inst": "+2.6",
+              "short": 3.6,
+              "highlight": "ma_up",
+              "ticker_color": "green",
               "rank": 3
             }
           ],
-          "l1": "Oil & Gas",
-          "l2": "LNG & Natural Gas",
+          "l1": "Cybersecurity",
+          "l2": "Network",
           "l3": null
         }
       ]
     },
     {
-      "name": "Retail (Multi-Category)",
+      "name": "AI",
       "best_rank": 4,
-      "avg_perf_1w": -8.7,
-      "n": 1,
+      "avg_perf_1w": -11.9,
+      "n": 2,
       "leaves": [
         {
-          "name": "Retail (Multi-Category) / Specialty Apparel",
-          "avg_perf_1w": -8.7,
+          "name": "AI / Data Center / Optics",
+          "avg_perf_1w": -12.6,
           "tickers": [
             {
-              "ticker": "GAP",
-              "perf_1w": -8.7,
-              "streak": 8,
-              "vars": 5.04,
-              "vars_20ema": 4.01,
-              "rs": 34.6,
-              "price": 19.87,
-              "dollar_vol": 189555563,
-              "adr_pct": 0.0473,
-              "float": "230.6",
-              "eps": "39",
-              "sales": "2",
-              "inst": "-2.6",
-              "short": 8.1,
-              "highlight": "tight",
+              "ticker": "CIEN",
+              "perf_1w": -12.6,
+              "streak": 6,
+              "vars": -1.82,
+              "vars_20ema": -3.35,
+              "rs": 23.1,
+              "price": 243.01,
+              "dollar_vol": 857021523,
+              "adr_pct": 0.071,
+              "float": "140.4",
+              "eps": "997",
+              "sales": "33",
+              "inst": "-2.7",
+              "short": 3.3,
+              "highlight": null,
               "rank": 4
             }
           ],
-          "l1": "Retail (Multi-Category)",
-          "l2": "Specialty Apparel",
-          "l3": null
-        }
-      ]
-    },
-    {
-      "name": "Consumer",
-      "best_rank": 5,
-      "avg_perf_1w": -7.3,
-      "n": 1,
-      "leaves": [
+          "l1": "AI",
+          "l2": "Data Center",
+          "l3": "Optics"
+        },
         {
-          "name": "Consumer / Apparel & Footwear / Athletic",
-          "avg_perf_1w": -7.3,
+          "name": "AI / Semiconductor Equipment",
+          "avg_perf_1w": -11.3,
           "tickers": [
             {
-              "ticker": "VFC",
-              "perf_1w": -7.3,
-              "streak": 8,
-              "vars": 8.01,
-              "vars_20ema": 7.44,
-              "rs": 3.8,
-              "price": 17.97,
-              "dollar_vol": 179322323,
-              "adr_pct": 0.0431,
-              "float": "368.3",
-              "eps": "48",
-              "sales": "-4",
-              "inst": "+0.9",
-              "short": 8.4,
-              "highlight": null,
-              "rank": 5
+              "ticker": "ENTG",
+              "perf_1w": -11.3,
+              "streak": 6,
+              "vars": 4.17,
+              "vars_20ema": 2.46,
+              "rs": 65.4,
+              "price": 141.39,
+              "dollar_vol": 458654670,
+              "adr_pct": 0.0733,
+              "float": "151.9",
+              "eps": "121",
+              "sales": "25",
+              "inst": "-3.3",
+              "short": 5.2,
+              "highlight": "ma_split",
+              "ticker_color": "green",
+              "rank": 7
             }
           ],
-          "l1": "Consumer",
-          "l2": "Apparel & Footwear",
-          "l3": "Athletic"
+          "l1": "AI",
+          "l2": "Semiconductor Equipment",
+          "l3": null
         }
       ]
     },
     {
       "name": "Metals & Mining",
-      "best_rank": 6,
-      "avg_perf_1w": -5.3,
+      "best_rank": 5,
+      "avg_perf_1w": -12.4,
       "n": 1,
       "leaves": [
         {
           "name": "Metals & Mining / Steel",
-          "avg_perf_1w": -5.3,
+          "avg_perf_1w": -12.4,
           "tickers": [
             {
               "ticker": "CLF",
-              "perf_1w": -5.3,
-              "streak": 7,
-              "vars": 7.31,
-              "vars_20ema": 5.32,
-              "rs": 11.5,
-              "price": 10.84,
-              "dollar_vol": 180872545,
-              "adr_pct": 0.0573,
+              "perf_1w": -12.4,
+              "streak": 8,
+              "vars": 5.99,
+              "vars_20ema": 5.38,
+              "rs": 0.0,
+              "price": 10.42,
+              "dollar_vol": 183368772,
+              "adr_pct": 0.0581,
               "float": "560.6",
               "eps": "152",
               "sales": "19",
               "inst": "-2.5",
               "short": 10.4,
               "highlight": null,
-              "rank": 6
+              "rank": 5
             }
           ],
           "l1": "Metals & Mining",
@@ -237,7 +394,161 @@
           "l3": null
         }
       ]
+    },
+    {
+      "name": "Semiconductors",
+      "best_rank": 7,
+      "avg_perf_1w": -9.7,
+      "n": 2,
+      "leaves": [
+        {
+          "name": "Semiconductors / Manufacturing & Equipment",
+          "avg_perf_1w": -11.3,
+          "tickers": [
+            {
+              "ticker": "ENTG",
+              "perf_1w": -11.3,
+              "streak": 6,
+              "vars": 4.17,
+              "vars_20ema": 2.46,
+              "rs": 65.4,
+              "price": 141.39,
+              "dollar_vol": 458654670,
+              "adr_pct": 0.0733,
+              "float": "151.9",
+              "eps": "121",
+              "sales": "25",
+              "inst": "-3.3",
+              "short": 5.2,
+              "highlight": "ma_split",
+              "ticker_color": "green",
+              "rank": 7
+            }
+          ],
+          "l1": "Semiconductors",
+          "l2": "Manufacturing & Equipment",
+          "l3": null
+        },
+        {
+          "name": "Semiconductors / Materials",
+          "avg_perf_1w": -9.7,
+          "tickers": [
+            {
+              "ticker": "ENTG",
+              "perf_1w": -11.3,
+              "streak": 6,
+              "vars": 4.17,
+              "vars_20ema": 2.46,
+              "rs": 65.4,
+              "price": 141.39,
+              "dollar_vol": 458654670,
+              "adr_pct": 0.0733,
+              "float": "151.9",
+              "eps": "121",
+              "sales": "25",
+              "inst": "-3.3",
+              "short": 5.2,
+              "highlight": "ma_split",
+              "ticker_color": "green",
+              "rank": 7
+            },
+            {
+              "ticker": "Q",
+              "perf_1w": -8.0,
+              "streak": 6,
+              "vars": -2.08,
+              "vars_20ema": -3.19,
+              "rs": 11.5,
+              "price": 106.23,
+              "dollar_vol": 228691432,
+              "adr_pct": 0.0467,
+              "float": "208.6",
+              "eps": "-13",
+              "sales": "22",
+              "inst": "+0.5",
+              "short": 2.5,
+              "highlight": null,
+              "rank": 11
+            }
+          ],
+          "l1": "Semiconductors",
+          "l2": "Materials",
+          "l3": null
+        }
+      ]
+    },
+    {
+      "name": "Automotive (Legacy)",
+      "best_rank": 12,
+      "avg_perf_1w": -5.8,
+      "n": 1,
+      "leaves": [
+        {
+          "name": "Automotive (Legacy) / Semiconductors",
+          "avg_perf_1w": -5.8,
+          "tickers": [
+            {
+              "ticker": "NXPI",
+              "perf_1w": -5.8,
+              "streak": 6,
+              "vars": 2.36,
+              "vars_20ema": 0.86,
+              "rs": 84.6,
+              "price": 252.0,
+              "dollar_vol": 1348133709,
+              "adr_pct": 0.0499,
+              "float": "251.7",
+              "eps": "40",
+              "sales": "19",
+              "inst": "+0.5",
+              "short": 2.7,
+              "highlight": "ma_up",
+              "ticker_color": "green",
+              "rank": 12
+            }
+          ],
+          "l1": "Automotive (Legacy)",
+          "l2": "Semiconductors",
+          "l3": null
+        }
+      ]
     }
   ],
-  "up": []
+  "up": [
+    {
+      "name": "Software & Internet",
+      "best_rank": 1,
+      "avg_perf_1w": 19.8,
+      "n": 1,
+      "leaves": [
+        {
+          "name": "Software & Internet / Gaming",
+          "avg_perf_1w": 19.8,
+          "tickers": [
+            {
+              "ticker": "RBLX",
+              "perf_1w": 19.8,
+              "streak": 6,
+              "vars": 12.17,
+              "vars_20ema": 6.37,
+              "rs": 100.0,
+              "price": 71.58,
+              "dollar_vol": 635077110,
+              "adr_pct": 0.0601,
+              "float": "634.9",
+              "eps": "14",
+              "sales": "16",
+              "inst": "-0.9",
+              "short": 2.7,
+              "highlight": "tight",
+              "rank": 1
+            }
+          ],
+          "l1": "Software & Internet",
+          "l2": "Gaming",
+          "l3": null
+        }
+      ]
+    }
+  ]
 }

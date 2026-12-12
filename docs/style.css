@@ -2729,6 +2729,18 @@ circle.cot-oi { fill: var(--green); }
   font-size: 11px;
 }
 
+/* Its own class, not .tt-filter-select: that class marks the V/A cutoffs,
+   and the filter code reads every element that carries it. */
+.tm-sort {
+  padding: 4px 6px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
 .tm-row {
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }

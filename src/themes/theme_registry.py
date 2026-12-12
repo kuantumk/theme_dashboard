@@ -69,6 +69,15 @@ def save_ticker_themes(ticker_themes: Mapping[str, Iterable[str] | None]) -> Non
         handle.write("\n")
 
 
+def primary_paths(ticker_themes: Mapping[str, Iterable[str] | None]) -> ThemeMap:
+    """Each ticker's first path only: its main narrative.
+
+    The table tabs and the daily report list a stock once, under this path.
+    The Themes and Themes Tickers tabs read every path instead.
+    """
+    return {t: list(paths)[:1] if paths else [] for t, paths in ticker_themes.items()}
+
+
 def is_untagged(themes: Iterable[str] | None) -> bool:
     """True when a tag list still needs first-time classification.
 

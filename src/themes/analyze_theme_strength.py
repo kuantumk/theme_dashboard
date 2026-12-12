@@ -25,7 +25,7 @@ import pandas as pd
 
 import src.stock_utils as su
 from config.settings import CONFIG, SCREENING_OUTPUT_DIR, FUNDAMENTALS_DB
-from src.themes.theme_registry import load_ticker_themes
+from src.themes.theme_registry import load_ticker_themes, primary_paths
 from src.themes.theme_taxonomy import build_theme_to_tickers
 
 # ── Config ──────────────────────────────────────────────────────────────
@@ -185,7 +185,8 @@ def analyze_theme_strength(
     screened_tickers: set = None,
 ) -> pd.DataFrame:
     """Score every theme and return a ranked DataFrame (highest score first)."""
-    ticker_themes = load_ticker_themes()
+    # The report lists a stock once, under its main narrative.
+    ticker_themes = primary_paths(load_ticker_themes())
     if not ticker_themes:
         print("No ticker themes found")
         return pd.DataFrame()

@@ -1534,9 +1534,9 @@ def export_etf_viz(etf_data, etf_metrics, report_date):
     `export_all` (macro data, report meta, the prune) still runs.
     """
     try:
-        from src.themes.theme_registry import load_ticker_themes
+        from src.themes.theme_registry import load_ticker_themes, primary_paths
         etf_viz = build_etf_viz_snapshot(etf_data, etf_metrics, load_etf_theme_map(),
-                                         load_ticker_themes(), report_date)
+                                         primary_paths(load_ticker_themes()), report_date)
         if etf_viz is None:
             print("   Warning: no Lev ETF bars; keeping the last etf_viz.json")
             return
@@ -1560,15 +1560,16 @@ def export_etf_viz(etf_data, etf_metrics, report_date):
 def _screener_theme_buckets(tickers):
     """``(ticker_themes, theme_to_tickers)`` for one screener's tickers.
 
-    An untagged ticker falls back to Uncategorized so it still appears. The
-    full tag map comes back too, because the zone map reads it for its cluster
-    rows. The import stays function-local: tests patch
+    Each ticker sits under its first path only, so a cross-listed stock is
+    one row. An untagged ticker falls back to Uncategorized so it still
+    appears. The tag map comes back too, because the zone map reads it for its
+    cluster rows. The import stays function-local: tests patch
     `src.themes.theme_registry.load_ticker_themes`.
     """
-    from src.themes.theme_registry import load_ticker_themes
+    from src.themes.theme_registry import load_ticker_themes, primary_paths
     from src.themes.theme_taxonomy import build_theme_to_tickers
 
-    ticker_themes = load_ticker_themes()
+    ticker_themes = primary_paths(load_ticker_themes())
     filtered_map = {t: ticker_themes.get(t) or ['Uncategorized'] for t in tickers}
     return ticker_themes, build_theme_to_tickers(filtered_map)
 
@@ -2174,7 +2175,7 @@ def export_si(day_flags_by_date, root=None, out_dir=None, si_file=None):
     fabricated number, not a stale one. So this appends one entry per run,
     like the ETF tabs, pruned to the same retention window.
     """
-    from src.themes.theme_registry import load_ticker_themes
+    from src.themes.theme_registry import load_ticker_themes, primary_paths
 
     root = Path(root) if root is not None else SCREENING_OUTPUT_DIR
     out_dir = Path(out_dir) if out_dir is not None else OUTPUT_DIR
@@ -2201,7 +2202,7 @@ def export_si(day_flags_by_date, root=None, out_dir=None, si_file=None):
     master_date = master_files[0].stem.replace('master_', '')
     snapshot = _build_si_snapshot(
         si_rows, master_df, day_flags_by_date.get(master_date, {}),
-        load_ticker_themes(),
+        primary_paths(load_ticker_themes()),
         _load_radar_ranks(out_dir / 'radar.json'), CONFIG.get('si_tab', {}),
         si_date=payload.get('date'),
     )
@@ -2254,6 +2255,7 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
     `_highlight_from_row` for why an older session must not.
     """
     from src.themes.l1_score import compute_radar
+    from src.themes.theme_registry import load_ticker_themes, primary_paths
 
     master_df = su.load_df_from_parquet(master_file)
     if master_df.empty:
@@ -2299,7 +2301,9 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
     zone_cfg = zone_map_config()
     top_leaves = int(zone_cfg['top_leaves'])
     zone_rows = []
-    leaves_by_ticker = {}
+    # The radar scores a stock in every leaf it holds; the zone map's cluster
+    # lists name only its first path, like the other table tabs.
+    leaves_by_ticker = primary_paths(load_ticker_themes())
 
     l1s = []
     for l1_entry in body['l1s']:
@@ -2325,8 +2329,6 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
             } for m in leaf['members']]
             if day_flags:
                 enrich_with_ticker_color(members, day_flags)
-            for td in members:
-                leaves_by_ticker.setdefault(str(td['ticker']).upper(), []).append(leaf['theme'])
             if leaf['global_rank'] <= top_leaves:
                 zone_rows.extend(members)
             ticker_dicts = members[:tickers_per_leaf]

@@ -242,6 +242,15 @@ tight_range:
 # and sibling-confirmation boost (see src/themes/l1_score.py docstring
 # for the full R1-R6 formula). Scores ALL tagged tickers above the liquidity
 # floor, not just the day's screened union.
+theme_map:
+  # docs/data/theme_map.json and theme_map_history.json for the Themes tab
+  # (src/themes/theme_map.py). Floors are per session; no price floor.
+  min_dollar_vol: 5000000   # 20-session average dollar volume
+  min_members: 3            # liquid stocks a theme needs to be listed
+  move_window: 5            # up axis: 5-session return
+  vol_window: 21            # across axis: 21-session volatility, annualised
+  benchmark: "^GSPC"
+
 tag_health:
   # data/tag_health.json, read by the weekday tag audit (src/themes/tag_health.py).
   corr_window: 63               # sessions of market-removed daily returns

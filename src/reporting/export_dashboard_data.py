@@ -2794,6 +2794,37 @@ def _write_json(path, payload):
         json.dump(payload, f, indent=2)
 
 
+def export_theme_map(out_dir=None):
+    """The Themes tab: `theme_map.json` (newest session) and
+    `theme_map_history.json` (every session in the time-travel window).
+
+    The history is rebuilt from `price_daily_ta.pkl` on every run, so it
+    backfills the whole window and never drifts. Short interest reaches the
+    newest session only (see src/themes/theme_map.py).
+    """
+    from src.themes.theme_map import ThemeMapParams, build_theme_map_history
+    from src.themes.theme_registry import load_ticker_themes
+
+    out_dir = Path(out_dir or OUTPUT_DIR)
+    themes = load_ticker_themes()
+    price_data = su.load_object_from_pickle(PRICE_DATA_TA_FILE)
+    history = build_theme_map_history(
+        price_data, themes, _load_fundamentals_for_tickers(themes.keys()),
+        ThemeMapParams.from_config(CONFIG['theme_map']), days=THEMES_HISTORY_DAYS)
+    if not history:
+        print("   No sessions to map, skipping theme map export")
+        return None
+    newest = history[0]
+    with open(out_dir / 'theme_map.json', 'w', encoding='utf-8') as f:
+        json.dump(newest, f, indent=1)
+    with open(out_dir / 'theme_map_history.json', 'w', encoding='utf-8') as f:
+        json.dump(history, f, separators=(',', ':'))
+    print(f"   -> {out_dir / 'theme_map.json'} ({len(newest['l1s'])} themes, "
+          f"{len(newest['leaves'])} sub-themes, session {newest['report_date']}); "
+          f"history {len(history)} sessions")
+    return out_dir / 'theme_map.json'
+
+
 def export_etf_tabs(report_date):
     """The Lev ETF and Industry tabs, their histories, and ETF Viz.
 
@@ -2908,6 +2939,9 @@ def export_all():
 
     print("\n1d2. Exporting trending data")
     step('trending', export_trending, day_flags_by_date, fundamentals=fundamentals)
+
+    print("\n1d3. Exporting theme map data")
+    step('theme map', export_theme_map)
 
     print("\n1e. Exporting parabolic data")
     step('parabolic', export_parabolic, fundamentals=fundamentals)

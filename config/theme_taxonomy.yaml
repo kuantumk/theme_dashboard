@@ -57,8 +57,10 @@ themes:
                "Travel Tech", "Data & Analytics"]
 
   Cybersecurity:
+    # "Generalist" is kept for legacy_aliases and market_history; holds no tickers.
     children: ["Network", "Identity", "Endpoint", "Data Security",
-               "Surveillance & IoT", "Generalist"]
+               "Surveillance & IoT", "Exposure Management",
+               "Managed Security Services", "Generalist"]
 
   Fintech & Crypto:
     children:
@@ -74,8 +76,10 @@ themes:
       Private Credit: {}
       SPAC: {}
       Crypto:
+        # "Generalist" is kept for legacy_aliases, market_history and
+        # config/etf_themes.yaml (ETHU); holds no tickers.
         children: ["Bitcoin Proxy", "Mining", "Infrastructure",
-                   "Exchanges & Brokers", "Generalist"]
+                   "Exchanges & Brokers", "Digital Asset Treasury", "Generalist"]
 
   Biotech:
     description: "Drug discovery and therapeutics R&D"

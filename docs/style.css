@@ -270,6 +270,8 @@ body {
 }
 
 /* ── TAB BAR ────────────────────────────────────────────── */
+/* The bar still scrolls (touch swipe, trackpad), but shows no scrollbar: a
+   mouse drags it sideways instead (initTabBarDrag in app.js). */
 .tab-bar {
   display: flex;
   gap: 0;
@@ -279,6 +281,20 @@ body {
   padding: 0 20px;
   overflow-x: auto;
   overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.tab-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-bar.can-drag {
+  cursor: grab;
+}
+
+.tab-bar.dragging,
+.tab-bar.dragging .tab-btn {
+  cursor: grabbing;
 }
 
 .tab-btn {

@@ -99,6 +99,7 @@
     initClock();
     initMarketStatus();
     initTabs();
+    initTabBarDrag();
     initTickerClicks();
     initChartInterval();
     initZoneMaps();
@@ -172,6 +173,65 @@
         refreshChartInterval(btn.dataset.tab);
       });
     });
+  }
+
+  // ── TAB BAR DRAG ──────────────────────────────────────
+  // The tab bar hides its scrollbar, so a mouse drags it sideways to reach the
+  // tabs that do not fit. Touch is left alone: the native swipe already
+  // scrolls an overflow-x box. A drag past the threshold swallows the click
+  // that ends it, so letting go over a tab does not open that tab.
+  const TAB_DRAG_THRESHOLD_PX = 5;
+
+  function initTabBarDrag() {
+    const bar = document.querySelector('.tab-bar');
+    if (!bar) return;
+    let startX = 0;
+    let startScroll = 0;
+    let pressed = false;
+    let dragged = false;
+
+    function syncCanDrag() {
+      bar.classList.toggle('can-drag', bar.scrollWidth > bar.clientWidth);
+    }
+
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      pressed = true;
+      dragged = false;
+      startX = e.clientX;
+      startScroll = bar.scrollLeft;
+    });
+
+    bar.addEventListener('pointermove', (e) => {
+      if (!pressed) return;
+      const dx = e.clientX - startX;
+      if (!dragged && Math.abs(dx) <= TAB_DRAG_THRESHOLD_PX) return;
+      if (!dragged) {
+        dragged = true;
+        bar.classList.add('dragging');
+        bar.setPointerCapture(e.pointerId);
+      }
+      bar.scrollLeft = startScroll - dx;
+    });
+
+    function endDrag() {
+      pressed = false;
+      bar.classList.remove('dragging');
+    }
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+
+    function swallowDragClick(e) {
+      if (!dragged) return;
+      dragged = false;
+      e.stopPropagation();
+      e.preventDefault();
+    }
+    bar.addEventListener('click', swallowDragClick, { capture: true });
+
+    syncCanDrag();
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncCanDrag).observe(bar);
+    window.addEventListener('resize', syncCanDrag);
   }
 
   // ── RESIZABLE PANELS ──────────────────────────────────

@@ -9,7 +9,7 @@
 # A ticker's theme is stored as a slash-delimited path:
 #   "AI / Data Center / Memory"  (3 levels)
 #   "Space / Launch"             (2 levels)
-#   "Quantum Computing"          (1 level — leaf at L1)
+#   "Singleton"                  (1 level — leaf at L1)
 #
 # Naming rule: NO slashes inside a level name. Use " & ", "—", or single words.
 # The slash " / " is reserved as the level separator in paths.
@@ -258,7 +258,9 @@ themes:
                "Wireless Carriers", "Argentina", "Latin America",
                "High-Speed Video & Data", "RF Filters"]
 
-  Quantum Computing: {}
+  Quantum Computing:
+    children: ["Processing Hardware", "Software & Cloud",
+               "Post-Quantum Cryptography"]
 
   Robotics:
     children: ["Industrial Automation", "Surgical Robotics", "Service Robots",

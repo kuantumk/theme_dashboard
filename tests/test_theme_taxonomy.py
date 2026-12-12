@@ -26,7 +26,9 @@ class StrictTagTests(unittest.TestCase):
     def test_a_bare_l1_is_a_tag_only_when_the_l1_has_no_children(self):
         self.assertTrue(validate_path("Space"))  # the lenient check accepts it
         self.assertFalse(is_valid_tag("Space"))
-        self.assertTrue(is_valid_tag("Quantum Computing"))
+        self.assertFalse(is_valid_tag("Quantum Computing"))
+        self.assertTrue(is_valid_tag("Singleton"))
+        self.assertTrue(is_valid_tag("Quantum Computing / Post-Quantum Cryptography"))
         self.assertTrue(is_valid_tag("Space / Launch"))
         self.assertFalse(is_valid_tag("Space / No Such Leaf"))
 

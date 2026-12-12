@@ -341,11 +341,21 @@ Ranked by VARS, implemented in `src/themes/analyze_theme_strength.py` (the earli
 - **Universe, per session:** a tagged stock counts when it has a bar on the session and at least $5M of 20-session dollar volume then (the user's floor, 2026-12-11; no price floor). A theme needs 3 such stocks. An L1's members are the union of its leaves' members, including leaves too small to list.
 - **⛔ A theme's 5-session return is the MEDIAN of its stocks', never the mean.** A reverse split Yahoo did not adjust breaks a mean: on 2026-12-03 FCHL went $0.007 → $1.48 in one bar, and its leaf's mean read +1,485% where the median read +1.1%. Volatility is the annualised standard deviation of the basket's daily median return over 21 sessions, today included.
 - **Dot area grows with the theme's stock count, on a fixed pixel scale**: radius = 0.6 + 0.6 × √n, at least 2 px. Measured on the external map for 2026-11-30, its labelled dots fit that rule (4 stocks 1.8 px, 11–12 stocks 2.6–2.8 px, 22 stocks 3.4 px). ⛔ It is not market cap: Alzheimer's, which holds Lilly-sized names, drew only slightly bigger than Post-Quantum Cryptography, and sizing by market cap filled the map with large bubbles that the external map does not have. The colour is green above 0% and red below.
-- **The external map's session is 2026-11-30, though it was posted on 2026-12-03.** Its SPX lines sit at +6.2% and about 33.5%; ours reads +6.29% and 31.8% on 2026-11-30, and +2.3% to +3.1% on Dec 1–3. On that session the two maps agree (sub-theme volatility p10/p50/p90 17/43/96% there, 26/45/93% here; 5-session return +3.3/+10.0/+16.7% there, +2.8/+7.6/+16.0% here). The external map has about 500 sub-themes to our 214, and its PQC holds 12 stocks to our 5 tagged.
+- **The external map's session is 2026-11-30, though it was posted on 2026-12-03.** Its SPX lines sit at +6.2% and about 33.5%; ours reads +6.29% and 31.8% on 2026-11-30, and +2.3% to +3.1% on Dec 1–3. On that session the two maps agree (sub-theme volatility p10/p50/p90 17/43/96% there, 26/45/93% here; 5-session return +3.3/+10.0/+16.7% there, +2.8/+7.6/+16.0% here). Before the December 2026 retag the external map had about 500 sub-themes to our 214, and its PQC held 12 stocks to our 5 tagged.
 - **History backfills.** `theme_map_history.json` is rebuilt from `price_daily_ta.pkl` (about 500 sessions) on every run, like the radar's, so the first run fills the 180-day window. Every figure reads only bars up to its session. **Short interest reaches the newest session only**: Finviz publishes one current figure, so back-dated rows print "—" and the short sort puts them last. Membership uses today's tags, as every rebuilt history does.
 - **Stocks are rows under one field list** (`{"fields": [...], "rows": {ticker: [...]}}`): with a key per value the history measured 37 MB on 2026-12-10; as rows, 17.5 MB, built in 88 s from Yahoo prices for every tagged ticker.
 - **With the $5M floor, Post-Quantum Cryptography is listed from 2026-12-02**, not on 2026-11-30: only LAES traded $5M a day before then. A lower floor would have listed it earlier, at the cost of noisier themes.
 - Checked 2026-12-11 on Yahoo data: on 2026-11-30 SPX plots at 31% volatility and +6.3%, where the external map placed its SPX marker.
+- **After the retag (2026-12-12), compared with `tools/compare_theme_map.py --session 2026-11-30`** on Yahoo prices at the $5M floor:
+
+  | | Ours | External |
+  |---|---|---|
+  | Sub-themes listed | 316 | about 500 |
+  | Stocks per sub-theme p10/p50/p90 | 3/7/15 | 4.5/16.5/46 |
+  | 21-session volatility p10/p50/p90 | 25/44/92% | 17/43/96% |
+  | 5-session return p10/p50/p90 | 2/7/15% | 3/10/17% |
+
+  Post-Quantum Cryptography now leads both maps (ours +48.9% on 3 listed stocks, theirs +33.8% on 12), and our Quantum-as-a-Service (+24.5%), Software & Algorithms (+24.5%) and Processing Hardware (+24.4%) sit in our top 6. **⛔ The gap that is left is basket size, and splitting cannot close it**: the retag split coarse leaves and re-filed misfiled stocks, so the sub-theme count rose while the median basket stayed at 7. The external map's median of 16.5 needs about twice our 3,538 links; it lists large caps beside the pure plays (its Alzheimer's basket holds 22 stocks). Our cyber sub-themes hold large caps and did not reach our top 11. Floor study on that session, each floor against no floor: $5M keeps 80% of stocks and 99.9% of dollar volume, rank correlation 0.945, top-20 overlap 0.75; $10M drops the overlap to 0.60.
 
 ### L1 Radar (screener-independent lens)
 

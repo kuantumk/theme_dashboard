@@ -51,10 +51,14 @@ themes:
                "Memory (Non-AI)", "Power & Discrete"]
 
   Software & Internet:
-    children: ["SaaS & Vertical", "DevOps & Data", "E-commerce", "Streaming",
-               "Ads & Marketing Tech", "Social & Communication", "iGaming",
-               "Gaming", "EdTech", "PropTech", "Dating", "BPO & IT Services",
-               "Travel Tech", "Data & Analytics"]
+    children: ["Enterprise Platforms", "SaaS & Vertical", "Financial Software",
+               "Commerce & POS Software", "HR & Payroll Software",
+               "Design & Engineering Software", "Collaboration & Communications",
+               "DevOps & Data", "Data & Analytics", "Information Services",
+               "E-commerce", "Streaming", "Media & Entertainment",
+               "Ads & Marketing Tech", "Marketing Software", "Agencies & Digital Media",
+               "Social & Communication", "iGaming", "Gaming", "EdTech", "PropTech",
+               "Dating", "BPO & IT Services", "IT Distribution", "Travel Tech"]
 
   Cybersecurity:
     # "Generalist" is kept for legacy_aliases and market_history; holds no tickers.
@@ -287,6 +291,7 @@ themes:
       Car Rental: {}
       Live Events: {}
       Hotels: {}
+      Casinos: {}
 
   Telecom:
     children: ["5G Infrastructure", "Fiber", "Satellite Services",

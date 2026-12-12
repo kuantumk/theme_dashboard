@@ -46,6 +46,7 @@
     <div class="tab-bar">
       <button class="tab-btn active" data-tab="macro" id="tab-macro">Overview</button>
       <button class="tab-btn" data-tab="cot" id="tab-cot">COT</button>
+      <button class="tab-btn" data-tab="thememap" id="tab-thememap">Themes</button>
       <button class="tab-btn" data-tab="themes" id="tab-themes">Themes Tickers</button>
       <button class="tab-btn" data-tab="themeviz" id="tab-themeviz">Theme Viz</button>
       <button class="tab-btn" data-tab="vars" id="tab-vars">VARS</button>
@@ -473,6 +474,42 @@
           </span>
         </div>
         <svg class="cot-chart" id="cot-chart" role="img" aria-label="COT net positions and open interest"></svg>
+      </div>
+    </div>
+
+    <!-- ══ TAB: THEMES (theme map) ═════════════════════════ -->
+    <!-- Each theme by its 21-session volatility (across) and 5-session return
+         (up); src/themes/theme_map.py builds the data. -->
+    <div class="tab-content" id="content-thememap">
+      <div class="left-panel" id="thememap-left">
+        <div class="time-travel-bar">
+          <div class="time-travel-dates" id="thememap-tt-dates"></div>
+        </div>
+        <div class="tm-controls">
+          <div class="tm-level" id="thememap-level" role="group" aria-label="Theme level">
+            <button type="button" class="tt-date-btn tm-level-btn active" data-level="l1s">Themes</button>
+            <button type="button" class="tt-date-btn tm-level-btn" data-level="leaves">Sub-themes</button>
+          </div>
+          <input type="search" class="tm-search" id="thememap-search" placeholder="Search themes"
+                 aria-label="Search themes" autocomplete="off">
+          <select class="tt-filter-select tm-sort" id="thememap-sort" aria-label="Sort themes">
+            <option value="r5" selected>Top performers</option>
+            <option value="short">Short interest</option>
+            <option value="vars">VARS</option>
+            <option value="tightness">Tightness</option>
+          </select>
+        </div>
+        <div id="thememap-list">
+          <div class="loading">Loading theme map...</div>
+        </div>
+      </div>
+      <div class="resize-handle" data-panel="thememap"></div>
+      <div class="right-panel" id="thememap-right">
+        <button type="button" class="tt-date-btn tm-back" id="thememap-back">Map</button>
+        <div class="tm-map" id="thememap-map">
+          <svg id="thememap-svg" class="tm-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="chart-area" id="thememap-chart-area"></div>
       </div>
     </div>
 

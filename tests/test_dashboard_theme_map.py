@@ -1,0 +1,59 @@
+"""The Themes tab: the theme map, its list, and its session bar."""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HTML = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+APP = (ROOT / "docs" / "app.js").read_text(encoding="utf-8")
+TAB_BAR = HTML.split('class="tab-bar"')[1].split("</div>")[0]
+BLOCK = HTML.split('id="content-thememap"')[1].split('<div class="tab-content"')[0] \
+    if 'id="content-thememap"' in HTML else ""
+
+
+class ThemeMapTabTests(unittest.TestCase):
+    def test_the_themes_tab_sits_before_themes_tickers(self):
+        order = re.findall(r'data-tab="([^"]+)"', TAB_BAR)
+        self.assertIn("thememap", order)
+        self.assertEqual(order.index("thememap") + 1, order.index("themes"))
+        self.assertRegex(HTML, r'data-tab="thememap"[^>]*>Themes<')
+
+    def test_the_list_pane_has_level_search_and_sort(self):
+        for id_ in ("thememap-level", "thememap-search", "thememap-sort", "thememap-list"):
+            self.assertIn(f'id="{id_}"', BLOCK)
+        self.assertIn('data-level="l1s"', BLOCK)
+        self.assertIn('data-level="leaves"', BLOCK)
+        self.assertIn('placeholder="Search themes"', BLOCK)
+        for value, label in (("r5", "Top performers"), ("short", "Short interest"),
+                             ("vars", "VARS"), ("tightness", "Tightness")):
+            self.assertRegex(BLOCK, rf'<option value="{value}"[^>]*>{label}<')
+
+    def test_tightness_sorts_tightest_first_and_the_rest_highest_first(self):
+        self.assertRegex(APP, r"tightness:\s*\{[^}]*ascending:\s*true")
+        for key in ("r5", "short", "vars"):
+            self.assertRegex(APP, rf"\b{key}:\s*\{{[^}}]*ascending:\s*false")
+
+    def test_a_missing_file_says_when_data_arrives(self):
+        self.assertIn("Theme map data arrives with the next daily run", APP)
+
+    def test_the_chart_pane_keeps_the_map_beside_the_chart_target(self):
+        right = BLOCK.split('id="thememap-right"')[1]
+        self.assertIn('id="thememap-map"', right)
+        self.assertIn('id="thememap-chart-area"', right)
+        self.assertIn('id="thememap-back"', right)
+
+    def test_the_theme_map_has_a_session_bar_and_a_tabs_entry(self):
+        self.assertIn('id="thememap-tt-dates"', BLOCK)
+        self.assertRegex(APP, r"id:\s*'thememap'[^}]*historyUrl:\s*THEME_MAP_HISTORY_URL")
+
+    def test_a_back_dated_row_prints_a_dash_for_short_interest(self):
+        self.assertRegex(APP, r"short\s*==\s*null\s*\?\s*'—'")
+
+    def test_stocks_are_read_by_field_name_from_the_rows(self):
+        # theme_map.json carries stocks as {"fields": [...], "rows": {...}}.
+        self.assertIn("stocks.fields", APP)
+        self.assertIn("stocks.rows", APP)
+
+
+if __name__ == "__main__":
+    unittest.main()

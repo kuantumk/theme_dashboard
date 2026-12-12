@@ -156,6 +156,16 @@ class ThemeMapTests(unittest.TestCase):
         self.assertLessEqual((pd.Timestamp(dates[0]) - pd.Timestamp(dates[-1])).days, 30)
         self.assertEqual(hist[0], build_theme_map(self.px, THEMES, FUND, P))
 
+    def test_stock_rows_round_volatility_vars_and_tightness_to_two_places(self):
+        # The history ran over its 20 MB budget with four places on these;
+        # the tab prints them to two places or as a whole percent.
+        f = self.out["stocks"]["fields"]
+        for row in self.out["stocks"]["rows"].values():
+            for field in ("vol21", "vars", "tightness"):
+                v = row[f.index(field)]
+                if v is not None:
+                    self.assertEqual(v, round(v, 2), field)
+
 
 if __name__ == "__main__":
     unittest.main()

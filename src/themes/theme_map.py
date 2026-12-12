@@ -160,10 +160,12 @@ def _build_at(prep: _Prepared, themes, fundamentals, params: ThemeMapParams, i: 
         win = prep.returns.iloc[i - p.vol_window + 1:i + 1, col]
         rows[t] = [
             _r(prep.close.iat[i, col] / prep.close.iat[i - p.move_window, col] - 1),
-            _r(win.std() * math.sqrt(252)),
-            _r(prep.vars.iat[i, col]),
+            # Two places: the tab prints these to two places or as a whole
+            # percent, and four kept the history over its 20 MB budget.
+            _r(win.std() * math.sqrt(252), 2),
+            _r(prep.vars.iat[i, col], 2),
             _r(shorts.get(t)) if newest else None,
-            _r(prep.tightness.iat[i, col]),
+            _r(prep.tightness.iat[i, col], 2),
             _is_true(prep.tight.iat[i, col]),
         ]
 

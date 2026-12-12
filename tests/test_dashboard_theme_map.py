@@ -55,5 +55,27 @@ class ThemeMapTabTests(unittest.TestCase):
         self.assertIn("stocks.rows", APP)
 
 
+def _fn(name):
+    body = APP.split(f"function {name}(")[1]
+    return body.split("\n  }\n")[0]
+
+
+class ReviewFixTests(unittest.TestCase):
+    def test_any_chart_open_on_the_themes_tab_shows_the_chart_pane(self):
+        # Arrow keys open charts through openChart too, not only clicks.
+        self.assertIn("showThemeMapChart(true)", _fn("openChart"))
+
+    def test_a_session_still_loading_clears_the_theme_map(self):
+        self.assertIn("cfg.onLoading", _fn("showSession"))
+        self.assertRegex(APP, r"id:\s*'thememap'[^}]*onLoading:")
+
+    def test_a_drag_ends_when_the_button_is_no_longer_held(self):
+        self.assertRegex(_fn("initTabBarDrag"), r"e\.buttons\s*&\s*1")
+
+    def test_legends_name_the_radar_tab_themes_tickers(self):
+        legends = (ROOT / "docs" / "legends.js").read_text(encoding="utf-8")
+        self.assertNotRegex(legends, r"the Themes tab\b|'Themes tab|Themes tab —|Themes tab:")
+
+
 if __name__ == "__main__":
     unittest.main()

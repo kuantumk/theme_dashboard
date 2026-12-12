@@ -6,7 +6,7 @@
   'use strict';
 
   // ── CONFIG ────────────────────────────────────────────
-  // The Themes tab renders the L1 Radar (screener-independent
+  // The Themes Tickers tab renders the L1 Radar (screener-independent
   // theme-basket scoring with L1 roll-up + confirmation boost). The legacy
   // screened themes.json/themes_history.json exports are retired.
   const THEME_DATA_URL = 'data/radar.json';
@@ -210,6 +210,13 @@
 
     bar.addEventListener('pointermove', (e) => {
       if (!pressed) return;
+      // A press released outside the bar before the drag began sends no
+      // pointerup here, so a later hover must not scroll the bar.
+      if (!(e.buttons & 1)) {
+        endDrag();
+        dragged = false;
+        return;
+      }
       const dx = e.clientX - startX;
       if (!dragged && Math.abs(dx) <= TAB_DRAG_THRESHOLD_PX) return;
       if (!dragged) {
@@ -312,8 +319,6 @@
       link.classList.add('active-ticker');
 
       openChart(tabId, chartSym);
-      // The Themes tab shares its chart pane with the map.
-      if (tabId === 'thememap') showThemeMapChart(true);
     });
   }
 
@@ -346,6 +351,9 @@
 
     if (!areaEl) return;
     openCharts[tabId] = { sym, interval: chartInterval };
+    // The Themes tab shares its chart pane with the map. Clicks and arrow
+    // keys both open charts here, so the swap lives here too.
+    if (tabId === 'thememap') showThemeMapChart(true);
 
     const containerId = 'tv_container_' + tabId;
     // Pin the widget container with absolute positioning so it always fills
@@ -451,7 +459,7 @@
   /**
    * A ticker the V/A cutoffs have dimmed. `closest` matches self-or-ancestor,
    * which covers both shapes in one expression: table tabs put .filtered-out on
-   * the <tr>, the Themes tab puts it on the chip, which is the link itself.
+   * the <tr>, the Themes Tickers tab puts it on the chip, which is the link itself.
    */
   function isDimmed(link) {
     return link.closest('.filtered-out') !== null;
@@ -1679,7 +1687,7 @@
     // A new export, so a code-only deploy has no file until the daily run.
     { id: 'thememap', label: 'Theme map', currentUrl: THEME_MAP_URL, historyUrl: THEME_MAP_HISTORY_URL,
       list: 'thememap-list', bars: ['thememap-tt-dates'], render: renderThemeMap,
-      missing: 'Theme map data arrives with the next daily run.' },
+      onLoading: themeMapLoading, missing: 'Theme map data arrives with the next daily run.' },
     { id: 'themes', label: 'Theme', currentUrl: THEME_DATA_URL, historyUrl: THEME_HISTORY_URL,
       list: 'themes-container', zone: 'themes', bars: ['time-travel-dates', 'themeviz-tt-dates'],
       render: renderThemes },
@@ -1802,6 +1810,7 @@
     const snap = cfg.snaps.find(h => h.report_date === date);
     if (!snap && !cfg.historyDone) {
       cfg.shown = undefined;
+      if (cfg.onLoading) cfg.onLoading(date);
       showTabMessage(cfg, 'loading', `Loading ${escHtml(date)}…`);
       return;
     }
@@ -2542,13 +2551,24 @@
   const THEME_MAP_LABELS = 10;
   const TM_PAD = { l: 46, r: 18, t: 16, b: 34 };
   const themeMapState = {
-    snap: null, date: null, level: 'l1s', query: '', sort: 'r5', open: new Set(), selected: null,
+    snap: null, date: null, loading: false, level: 'l1s', query: '', sort: 'r5',
+    open: new Set(), selected: null,
   };
 
   function renderThemeMap(snap, date) {
     themeMapState.snap = snap || null;
     themeMapState.date = date || null;
+    themeMapState.loading = false;
     renderThemeMapList();
+    redrawThemeMapNow();
+  }
+
+  /** A picked session whose history has not landed: drop the shown snapshot,
+   *  so a search or sort cannot redraw the newest session under another date. */
+  function themeMapLoading(date) {
+    themeMapState.snap = null;
+    themeMapState.date = date;
+    themeMapState.loading = true;
     redrawThemeMapNow();
   }
 
@@ -2614,7 +2634,9 @@
     const snap = themeMapState.snap;
     if (!snap) {
       const date = themeMapState.date;
-      list.innerHTML = `<div class="no-data">${date ? `No theme map for ${escHtml(date)}.` : 'No theme map for this date.'}</div>`;
+      list.innerHTML = themeMapState.loading
+        ? `<div class="loading">Loading ${escHtml(date)}…</div>`
+        : `<div class="no-data">${date ? `No theme map for ${escHtml(date)}.` : 'No theme map for this date.'}</div>`;
       return;
     }
     const rows = themeMapRows();
@@ -2659,7 +2681,8 @@
     const themes = snap ? (snap[themeMapState.level] || []) : [];
     if (!themes.length) {
       const msg = snap ? 'No theme qualifies on this session.'
-        : (themeMapState.date ? `No theme map for ${themeMapState.date}.` : 'No theme map yet.');
+        : themeMapState.loading ? `Loading ${themeMapState.date}…`
+          : (themeMapState.date ? `No theme map for ${themeMapState.date}.` : 'No theme map yet.');
       svg.innerHTML = `<text class="tm-axis" x="${w / 2}" y="${h / 2}" text-anchor="middle">${escHtml(msg)}</text>`;
       return;
     }

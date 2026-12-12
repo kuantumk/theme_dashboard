@@ -553,7 +553,7 @@
                 ${miniRow('active-ticker', 'nav-active', 'AMD', ['88'])}
                 ${miniRow('', '', 'AVGO', ['84'])}
               </tbody></table>
-              <p>Selection always wins over the tints below. A selected chip on the Themes tab gets a yellow outline.</p>
+              <p>Selection always wins over the tints below. A selected chip on the Themes Tickers tab gets a yellow outline.</p>
               <div class="lg-chips">${chip('chip-screened active-ticker', 'AMD')}${chip('chip-quiet tight-range active-ticker', 'MU')}</div>`,
           },
           {
@@ -606,7 +606,7 @@
                   <i>support</i> — the window's lowest close is within ${R.tightSupportAdr} × ADR of a major swing low, or the window undercuts that low and closes back above it.</li>
               </ul>
               <p class="lg-formula">tight range = shape AND gate</p>
-              <p>Closes, not highs and lows: long wicks are allowed. The chip tooltip on the Themes tab shows the window length, the ratio, its percentile and the gate. This is rung 1 of the ladder. On the Themes tab it also drives the TIGHT badges and the TIGHT strip.</p>`,
+              <p>Closes, not highs and lows: long wicks are allowed. The chip tooltip on the Themes Tickers tab shows the window length, the ratio, its percentile and the gate. This is rung 1 of the ladder. On the Themes Tickers tab it also drives the TIGHT badges and the TIGHT strip.</p>`,
             fig: figure(candleSvg(tightRange, { lines: ['e10', 'e20'], box: { count: tightRes.len, label: `last ${tightRes.len} closes` } }),
               checkList(tightRes, { expect: true, yes: 'Result: violet tint', no: 'Result: no tight tint' }),
               'Tight closes above a rising EMA'),
@@ -635,7 +635,7 @@
         ],
       },
       {
-        id: 'themes-tab', title: 'Themes tab — chips, badges and the tight strip',
+        id: 'themes-tab', title: 'Themes Tickers tab — chips, badges and the tight strip',
         intro: 'Each chip is one ticker in a leaf theme. The chip border and weight tell you if the ticker passed a screener today.',
         cards: [
           {
@@ -671,7 +671,7 @@
               ${keyList([
                 ['<span class="theme-rank">#1</span>', 'Amber numbers are ranks.'],
                 ['<span class="radar-scores">0.81<span class="radar-arrow">→</span><span class="radar-boosted">1.10</span></span>',
-                  'Themes tab: grey is the raw score, blue is the score after the L1 sibling boost.'],
+                  'Themes Tickers tab: grey is the raw score, blue is the score after the L1 sibling boost.'],
               ])}`,
           },
         ],

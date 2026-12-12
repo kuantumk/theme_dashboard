@@ -58,9 +58,11 @@ themes:
 
   Cybersecurity:
     # "Generalist" is kept for legacy_aliases and market_history; holds no tickers.
-    children: ["Network", "Identity", "Endpoint", "Data Security",
-               "Surveillance & IoT", "Exposure Management",
-               "Managed Security Services", "Generalist"]
+    children: ["Network", "Edge Security & Zero Trust", "Identity", "Endpoint",
+               "Data Security", "Security Operations & SIEM", "Exposure Management",
+               "OT & Industrial Security", "Hardware Security",
+               "Managed Security Services", "Surveillance & IoT", "Public Safety Tech",
+               "Generalist"]
 
   Fintech & Crypto:
     children:

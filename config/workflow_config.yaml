@@ -255,7 +255,7 @@ tag_health:
   # data/tag_health.json, read by the weekday tag audit (src/themes/tag_health.py).
   corr_window: 63               # sessions of market-removed daily returns
   min_returns: 40               # a member needs this many valid returns to be scored
-  liquid_dollar_vol: 2000000    # n_liquid floor (20-day dollar volume)
+  liquid_dollar_vol: 5000000    # n_liquid floor (20-day dollar volume), the theme map's floor
   coverage_dollar_vol: 10000000 # candidate and untagged-liquid floor
   # Calibrated 2026-12-10 (tools/calibrate_tag_health.py): p95 and p50 of the
   # rank correlation between a member and a random other leaf. They overlap the
@@ -266,7 +266,7 @@ tag_health:
   untagged_limit: 50
   move_window: 5                # sessions in the leaf move (r5_median)
   vol_window: 21                # sessions of volatility before the move window
-  max_leaf_members: 30          # audit [SIZE] cap (judgment, not measured)
+  max_leaf_members: 40          # audit [SIZE] cap (judgment, not measured)
   dead_sessions: 20             # audit [DEAD]: sessions since the last bar
 
 radar:

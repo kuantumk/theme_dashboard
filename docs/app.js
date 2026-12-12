@@ -100,6 +100,7 @@
     initMarketStatus();
     initTabs();
     initTabBarDrag();
+    initRadarLeafFolding();
     initTickerClicks();
     initChartInterval();
     initZoneMaps();
@@ -457,7 +458,8 @@
    */
   function nextVisibleIndex(links, idx, step) {
     for (let i = idx + step; i >= 0 && i < links.length; i += step) {
-      if (!isDimmed(links[i])) return i;
+      // offsetParent is null for a ticker inside a collapsed radar leaf.
+      if (!isDimmed(links[i]) && links[i].offsetParent !== null) return i;
     }
     return -1;
   }
@@ -2671,8 +2673,9 @@
           return `<span class="${cls.join(' ')}"${filterAttrs(t)} data-sym="${escAttr(t.ticker)}" data-nm="${escAttr(grp.name + ' · ' + t.ticker)}" title="${escAttr(tip)}">${escHtml(t.ticker)}</span>`;
         }).join('');
         html += `
-            <div class="radar-leaf">
+            <div class="radar-leaf${radarOpenLeaves.has(leaf.name) ? ' open' : ''}" data-leaf="${escAttr(leaf.name)}">
               <div class="radar-leaf-hdr">
+                <span class="radar-caret" aria-hidden="true">${radarOpenLeaves.has(leaf.name) ? '▾' : '▸'}</span>
                 <span class="radar-rank">#${leaf.global_rank}</span>
                 <span class="radar-leaf-name">${escHtml(label)}</span>
                 <span class="radar-n">N=${leaf.n}</span>
@@ -2717,6 +2720,55 @@
     applyTickerFilters();
     observeRadarClamps(container);
     syncRadarClamps(container);
+    syncExpandButton(container);
+  }
+
+  // ── RADAR LEAF FOLDING ────────────────────────────────
+  // Leaves load collapsed so the ranking reads at a glance; a click on a
+  // leaf's header opens its chips. The open set is kept by leaf name, so a
+  // session change or a re-sort keeps what the reader opened.
+  const radarOpenLeaves = new Set();
+
+  function setRadarLeaf(leafEl, open) {
+    leafEl.classList.toggle('open', open);
+    const caret = leafEl.querySelector('.radar-caret');
+    if (caret) caret.textContent = open ? '▾' : '▸';
+    if (open) radarOpenLeaves.add(leafEl.dataset.leaf);
+    else radarOpenLeaves.delete(leafEl.dataset.leaf);
+  }
+
+  function setAllRadarLeaves(container, open) {
+    container.querySelectorAll('.radar-leaf').forEach(el => setRadarLeaf(el, open));
+    // A collapsed leaf has no box, so its "+N more" count is measured only
+    // once it opens.
+    syncRadarClamps(container);
+    syncExpandButton(container);
+  }
+
+  function syncExpandButton(container) {
+    const btn = document.getElementById('themes-expand-btn');
+    if (!btn) return;
+    const leaves = container.querySelectorAll('.radar-leaf');
+    const allOpen = leaves.length > 0 && Array.prototype.every.call(leaves, el => el.classList.contains('open'));
+    btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    btn.setAttribute('aria-pressed', String(allOpen));
+  }
+
+  function initRadarLeafFolding() {
+    const container = document.getElementById('themes-container');
+    const btn = document.getElementById('themes-expand-btn');
+    if (!container) return;
+    container.addEventListener('click', (e) => {
+      const hdr = e.target.closest('.radar-leaf-hdr');
+      if (!hdr) return;
+      const leafEl = hdr.closest('.radar-leaf');
+      setRadarLeaf(leafEl, !leafEl.classList.contains('open'));
+      syncRadarClamps(container);
+      syncExpandButton(container);
+    });
+    if (btn) btn.addEventListener('click', () => {
+      setAllRadarLeaves(container, btn.getAttribute('aria-pressed') !== 'true');
+    });
   }
 
   // ── RADAR CHIP CLAMPING ───────────────────────────────

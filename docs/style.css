@@ -411,9 +411,13 @@ body {
    overflows and the Inst% column is clipped off the right edge with no
    scrollbar to reveal it. It still clears the 385px bar floor.
 
-   Tabs absent here (Themes, Parabolic, the five Viz tabs) use the shared
-   default above — Parabolic's 5-column table measures 286px and Themes renders
-   chips, not a table. tests/test_dashboard_panel_layout.py pins these values
+   Themes Tickers is sized by its bar, not a table: the Expand all button
+   joins the dates and the V/A cutoffs, and the bar needs 486px to stay on one
+   row with the wider "Collapse all" label (measured 2026-12-11 at 1440px, by
+   vertical centre). 520px keeps slack for a wider date label.
+
+   Tabs absent here (Parabolic, the five Viz tabs) use the shared default
+   above — Parabolic's 5-column table measures 286px. tests/test_dashboard_panel_layout.py pins these values
    and the 385px time-travel-bar floor they all clear. */
 #volume-left { width: 610px; }
 #etf-left { width: 585px; }
@@ -422,6 +426,7 @@ body {
 #momentum-left { width: 440px; }
 #si-left { width: 505px; }
 #trending-left { width: 490px; }
+#themes-left { width: 520px; }
 
 /* SI tab: the roster-age warning. Amber, not red -- a one-session-old short
    interest roster is still worth reading, which is why the tab publishes it
@@ -1625,6 +1630,20 @@ tbody tr.nav-active {
   align-items: baseline;
   gap: 7px;
   margin-bottom: 3px;
+  cursor: pointer;
+}
+
+.radar-caret {
+  width: 9px;
+  font-size: 9px;
+}
+
+.radar-leaf:not(.open) .radar-stocks-wrap {
+  display: none;
+}
+
+.radar-leaf:not(.open) .radar-leaf-hdr {
+  margin-bottom: 0;
 }
 
 .radar-leaf-name {

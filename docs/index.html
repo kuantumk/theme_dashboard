@@ -46,7 +46,7 @@
     <div class="tab-bar">
       <button class="tab-btn active" data-tab="macro" id="tab-macro">Overview</button>
       <button class="tab-btn" data-tab="cot" id="tab-cot">COT</button>
-      <button class="tab-btn" data-tab="themes" id="tab-themes">Themes</button>
+      <button class="tab-btn" data-tab="themes" id="tab-themes">Themes Tickers</button>
       <button class="tab-btn" data-tab="themeviz" id="tab-themeviz">Theme Viz</button>
       <button class="tab-btn" data-tab="vars" id="tab-vars">VARS</button>
       <button class="tab-btn" data-tab="varsviz" id="tab-varsviz">VARS Viz</button>
@@ -503,6 +503,7 @@
       <div class="left-panel" id="themes-left">
         <div class="time-travel-bar" id="time-travel-bar">
           <div class="time-travel-dates" id="time-travel-dates"></div>
+          <button type="button" class="tt-date-btn" id="themes-expand-btn">Expand all</button>
           <div class="tt-filters">
             <select class="tt-filter-select" data-filter="vol" aria-label="Dollar volume cutoff"
                     title="Dim tickers whose 20-day average dollar volume is below this cutoff">

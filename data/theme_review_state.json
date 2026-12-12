@@ -19381,6 +19381,84 @@
       ],
       "reason": "Retag Logistics: LTL, parcel and tankers apart",
       "at": "2026-12-12T15:48:18"
+    },
+    {
+      "ticker": "AMT",
+      "old_paths": [
+        "Telecom / 5G Infrastructure"
+      ],
+      "new_paths": [
+        "Telecom / Towers"
+      ],
+      "reason": "Retag Telecom: towers apart; fix misfiled tickers",
+      "at": "2026-12-12T15:49:22"
+    },
+    {
+      "ticker": "CCI",
+      "old_paths": [
+        "Telecom / 5G Infrastructure"
+      ],
+      "new_paths": [
+        "Telecom / Towers"
+      ],
+      "reason": "Retag Telecom: towers apart; fix misfiled tickers",
+      "at": "2026-12-12T15:49:22"
+    },
+    {
+      "ticker": "SBAC",
+      "old_paths": [
+        "Telecom / 5G Infrastructure"
+      ],
+      "new_paths": [
+        "Telecom / Towers"
+      ],
+      "reason": "Retag Telecom: towers apart; fix misfiled tickers",
+      "at": "2026-12-12T15:49:22"
+    },
+    {
+      "ticker": "IHS",
+      "old_paths": [
+        "Telecom / 5G Infrastructure"
+      ],
+      "new_paths": [
+        "Telecom / Towers"
+      ],
+      "reason": "Retag Telecom: towers apart; fix misfiled tickers",
+      "at": "2026-12-12T15:49:22"
+    },
+    {
+      "ticker": "AKTS",
+      "old_paths": [
+        "Telecom / RF Filters"
+      ],
+      "new_paths": [
+        "Biotech / Oncology / Radiopharmaceuticals"
+      ],
+      "reason": "Retag Telecom: towers apart; fix misfiled tickers",
+      "at": "2026-12-12T15:49:22"
+    },
+    {
+      "ticker": "VSNT",
+      "old_paths": [
+        "Telecom / Satellite Services",
+        "Space / Satellites & Communication"
+      ],
+      "new_paths": [
+        "Software & Internet / Media & Entertainment"
+      ],
+      "reason": "Retag Telecom: towers apart; fix misfiled tickers",
+      "at": "2026-12-12T15:49:22"
+    },
+    {
+      "ticker": "CHTR",
+      "old_paths": [
+        "Telecom / Fiber"
+      ],
+      "new_paths": [
+        "Telecom / High-Speed Video & Data"
+      ],
+      "reason": "Retag Telecom: towers apart; fix misfiled tickers",
+      "at": "2026-12-12T15:49:22"
     }
   ],
   "link_reasons": {
@@ -25144,6 +25222,48 @@
       "Logistics / Tankers": {
         "reason": "Crude or product tanker owner",
         "at": "2026-12-12T15:48:18"
+      }
+    },
+    "AMT": {
+      "Telecom / Towers": {
+        "reason": "Cell-tower owner",
+        "at": "2026-12-12T15:49:22"
+      }
+    },
+    "CCI": {
+      "Telecom / Towers": {
+        "reason": "Cell-tower owner",
+        "at": "2026-12-12T15:49:22"
+      }
+    },
+    "SBAC": {
+      "Telecom / Towers": {
+        "reason": "Cell-tower owner",
+        "at": "2026-12-12T15:49:22"
+      }
+    },
+    "IHS": {
+      "Telecom / Towers": {
+        "reason": "Cell-tower owner",
+        "at": "2026-12-12T15:49:22"
+      }
+    },
+    "AKTS": {
+      "Biotech / Oncology / Radiopharmaceuticals": {
+        "reason": "Aktis Oncology: radiopharmaceutical biotech, not RF filters",
+        "at": "2026-12-12T15:49:22"
+      }
+    },
+    "VSNT": {
+      "Software & Internet / Media & Entertainment": {
+        "reason": "Versant: cable TV networks spun off from Comcast",
+        "at": "2026-12-12T15:49:22"
+      }
+    },
+    "CHTR": {
+      "Telecom / High-Speed Video & Data": {
+        "reason": "Charter: cable broadband and video",
+        "at": "2026-12-12T15:49:22"
       }
     }
   }

@@ -34,12 +34,17 @@ themes:
     description: "Generative-AI capex cycle and AI-application revenue"
     children:
       Data Center:
-        children: ["Optics", "Memory", "Chips & Processors", "Power & Cooling",
-                   "Networking & Connectivity", "Cloud & Hyperscalers", "Components"]
+        children: ["Optics", "Memory", "Chips & Processors", "Edge AI Chips",
+                   "Power & Cooling", "Cooling & Thermal", "Power Semiconductors",
+                   "Networking & Connectivity", "Interconnect", "Cloud & Hyperscalers",
+                   "Neoclouds", "Data Center REITs & Developers", "Servers & Storage",
+                   "Components"]
       Software & Analytics: {}
+      Applications: {}
+      Customer Experience AI: {}
       Drug Discovery: {}
       Hardware:
-        children: ["AR Glasses", "Avatars"]
+        children: ["AR Glasses", "Avatars", "PCs & Devices"]
       Semiconductor Equipment: {}
       Robotics: {}
       Security: {}

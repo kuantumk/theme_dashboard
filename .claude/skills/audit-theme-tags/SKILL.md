@@ -1,6 +1,6 @@
 ---
 name: audit-theme-tags
-description: Audit and maintain data/ticker_themes.json — mechanical defects (bare-L1, invalid paths, duplicates), AI-judgment passes for business pivots and L2 selection, first-time classification of untagged screened tickers, evidence-based Singleton rescue, and capped basket densification (cross-listing dual-role names + filling pure-play roster gaps in the top radar L1s). Use for the weekday tag-audit routine, periodic tag reviews, before merging a taxonomy change, or when investigating viz/scoring/radar oddities.
+description: Audit and maintain data/ticker_themes.json — mechanical defects (bare-L1, invalid paths, duplicates), AI-judgment passes for business pivots and L2 selection, first-time classification of untagged screened tickers, evidence-based Singleton rescue, web-checked removal of dead tags, one capped leaf split per run, and capped basket densification (cross-listing from the co-movement shortlist in data/tag_health.json + filling pure-play roster gaps in the top L1s). Use for the weekday tag-audit routine, periodic tag reviews, before merging a taxonomy change, or when investigating viz/scoring/radar oddities.
 ---
 
 # Audit theme tags
@@ -23,7 +23,7 @@ Triggers:
 | # | Rule | Enforcement |
 |---|---|---|
 | 1 | L1 is the **trading narrative**, L2 is the application, L3 is the specialty. Sibling L1s are first-class (`Clean Energy` and `Oil & Gas` are separate; never `Energy / Clean` and `Energy / Fossil`). | `theme_taxonomy.yaml` |
-| 2 | **Bare-L1 paths** are valid ONLY for L1s with empty `children:` (currently `Quantum Computing` and `Singleton`). Every other L1 requires at least L2. | `tools/audit_theme_tags.py` — `validate_path` does NOT catch this |
+| 2 | **Bare-L1 paths** are valid ONLY for L1s with empty `children:` (currently `Singleton` only). Every other L1 requires at least L2. | `tools/audit_theme_tags.py` — `validate_path` does NOT catch this |
 | 3 | **1–3 paths per ticker.** Use multiple paths for genuinely diversified businesses (AMZN = `Software & Internet / E-commerce` + `AI / Data Center / Cloud & Hyperscalers`). | `tools/audit_theme_tags.py` flags >3 |
 | 4 | **`Singleton` is the escape hatch** for tickers with no peer group. Don't shoehorn a Singleton into a generic L1 just to avoid the label. | Human/AI judgment |
 | 5 | **The `retag` CLI is the only write path** — for corrections AND for first-time classification. The daily workflow reads tags and never writes them. | `src/themes/retag.py` |
@@ -49,9 +49,15 @@ Severity levels:
 | `[BUG]` | Defect that produces a viz bug or breaks downstream tooling. | Fix before doing anything else — auto-applicable via retag CLI. |
 | `[WARN]` | Suspicious tagging (too many paths, duplicates within ticker, empty list). | Triage manually. |
 | `[UNTAGGED]` | Screened tickers awaiting first-time classification (no entry / empty / `Uncategorized`-only; `Singleton`-only excluded). | This is Phase 4's worklist, not a defect. Exit code unaffected. |
-| `[INFO]` | Counts of generic tags. | Tracking signal, not a defect. |
+| `[INFO]` | Counts of generic tags, or why the tag-health checks were skipped. | Tracking signal, not a defect. |
+| `[GENERALIST]` | A tag on a `Generalist` leaf. These leaves stay in the taxonomy for legacy readers but hold no tickers. | Move the ticker to a specific leaf or `Singleton` (Phase 4 rules). |
+| `[SIZE]` | A leaf with more than 30 members, or fewer than 3 members over $2M of daily dollar volume. | Input to Phase 4b (leaf split). |
+| `[DEAD]` | A tagged ticker with no price data, or no bar for 20 sessions. | Web-check it. A renamed ticker gets its paths under the new symbol, then `--remove` on the old one. A delisted ticker gets `--remove`. Cap: 10 per run. |
+| `[COHESION]` | A member that moves with its own leaf no more than with a random leaf (misfit), or a non-member that moves with the leaf (candidate). | Misfits go to Phase 3. Candidates go to Phase 5. |
 
 Exit code: `1` if any `[BUG]`, else `0`.
+
+`[SIZE]`, `[DEAD]` and `[COHESION]` read `data/tag_health.json`, which the daily workflow writes (step 8b). The audit skips them, with a printed reason, when the file is missing or more than 5 days old. Co-movement there uses market-removed returns: each day's median stock move is subtracted first.
 
 ### Phase 2 — Apply mechanical fixes
 
@@ -80,6 +86,7 @@ Use the WebFetch / WebSearch tools to verify. Don't try to audit every ticker �
 - **High attention**: tickers in recent EP scan results (winner_research's `ep-scan` skill)
 - **Concentration risk**: tickers leading a hot theme (a mis-tag distorts the whole hub)
 - **Stale validation**: tickers untouched in `data/theme_review_state.json` for >90 days
+- **Misfits**: `[COHESION]` members that move with their leaf no more than with a random leaf — a likely stale or wrong tag
 
 Apply pivots with explicit reasons:
 
@@ -112,8 +119,20 @@ uv run python -m src.themes.retag --ticker XYZ \
 5. **Multi-theme (max 3) only for distinct material revenue lines.** AMZN earns both `Software & Internet / E-commerce` and `AI / Data Center / Cloud & Hyperscalers`; a second path is never justified by country or customer type.
 6. **Mandatory L2 for L1s with children.** A bare-L1 path for `Space`, `AI`, `Cybersecurity`, etc. is the exact bug Phase 1 exists to catch — don't create new ones.
 7. **`Singleton` escape hatch.** If the business genuinely has no peer group in the taxonomy, tag `Singleton` with a reason — don't shoehorn.
+8. **No `Generalist` paths.** If a new ticker fits a narrative that has 3 or more listed peers but no leaf, propose the leaf in Phase 4b instead.
 
 **Singleton rescue (same phase, capped).** Cross-reference `Singleton`-only tickers against the current screened pool (the union file Phase 1 used): those are liquid, in-play names whose "no peer group" call may have gone stale. Re-evaluate at most ~10 per run. Rescue a Singleton into a real theme ONLY on clear evidence (sector + industry + business summary all point at an existing theme); when in doubt, leave it. Never force a theme to avoid the label, and never downgrade a themed ticker to `Singleton` without a pivot-grade reason.
+
+### Phase 4b — Leaf split (AI judgment, one leaf per run)
+
+A leaf is a basket that should move together. A leaf that is too large or too loose sits near the market on every theme view and hides the names that move. Split at most one leaf per run:
+
+1. **Pick the leaf.** Take a `[SIZE]` leaf with more than 30 members, or a leaf whose `median_corr` in `data/tag_health.json` is under `misfit_corr`. Skip a leaf split in the last 30 days (`data/theme_review_state.json` reasons that start with `Leaf split:` are the trail).
+2. **Do not split a leaf that is large but moves as one.** A high `median_corr` (for example `Metals & Mining / Gold`) means the basket already works.
+3. **Propose two or more new leaves.** A web check must confirm that each one has at least 2 real members.
+4. **Split into siblings where you can.** Add the new leaves beside the old one (under the same parent), not as its children. An L3 leaf cannot have children. A 2-segment tag on an L2 that gained children still validates, so the audit will not catch a member you forgot.
+5. **Never delete a node that another file points at.** Check `src/themes/legacy_aliases.py` (`OLD_TO_NEW` targets) and `config/etf_themes.yaml` first. If either references the old leaf, keep the node and leave it empty, as the `Generalist` leaves are. `tests/test_theme_taxonomy.py` fails when an alias target stops validating.
+6. **Edit `config/theme_taxonomy.yaml` and retag every member in the same PR**, with a reason that starts with `Leaf split:`.
 
 ### Phase 5 — Basket densification: cross-listings + roster gaps (AI judgment, capped)
 
@@ -124,10 +143,11 @@ The L1 Radar scores fixed theme baskets over **all** tagged tickers, so its outp
 
 Per run, keep it bounded:
 
-1. **Pick 2–3 focus L1s**: the top L1s by boosted score in `docs/data/radar.json` (`l1s` array) (committed by the daily workflow; if the file doesn't exist yet — first run after the radar merge — skip this phase for the run). Rotate — skip an L1 already densified within ~2 weeks (`data/theme_review_state.json` entries with a `Basket densification:` reason prefix are the trail).
-2. **Cross-listing sweep** (existing tickers): for each focus L1, shortlist dual-role candidates among already-tagged tickers of *other* L1s (for Cybersecurity: observability, CDN/edge, identity-adjacent names). Verify with WebSearch that the L1-relevant product line is a **distinct material revenue line** — a real product suite, not a marketing page — then append the second/third path.
-3. **Roster-gap sweep** (missing tickers): list the recognized liquid pure-plays of each focus L1 and diff against `data/ticker_themes.json`. Classify the genuinely missing ones with the full Phase 4 rules (profile/web context, most-specific path). Skip names that would fail the radar's liquidity floor anyway (close < $3 or < ~$10M/day dollar volume) and non-US listings.
-4. **Cap: ~10 writes per run across both sweeps.** This is slow-drip curation, not a one-shot basket rebuild.
+1. **Pick 2–3 focus L1s**: the top L1s by boosted score in `docs/data/radar.json` (`l1s` array) (committed by the daily workflow; if the file doesn't exist yet — first run after the radar merge — skip this phase for the run). Add the L1 of the leaf with the highest `move_z` in `data/tag_health.json` when it is not already in focus: the radar ranks slowly and missed the November 2026 post-quantum move. Rotate — skip an L1 already densified within ~2 weeks (`data/theme_review_state.json` entries with a `Basket densification:` reason prefix are the trail).
+2. **Cross-listing sweep** (existing tickers): for each focus L1, start from the `candidates` of its leaves in `data/tag_health.json`, then add dual-role names you know of among already-tagged tickers of *other* L1s (for Cybersecurity: observability, CDN/edge, identity-adjacent names). A high correlation alone never earns a tag: candidates are a shortlist, and half of real members score under the candidate bar. Verify with WebSearch that the L1-relevant product line is a **distinct material revenue line** — a real product suite, not a marketing page — then append the second/third path.
+3. **Roster-gap sweep** (missing tickers): list the recognized liquid pure-plays of each focus L1 and diff against `data/ticker_themes.json`. Classify the genuinely missing ones with the full Phase 4 rules (profile/web context, most-specific path). Skip names under about $2M/day dollar volume and non-US listings. Do not skip a name for a low price: the post-quantum leaders were under $3 when they moved.
+4. **Coverage sweep** (untagged liquid names): classify up to 5 names a run from `untagged_liquid` in `data/tag_health.json`, with the full Phase 4 rules. These are liquid US stocks that no screener has caught yet.
+5. **Cap: ~10 writes per run across all three sweeps.** This is slow-drip curation, not a one-shot basket rebuild.
 
 Mechanics — the retag CLI **sets the complete path list**, so a cross-listing must repeat the existing paths:
 
@@ -164,4 +184,6 @@ When running interactively, stop at the PR. When running as the weekday routine,
 - **Don't bulk-rewrite after a taxonomy edit.** This skill is for ongoing quality, not migration; a taxonomy rename is a deliberate one-off change made with the retag CLI (the May 2026 migration script is deleted — it rebuilt tags from a stale snapshot and overwrote existing canonical tags).
 - **Don't bypass the retag CLI** by hand-editing `data/ticker_themes.json`. The CLI validates against the taxonomy and appends an audit trail; hand-edits do neither.
 - **Don't `--paths` your way around a bare-L1 finding** without picking a real L2. If no existing L2 fits, add one to `theme_taxonomy.yaml` first, then retag.
+- **Don't remove a tag because a stock is illiquid or cheap.** Only `[DEAD]` tickers leave the file, after a web check.
+- **Don't write a `Generalist` path to settle a hard case.** Use the most specific leaf, or `Singleton`.
 - **Don't churn Singletons.** `Singleton`-only tickers are excluded from `[UNTAGGED]` on purpose — they were deliberately classified. Only the capped, evidence-based rescue pass in Phase 4 revisits them.

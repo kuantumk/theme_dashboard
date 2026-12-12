@@ -12,6 +12,11 @@ Example::
     python -m src.themes.retag --ticker AMZN --reason "Add cloud after AWS split" \\
         --paths "Software & Internet / E-commerce" "AI / Data Center / Cloud & Hyperscalers"
 
+Remove a ticker only when it was delisted or renamed, after a web check.
+A renamed ticker first gets its paths under the new symbol::
+
+    python -m src.themes.retag --ticker OLDT --reason "Delisted 2026-11" --remove
+
 Every run appends an entry to ``data/theme_review_state.json`` under
 ``manual_retags`` so the change is auditable.
 """
@@ -22,7 +27,7 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -64,7 +69,7 @@ def _append_audit_entry(ticker: str, old_paths: List[str], new_paths: List[str],
         json.dump(state, f, indent=2)
 
 
-def main() -> None:
+def main(argv: Optional[List[str]] = None) -> None:
     parser = argparse.ArgumentParser(
         description="Re-tag a single ticker against the canonical taxonomy."
     )
@@ -74,16 +79,21 @@ def main() -> None:
         required=True,
         help="Why this re-tag is happening (logged for audit)",
     )
-    parser.add_argument(
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument(
         "--paths",
         nargs="+",
-        required=True,
         help=(
             "Canonical taxonomy paths to set. "
             'Provide 1-3 paths, e.g. --paths "AI / Data Center / Memory"'
         ),
     )
-    args = parser.parse_args()
+    action.add_argument(
+        "--remove",
+        action="store_true",
+        help="Delete the ticker's entry (delisted or renamed tickers only)",
+    )
+    args = parser.parse_args(argv)
 
     ticker = args.ticker.strip().upper()
     if not ticker:
@@ -92,10 +102,15 @@ def main() -> None:
     ticker_themes = load_ticker_themes()
     old_paths = list(ticker_themes.get(ticker, []))
 
-    new_paths = list(args.paths)[:3]
-    _validate(new_paths)
-
-    ticker_themes[ticker] = new_paths
+    if args.remove:
+        if ticker not in ticker_themes:
+            raise SystemExit(f"{ticker} has no tags to remove")
+        new_paths: List[str] = []
+        del ticker_themes[ticker]
+    else:
+        new_paths = list(args.paths)[:3]
+        _validate(new_paths)
+        ticker_themes[ticker] = new_paths
     save_ticker_themes(ticker_themes)
     print(f"Saved {ticker}: {old_paths} -> {new_paths}")
 

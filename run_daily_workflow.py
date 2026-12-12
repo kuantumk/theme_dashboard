@@ -41,6 +41,7 @@ from src.data_collection.fetch_short_interest import (
 )
 from src.screening.run_screener import master_files_by_date
 from src.themes.tag_new_tickers import sync_screened_ticker_themes
+from src.themes.tag_health import export_tag_health
 from src.themes.analyze_theme_strength import analyze_theme_strength
 from src.themes.l1_score import compute_radar
 from src.reporting.generate_daily_report import generate_daily_report, save_report
@@ -237,6 +238,8 @@ def run_daily_workflow():
                 f"Theme sync: {len(sync_result.profile_candidates)} profiles warmed, "
                 f"{len(untagged_tickers)} untagged awaiting routine"
             )
+        run_step("8b. Export tag health (leaf co-movement, liquidity)",
+                 export_tag_health, critical=False)
 
         master_df = su.load_df_from_parquet(master_path)
         theme_df = run_step("9. Analyze theme strength",

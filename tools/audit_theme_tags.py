@@ -11,9 +11,12 @@ Reads:
   - config/theme_taxonomy.yaml (via src.themes.theme_taxonomy)
   - data/screened_union.json ({"date", "tickers"}) written by the daily
     workflow, for the [UNTAGGED] screened-ticker worklist
+  - data/tag_health.json written by the daily workflow (step 8b), for the
+    [SIZE], [DEAD] and [COHESION] checks
 
 Exit code:
-  0 -> no [BUG] findings (WARN/INFO/UNTAGGED may still be present)
+  0 -> no [BUG] findings (WARN/INFO/UNTAGGED/GENERALIST/SIZE/DEAD/COHESION
+       may still be present; those never affect the exit code)
   1 -> one or more [BUG] findings (mechanical defects that produce viz
        bugs or break downstream tooling)
 """
@@ -23,6 +26,7 @@ import argparse
 import json
 import sys
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -40,6 +44,9 @@ from src.themes.theme_taxonomy import (  # noqa: E402
 
 TICKER_THEMES_FILE = ROOT / "data" / "ticker_themes.json"
 SCREENED_UNION_FILE = ROOT / "data" / "screened_union.json"
+TAG_HEALTH_FILE = ROOT / "data" / "tag_health.json"
+HEALTH_MAX_AGE_DAYS = 5
+MIN_LIQUID_MEMBERS = 3
 
 
 def load_ticker_themes(themes_file: Path = TICKER_THEMES_FILE) -> Dict[str, List[str]]:
@@ -127,6 +134,50 @@ def count_generic_only(themes: Dict[str, List[str]]) -> Dict[str, int]:
     return out
 
 
+def load_tag_health(path: Path) -> Optional[dict]:
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def check_generalist(themes: Dict[str, List[str]]) -> List[Tuple[str, str]]:
+    """Generalist leaves stay in the taxonomy for legacy readers but hold no
+    tickers; any tag on one should move to a specific leaf."""
+    return [(t, p) for t, paths in sorted(themes.items()) for p in paths
+            if p.endswith(" / Generalist")]
+
+
+def check_leaf_size(health: dict) -> List[Tuple[str, int, int]]:
+    cap = health["params"]["max_leaf_members"]
+    return [(leaf, v["n"], v["n_liquid"]) for leaf, v in sorted(health["leaves"].items())
+            if v["n"] > cap or v["n_liquid"] < MIN_LIQUID_MEMBERS]
+
+
+def check_dead(themes: Dict[str, List[str]], health: dict) -> List[Tuple[str, Optional[int]]]:
+    """Tagged tickers the exporter found no prices for (None), or whose last
+    bar is older than dead_sessions. A ticker tagged after the export is in
+    neither list, so it is not reported."""
+    limit = health["params"]["dead_sessions"]
+    no_prices = set(health.get("no_price_data", []))
+    out: List[Tuple[str, Optional[int]]] = []
+    for ticker in sorted(themes):
+        stats = health["tickers"].get(ticker)
+        if ticker in no_prices:
+            out.append((ticker, None))
+        elif stats is not None and stats["stale_sessions"] > limit:
+            out.append((ticker, stats["stale_sessions"]))
+    return out
+
+
+def check_cohesion(health: dict) -> Tuple[List[Tuple[str, str, float]], List[Tuple[str, str, float]]]:
+    floor = health["params"]["misfit_corr"]
+    misfits, candidates = [], []
+    for leaf, v in sorted(health["leaves"].items()):
+        misfits += [(leaf, t, c) for t, c in sorted(v["corr"].items()) if c is not None and c < floor]
+        candidates += [(leaf, t, c) for t, c in v["candidates"]]
+    return misfits, candidates
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description="Mechanical audit of ticker theme tags.",
@@ -145,6 +196,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             "Screened-ticker worklist JSON for the [UNTAGGED] check "
             "(default: data/screened_union.json)"
         ),
+    )
+    parser.add_argument(
+        "--health-file",
+        type=Path,
+        default=TAG_HEALTH_FILE,
+        help="Tag-health JSON for the SIZE/DEAD/COHESION checks (default: data/tag_health.json)",
     )
     args = parser.parse_args(argv)
 
@@ -232,6 +289,53 @@ def main(argv: Optional[List[str]] = None) -> int:
                 '    python -m src.themes.retag --ticker <T> '
                 '--reason "New ticker classification: ..." --paths "<L1 / L2 [/ L3]>"'
             )
+
+    # GENERALIST: needs no price data, so it always runs.
+    generalist = check_generalist(themes)
+    if generalist:
+        print(f"\n[GENERALIST] Tags on a Generalist leaf: {len(generalist)}")
+        for ticker, path in generalist[:20]:
+            print(f"  {ticker}: {path!r} (all paths: {themes[ticker]})")
+        print("  Fix: move each to a specific leaf (or Singleton) with")
+        print('    python -m src.themes.retag --ticker <T> --reason "Generalist leaf emptied: ..." --paths ...')
+
+    health = load_tag_health(args.health_file)
+    skip = None
+    if health is None:
+        skip = "No tag_health.json found"
+    else:
+        age = (date.today() - date.fromisoformat(health["date"])).days
+        if age > HEALTH_MAX_AGE_DAYS:
+            skip = f"tag_health.json is {age} days old (date {health['date']})"
+    if skip:
+        print(f"\n[INFO] {skip} - skipping SIZE, DEAD and COHESION checks")
+    else:
+        sized = check_leaf_size(health)
+        if sized:
+            print(f"\n[SIZE] Leaves over {health['params']['max_leaf_members']} members "
+                  f"or under {MIN_LIQUID_MEMBERS} liquid members: {len(sized)}")
+            for leaf, n, n_liquid in sized[:20]:
+                print(f"  {leaf}: {n} members, {n_liquid} liquid")
+            print("  Fix: input to the leaf-split phase (Phase 4b of the audit skill)")
+
+        dead = check_dead(themes, health)
+        if dead:
+            print(f"\n[DEAD] Tagged tickers with no recent price data: {len(dead)}")
+            for ticker, stale in dead[:20]:
+                why = "no price data" if stale is None else f"last bar {stale} sessions ago"
+                print(f"  {ticker}: {why}")
+            print("  Fix: web-check delisting or rename, then")
+            print('    python -m src.themes.retag --ticker <T> --reason "Delisted ..." --remove')
+
+        misfits, candidates = check_cohesion(health)
+        if misfits or candidates:
+            print(f"\n[COHESION] Members under misfit_corr {health['params']['misfit_corr']}: "
+                  f"{len(misfits)}; cross-listing candidates: {len(candidates)}")
+            for leaf, ticker, corr in misfits[:20]:
+                print(f"  misfit   {ticker} in {leaf}: {corr}")
+            for leaf, ticker, corr in candidates[:20]:
+                print(f"  candidate {ticker} for {leaf}: {corr}")
+            print("  Misfits go to Phase 3; candidates go to Phase 5 and need a web check.")
 
     # INFO: generic-only counts
     generic = count_generic_only(themes)

@@ -145,8 +145,8 @@ def is_valid_tag(path: str, taxonomy: Optional[Dict[str, dict]] = None) -> bool:
     """Strict form of :func:`validate_path` for writing tags.
 
     ``validate_path`` accepts a bare L1 whatever its children. As a stored tag
-    a bare L1 is valid only for an L1 with no children (``Quantum Computing``,
-    ``Singleton``); for any other L1 it is the bare-L1 tagging bug.
+    a bare L1 is valid only for an L1 with no children (``Singleton``); for
+    any other L1 it is the bare-L1 tagging bug.
     """
     if taxonomy is None:
         taxonomy = load_taxonomy()

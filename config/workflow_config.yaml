@@ -267,6 +267,24 @@ tight_range:
 # and sibling-confirmation boost (see src/themes/l1_score.py docstring
 # for the full R1-R6 formula). Scores ALL tagged tickers above the liquidity
 # floor, not just the day's screened union.
+tag_health:
+  # data/tag_health.json, read by the weekday tag audit (src/themes/tag_health.py).
+  corr_window: 63               # sessions of market-removed daily returns
+  min_returns: 40               # a member needs this many valid returns to be scored
+  liquid_dollar_vol: 2000000    # n_liquid floor (20-day dollar volume)
+  coverage_dollar_vol: 10000000 # candidate and untagged-liquid floor
+  # Calibrated 2026-12-10 (tools/calibrate_tag_health.py): p95 and p50 of the
+  # rank correlation between a member and a random other leaf. They overlap the
+  # own-leaf distribution, so candidates are a shortlist, never a tag.
+  candidate_corr: 0.48
+  misfit_corr: -0.01
+  candidates_per_leaf: 5
+  untagged_limit: 50
+  move_window: 5                # sessions in the leaf move (r5_median)
+  vol_window: 21                # sessions of volatility before the move window
+  max_leaf_members: 30          # audit [SIZE] cap (judgment, not measured)
+  dead_sessions: 20             # audit [DEAD]: sessions since the last bar
+
 radar:
   enabled: true
   beta: 0.3                     # sibling-confirmation boost coefficient

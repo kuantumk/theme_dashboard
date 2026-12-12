@@ -24,8 +24,8 @@ def _frame(returns, index, volume=1_000_000.0):
 
 def _market(seed=0, jump_last=0.0, bad_bar=False):
     """A, B, C share factor f; D is independent; E is untagged and follows f;
-    R1, R2 follow factor g (a second leaf that also holds A); OLD stops early.
-    jump_last spreads that total jump over A-D's last 5 sessions only."""
+    R1, R2 follow factor g (a second leaf that also holds A); OLD stops early;
+    N00-N39 are unrelated fillers. jump_last spreads that total jump over A-D's last 5 sessions only."""
     rng = np.random.default_rng(seed)
     index = pd.bdate_range("2026-06-01", periods=SESSIONS)
     f = rng.normal(0, 0.02, SESSIONS)
@@ -47,6 +47,10 @@ def _market(seed=0, jump_last=0.0, bad_bar=False):
         "I2": _frame(rng.normal(0, 0.02, SESSIONS), index),
         "OLD": _frame(rng.normal(0, 0.02, SESSIONS), index).iloc[:-7],
     }
+    # Unrelated fillers, so the day's median stock reflects the market and not
+    # the four tickers that share f (a real universe holds about 8,000).
+    for i in range(40):
+        px[f"N{i:02d}"] = _frame(rng.normal(0, 0.02, SESSIONS), index)
     if jump_last:
         for t in ("A", "B", "C", "D"):
             px[t] = _frame(_returns_with_jump(px[t]["close"], jump_last), index)
@@ -119,6 +123,26 @@ class TagHealthTests(unittest.TestCase):
         self.assertAlmostEqual(jumped["vol21_prior"], base["vol21_prior"], places=6)
         self.assertGreater(jumped["r5_median"], base["r5_median"] + 0.3)
         self.assertGreater(jumped["move_z"], base["move_z"])
+
+
+class MarketRemovedTests(unittest.TestCase):
+    def test_a_stock_that_shares_only_the_market_move_is_not_a_member_match(self):
+        # Every ticker carries a strong market factor m; A, B, C also share leaf
+        # factor f. D carries only m. On raw returns D tracks the leaf closely.
+        rng = np.random.default_rng(1)
+        index = pd.bdate_range("2026-06-01", periods=SESSIONS)
+        m = rng.normal(0, 0.03, SESSIONS)
+        f = rng.normal(0, 0.015, SESSIONS)
+        px = {"SPY": _frame(m * 0.5, index, 5e7)}
+        for t in ("A", "B", "C"):
+            px[t] = _frame(m + f + rng.normal(0, 0.005, SESSIONS), index)
+        for t in ("D", "X1", "X2", "X3", "X4", "X5", "X6"):
+            px[t] = _frame(m + rng.normal(0, 0.008, SESSIONS), index)
+        themes = {"A": [LAUNCH], "B": [LAUNCH], "C": [LAUNCH], "D": [LAUNCH]}
+        leaf = build_tag_health(px, themes, P)["leaves"][LAUNCH]
+        self.assertLess(leaf["corr"]["D"], P.misfit_corr)
+        self.assertGreater(min(leaf["corr"][t] for t in "ABC"), 0.6)
+        self.assertNotIn("X1", [t for t, _ in leaf["candidates"]])
 
 
 if __name__ == "__main__":

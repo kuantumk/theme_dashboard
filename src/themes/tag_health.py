@@ -4,7 +4,8 @@ The audit routine runs in the cloud from the repo, and ``data/price_daily.pkl``
 is not committed, so the routine has no price data. This module turns the
 day's prices into the committed ``data/tag_health.json``: liquidity and
 staleness per tagged ticker, and per leaf the co-movement of its members, the
-non-members that move with it, and the size of its latest move.
+non-members that move with it, and the size of its latest move. Co-movement is
+measured on market-removed returns; the move and its volatility on raw ones.
 """
 from __future__ import annotations
 
@@ -57,6 +58,15 @@ def daily_returns(price_data: Mapping[str, pd.DataFrame], sessions: int) -> pd.D
     return closes.pct_change(fill_method=None).iloc[1:]
 
 
+def market_removed(returns: pd.DataFrame) -> pd.DataFrame:
+    # On a day the whole market falls, nearly every stock falls with it, and a
+    # raw correlation counts that as moving with any basket. Subtracting the
+    # day's median stock leaves the part of the move that belongs to the stock
+    # or its theme (measured 2026-12-10: a random leaf pairing fell from 0.24
+    # to about 0).
+    return returns.sub(returns.median(axis=1), axis=0)
+
+
 def _with_data(returns: pd.DataFrame, members: List[str], min_returns: int) -> List[str]:
     return [m for m in members if m in returns and returns[m].count() >= min_returns]
 
@@ -96,7 +106,7 @@ def build_tag_health(price_data: Mapping[str, pd.DataFrame],
     p = params
     sessions = max(p.corr_window, p.vol_window + p.move_window)
     returns = daily_returns(price_data, sessions)
-    corr_returns = returns.iloc[-p.corr_window:]
+    corr_returns = market_removed(returns).iloc[-p.corr_window:]
     stats = _ticker_stats(price_data)
 
     members_by_leaf: Dict[str, List[str]] = {}

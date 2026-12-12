@@ -19807,6 +19807,54 @@
       ],
       "reason": "Singleton rescue: clear sector and business evidence",
       "at": "2026-12-12T15:51:44"
+    },
+    {
+      "ticker": "BBVA",
+      "old_paths": [
+        "Geographic / Latin America"
+      ],
+      "new_paths": [
+        "Fintech & Crypto / International Banks",
+        "Geographic / Latin America"
+      ],
+      "reason": "Retag Geographic: give country-tagged banks and hotels their business basket",
+      "at": "2026-12-12T15:52:21"
+    },
+    {
+      "ticker": "GGAL",
+      "old_paths": [
+        "Geographic / Argentina"
+      ],
+      "new_paths": [
+        "Geographic / Argentina",
+        "Fintech & Crypto / International Banks"
+      ],
+      "reason": "Retag Geographic: give country-tagged banks and hotels their business basket",
+      "at": "2026-12-12T15:52:21"
+    },
+    {
+      "ticker": "SUPV",
+      "old_paths": [
+        "Geographic / Argentina"
+      ],
+      "new_paths": [
+        "Geographic / Argentina",
+        "Fintech & Crypto / International Banks"
+      ],
+      "reason": "Retag Geographic: give country-tagged banks and hotels their business basket",
+      "at": "2026-12-12T15:52:21"
+    },
+    {
+      "ticker": "ATAT",
+      "old_paths": [
+        "Geographic / China"
+      ],
+      "new_paths": [
+        "Travel & Leisure / Hotels",
+        "Geographic / China"
+      ],
+      "reason": "Retag Geographic: give country-tagged banks and hotels their business basket",
+      "at": "2026-12-12T15:52:21"
     }
   ],
   "link_reasons": {
@@ -25784,6 +25832,30 @@
       "Specialty Chemicals / Specialty Materials": {
         "reason": "Rogers: engineered materials; rescued from Singleton",
         "at": "2026-12-12T15:51:44"
+      }
+    },
+    "BBVA": {
+      "Fintech & Crypto / International Banks": {
+        "reason": "BBVA: Spanish bank with large Mexico and South America units",
+        "at": "2026-12-12T15:52:21"
+      }
+    },
+    "GGAL": {
+      "Fintech & Crypto / International Banks": {
+        "reason": "Argentine bank",
+        "at": "2026-12-12T15:52:21"
+      }
+    },
+    "SUPV": {
+      "Fintech & Crypto / International Banks": {
+        "reason": "Argentine bank",
+        "at": "2026-12-12T15:52:21"
+      }
+    },
+    "ATAT": {
+      "Travel & Leisure / Hotels": {
+        "reason": "Atour: Chinese hotel chain",
+        "at": "2026-12-12T15:52:21"
       }
     }
   }

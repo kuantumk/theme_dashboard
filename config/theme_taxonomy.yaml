@@ -86,13 +86,26 @@ themes:
   Biotech:
     description: "Drug discovery and therapeutics R&D"
     children:
+      Large-Cap Pharma: {}
+      Large-Cap Biotech: {}
       Oncology:
-        children: ["Immuno-Oncology", "Precision", "Antibodies", "RAS Inhibitors",
-                   "Oncolytic Viruses", "General"]
+        children: ["Immuno-Oncology", "Precision", "Antibodies", "Bispecifics", "ADCs",
+                   "Radiopharmaceuticals", "RAS Inhibitors", "Oncolytic Viruses", "General"]
       Rare Disease: {}
+      Neuromuscular: {}
+      Endocrinology: {}
       Immunology: {}
+      B-Cell & Autoantibody: {}
+      IBD: {}
       Neuroscience: {}
+      Alzheimer's: {}
+      Neurodegeneration: {}
+      Psychiatry: {}
+      Sleep Disorders: {}
+      Epilepsy: {}
       Metabolic & Obesity: {}
+      MASH: {}
+      Cell Therapy: {}
       Cell & Gene Therapy: {}
       Gene Editing: {}
       RNAi & Antisense: {}

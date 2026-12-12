@@ -19536,6 +19536,123 @@
       ],
       "reason": "Retag Semiconductors: analog and mixed-signal basket",
       "at": "2026-12-12T15:49:43"
+    },
+    {
+      "ticker": "OKLO",
+      "old_paths": [
+        "Nuclear / Uranium Mining"
+      ],
+      "new_paths": [
+        "Nuclear / SMR & Reactors"
+      ],
+      "reason": "Retag Nuclear: move reactor, fuel and utility names out of Uranium Mining",
+      "at": "2026-12-12T15:50:56"
+    },
+    {
+      "ticker": "SMR",
+      "old_paths": [
+        "Nuclear / Uranium Mining"
+      ],
+      "new_paths": [
+        "Nuclear / SMR & Reactors"
+      ],
+      "reason": "Retag Nuclear: move reactor, fuel and utility names out of Uranium Mining",
+      "at": "2026-12-12T15:50:56"
+    },
+    {
+      "ticker": "FLR",
+      "old_paths": [
+        "Clean Energy / Grid Infrastructure",
+        "Nuclear / Uranium Mining"
+      ],
+      "new_paths": [
+        "Clean Energy / Grid Infrastructure",
+        "Nuclear / SMR & Reactors"
+      ],
+      "reason": "Retag Nuclear: move reactor, fuel and utility names out of Uranium Mining",
+      "at": "2026-12-12T15:50:56"
+    },
+    {
+      "ticker": "LEU",
+      "old_paths": [
+        "Nuclear / Uranium Mining"
+      ],
+      "new_paths": [
+        "Nuclear / Fuel Technology"
+      ],
+      "reason": "Retag Nuclear: move reactor, fuel and utility names out of Uranium Mining",
+      "at": "2026-12-12T15:50:56"
+    },
+    {
+      "ticker": "LTBR",
+      "old_paths": [
+        "Nuclear / Uranium Mining"
+      ],
+      "new_paths": [
+        "Nuclear / Fuel Technology"
+      ],
+      "reason": "Retag Nuclear: move reactor, fuel and utility names out of Uranium Mining",
+      "at": "2026-12-12T15:50:56"
+    },
+    {
+      "ticker": "MIR",
+      "old_paths": [
+        "Nuclear / Uranium Mining",
+        "MedTech / Oncology Devices"
+      ],
+      "new_paths": [
+        "Nuclear / Fuel Technology",
+        "MedTech / Oncology Devices"
+      ],
+      "reason": "Retag Nuclear: move reactor, fuel and utility names out of Uranium Mining",
+      "at": "2026-12-12T15:50:56"
+    },
+    {
+      "ticker": "PEG",
+      "old_paths": [
+        "Nuclear / Uranium Mining"
+      ],
+      "new_paths": [
+        "Nuclear / Utilities"
+      ],
+      "reason": "Retag Nuclear: move reactor, fuel and utility names out of Uranium Mining",
+      "at": "2026-12-12T15:50:56"
+    },
+    {
+      "ticker": "CEG",
+      "old_paths": [
+        "Power & Utilities / Independent Power Producers"
+      ],
+      "new_paths": [
+        "Power & Utilities / Independent Power Producers",
+        "Nuclear / Utilities"
+      ],
+      "reason": "Retag Nuclear: move reactor, fuel and utility names out of Uranium Mining",
+      "at": "2026-12-12T15:50:56"
+    },
+    {
+      "ticker": "VST",
+      "old_paths": [
+        "Power & Utilities / Independent Power Producers"
+      ],
+      "new_paths": [
+        "Power & Utilities / Independent Power Producers",
+        "Nuclear / Utilities"
+      ],
+      "reason": "Retag Nuclear: move reactor, fuel and utility names out of Uranium Mining",
+      "at": "2026-12-12T15:50:56"
+    },
+    {
+      "ticker": "CCJ",
+      "old_paths": [
+        "Nuclear / Uranium Mining"
+      ],
+      "new_paths": [
+        "Nuclear / Uranium Mining",
+        "Nuclear / SMR & Reactors"
+      ],
+      "reason": "Retag Nuclear: move reactor, fuel and utility names out of Uranium Mining",
+      "at": "2026-12-12T15:50:56"
     }
   ],
   "link_reasons": {
@@ -24917,12 +25034,20 @@
       "Power & Utilities / Independent Power Producers": {
         "reason": "Independent power producer selling into power markets",
         "at": "2026-12-12T15:45:37"
+      },
+      "Nuclear / Utilities": {
+        "reason": "Largest US nuclear fleet",
+        "at": "2026-12-12T15:50:56"
       }
     },
     "VST": {
       "Power & Utilities / Independent Power Producers": {
         "reason": "Independent power producer selling into power markets",
         "at": "2026-12-12T15:45:37"
+      },
+      "Nuclear / Utilities": {
+        "reason": "Owns the Comanche Peak and other nuclear plants",
+        "at": "2026-12-12T15:50:56"
       }
     },
     "NRG": {
@@ -25373,6 +25498,54 @@
       "Semiconductors / Analog & Mixed-Signal": {
         "reason": "STMicro: analog, MCU and power chips",
         "at": "2026-12-12T15:49:43"
+      }
+    },
+    "OKLO": {
+      "Nuclear / SMR & Reactors": {
+        "reason": "Oklo: advanced fission reactor developer; not a uranium miner",
+        "at": "2026-12-12T15:50:56"
+      }
+    },
+    "SMR": {
+      "Nuclear / SMR & Reactors": {
+        "reason": "NuScale: small modular reactor designer; not a uranium miner",
+        "at": "2026-12-12T15:50:56"
+      }
+    },
+    "FLR": {
+      "Nuclear / SMR & Reactors": {
+        "reason": "Fluor: large NuScale stake and nuclear construction; not a uranium miner",
+        "at": "2026-12-12T15:50:56"
+      }
+    },
+    "LEU": {
+      "Nuclear / Fuel Technology": {
+        "reason": "Centrus: uranium enrichment and HALEU fuel; not a uranium miner",
+        "at": "2026-12-12T15:50:56"
+      }
+    },
+    "LTBR": {
+      "Nuclear / Fuel Technology": {
+        "reason": "Lightbridge: nuclear fuel design; not a uranium miner",
+        "at": "2026-12-12T15:50:56"
+      }
+    },
+    "MIR": {
+      "Nuclear / Fuel Technology": {
+        "reason": "Mirion: radiation detection for the nuclear industry; not a uranium miner",
+        "at": "2026-12-12T15:50:56"
+      }
+    },
+    "PEG": {
+      "Nuclear / Utilities": {
+        "reason": "PSEG: utility with a large nuclear fleet; not a uranium miner",
+        "at": "2026-12-12T15:50:56"
+      }
+    },
+    "CCJ": {
+      "Nuclear / SMR & Reactors": {
+        "reason": "Holds 49% of Westinghouse, a reactor builder",
+        "at": "2026-12-12T15:50:56"
       }
     }
   }

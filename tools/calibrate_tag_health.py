@@ -1,6 +1,6 @@
 """Calibrate the tag-health co-movement thresholds on real prices.
 
-For every leaf member with enough data, compare two correlations of
+For every leaf member with enough data, compare two rank correlations of
 market-removed daily returns over the last 63 sessions:
 
 - own: with the median of the other members of its own leaf;
@@ -12,7 +12,7 @@ with the leaf more than 95% of random pairings do. misfit_corr is its median:
 a member under it moves with its own leaf no more than a typical random leaf.
 
 The two distributions overlap (2026-12-10: random p95 0.48 against an own-leaf
-median of 0.43), so candidates are a shortlist for a web check, never a tag.
+median of 0.45), so candidates are a shortlist for a web check, never a tag.
 
 Usage:
   uv run python tools/calibrate_tag_health.py            # data/price_daily.pkl
@@ -35,7 +35,7 @@ if str(ROOT) not in sys.path:
 from config.settings import PRICE_DATA_FILE  # noqa: E402
 from src.stock_utils import load_object_from_pickle  # noqa: E402
 from src.themes.tag_health import (  # noqa: E402
-    CALENDAR_TICKER, MIN_CORR_MEMBERS, NON_LEAVES, daily_returns, leave_one_out_corr,
+    CALENDAR_TICKER, CORR_METHOD, MIN_CORR_MEMBERS, NON_LEAVES, daily_returns, leave_one_out_corr,
     market_removed,
 )
 from src.themes.theme_registry import load_ticker_themes  # noqa: E402
@@ -90,7 +90,7 @@ def main(argv=None) -> int:
         own.extend(leave_one_out_corr(returns, usable[leaf], MIN_RETURNS).values())
         for m in usable[leaf]:
             others = [x for x in names if x != leaf and m not in usable[x]]
-            rand.append(returns[m].corr(medians[others[rng.integers(len(others))]]))
+            rand.append(returns[m].corr(medians[others[rng.integers(len(others))]], method=CORR_METHOD))
 
     own_p = np.nanpercentile(own, PCTS)
     rand_p = np.nanpercentile(rand, PCTS)

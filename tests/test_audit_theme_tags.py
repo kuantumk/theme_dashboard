@@ -132,6 +132,7 @@ def _health(day=None, **overrides):
         "params": dict(PARAMS),
         "tickers": {"OLD": {"stale_sessions": 25}, "NEW": {"stale_sessions": 0},
                     "A": {"stale_sessions": 0}, "D": {"stale_sessions": 0}},
+        "no_price_data": ["GONE"],
         "leaves": {
             "Space / Launch": {"n": 31, "n_liquid": 20, "corr": {"A": 0.7, "D": 0.05},
                                "candidates": [["E", 0.74]]},
@@ -154,8 +155,9 @@ class TagHealthCheckTests(unittest.TestCase):
         self.assertEqual(sorted(audit.check_leaf_size(_health())),
                          [("Space / Infrastructure", 5, 2), ("Space / Launch", 31, 20)])
 
-    def test_dead_lists_absent_and_stale_tickers(self) -> None:
-        themes = {"GONE": ["Space / Launch"], "OLD": ["Space / Launch"], "NEW": ["Space / Launch"]}
+    def test_dead_lists_absent_and_stale_tickers_but_not_ones_tagged_after_the_export(self) -> None:
+        themes = {"GONE": ["Space / Launch"], "OLD": ["Space / Launch"], "NEW": ["Space / Launch"],
+                  "LATE": ["Space / Launch"]}
         self.assertEqual(sorted(audit.check_dead(themes, _health()), key=str),
                          [("GONE", None), ("OLD", 25)])
 

@@ -12,6 +12,9 @@ import yfinance as yf
 import src.stock_utils as su
 from config.settings import CONFIG, PRICE_DATA_FILE
 
+# Benchmarks downloaded beside the stock universe; they are not stocks.
+INDEX_TICKERS = ('SPY', 'MDY', 'QQQ', 'IWM', '^GSPC')
+
 TODAY = dt.date.today()
 END_DATE = TODAY + dt.timedelta(days=1)  # yf.download end_date is not inclusive
 # market_history reads the same key as this download's length (its warm-up
@@ -124,7 +127,7 @@ def download_yf_price_data(start_date, end_date, min_coverage=None):
     # ---------------------------------------------------------
     # 1. Download INDICES first (Critical for RS calculation)
     # ---------------------------------------------------------
-    indices = ['SPY', 'MDY', 'QQQ', 'IWM', '^GSPC']
+    indices = list(INDEX_TICKERS)
     print(f"\nDownloading Critical Indices: {indices}")
 
     for index in indices:

@@ -5,7 +5,8 @@ is not committed, so the routine has no price data. This module turns the
 day's prices into the committed ``data/tag_health.json``: liquidity and
 staleness per tagged ticker, and per leaf the co-movement of its members, the
 non-members that move with it, and the size of its latest move. Co-movement is
-measured on market-removed returns; the move and its volatility on raw ones.
+a rank correlation of market-removed returns; the move and its volatility use
+raw returns.
 """
 from __future__ import annotations
 
@@ -18,10 +19,13 @@ from typing import Dict, List, Mapping, Optional
 import numpy as np
 import pandas as pd
 
+from src.data_collection.download_price_daily import INDEX_TICKERS
+
 CALENDAR_TICKER = "SPY"
 NON_LEAVES = {"Singleton", "Uncategorized"}
 DOLLAR_VOL_SESSIONS = 20
 MIN_CORR_MEMBERS = 3
+CORR_METHOD = "spearman"
 
 
 @dataclass(frozen=True)
@@ -53,7 +57,7 @@ def daily_returns(price_data: Mapping[str, pd.DataFrame], sessions: int) -> pd.D
     closes = pd.DataFrame({
         t: df["close"].reindex(calendar)
         for t, df in price_data.items()
-        if t != CALENDAR_TICKER and "close" in df
+        if t not in INDEX_TICKERS and "close" in df
     }, index=calendar)
     return closes.pct_change(fill_method=None).iloc[1:]
 
@@ -62,8 +66,8 @@ def market_removed(returns: pd.DataFrame) -> pd.DataFrame:
     # On a day the whole market falls, nearly every stock falls with it, and a
     # raw correlation counts that as moving with any basket. Subtracting the
     # day's median stock leaves the part of the move that belongs to the stock
-    # or its theme (measured 2026-12-10: a random leaf pairing fell from 0.24
-    # to about 0).
+    # or its theme (measured 2026-12-10, Pearson: a random leaf pairing fell
+    # from a median of 0.24 to about 0).
     return returns.sub(returns.median(axis=1), axis=0)
 
 
@@ -74,12 +78,15 @@ def _with_data(returns: pd.DataFrame, members: List[str], min_returns: int) -> L
 def leave_one_out_corr(returns: pd.DataFrame, members: List[str], min_returns: int) -> Dict[str, float]:
     # Each member is compared with the median of the OTHER members: a median
     # that includes the member itself inflates the figure, most of all in a
-    # small leaf.
+    # small leaf. Rank correlation, because in a 3-member leaf the "median" of
+    # the other two is their mean, and one bad price bar would otherwise turn
+    # every member into a misfit.
     cols = _with_data(returns, members, min_returns)
     if len(cols) < MIN_CORR_MEMBERS:
         return {}
     sub = returns[cols]
-    return {m: float(sub[m].corr(sub.drop(columns=m).median(axis=1))) for m in cols}
+    return {m: float(sub[m].corr(sub.drop(columns=m).median(axis=1), method=CORR_METHOD))
+            for m in cols}
 
 
 def _ticker_stats(price_data: Mapping[str, pd.DataFrame]) -> Dict[str, dict]:
@@ -155,14 +162,14 @@ def build_tag_health(price_data: Mapping[str, pd.DataFrame],
         if corr:
             outsiders = pool_returns.drop(columns=[m for m in members if m in pool_returns])
             full = corr_returns[with_data].median(axis=1)
-            cands = outsiders.corrwith(full).dropna()
+            cands = outsiders.corrwith(full, method=CORR_METHOD).dropna()
             cands = cands[cands >= p.candidate_corr].sort_values(ascending=False)
             entry["candidates"] = [[t, _r(c)] for t, c in cands.iloc[:p.candidates_per_leaf].items()]
         leaves[leaf] = entry
 
     untagged = sorted(
         ((t, dollar_vol(t)) for t, s in stats.items()
-         if t != CALENDAR_TICKER and t not in themes
+         if t not in INDEX_TICKERS and t not in themes
          and s["stale_sessions"] == 0 and dollar_vol(t) >= p.coverage_dollar_vol),
         key=lambda x: -x[1],
     )[:p.untagged_limit]
@@ -171,6 +178,7 @@ def build_tag_health(price_data: Mapping[str, pd.DataFrame],
         "date": price_data[CALENDAR_TICKER].index[-1].strftime("%Y-%m-%d"),
         "params": asdict(params),
         "tickers": {t: stats[t] for t in sorted(themes) if t in stats},
+        "no_price_data": sorted(t for t in themes if t not in stats),
         "leaves": leaves,
         "untagged_liquid": [[t, dv] for t, dv in untagged],
     }

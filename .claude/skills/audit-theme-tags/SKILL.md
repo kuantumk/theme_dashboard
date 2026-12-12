@@ -129,8 +129,10 @@ A leaf is a basket that should move together. A leaf that is too large or too lo
 
 1. **Pick the leaf.** Take a `[SIZE]` leaf with more than 30 members, or a leaf whose `median_corr` in `data/tag_health.json` is under `misfit_corr`. Skip a leaf split in the last 30 days (`data/theme_review_state.json` reasons that start with `Leaf split:` are the trail).
 2. **Do not split a leaf that is large but moves as one.** A high `median_corr` (for example `Metals & Mining / Gold`) means the basket already works.
-3. **Propose two or more child leaves.** A web check must confirm that each one has at least 2 real members.
-4. **Edit `config/theme_taxonomy.yaml` and retag every member in the same PR**, with a reason that starts with `Leaf split:`.
+3. **Propose two or more new leaves.** A web check must confirm that each one has at least 2 real members.
+4. **Split into siblings where you can.** Add the new leaves beside the old one (under the same parent), not as its children. An L3 leaf cannot have children. A 2-segment tag on an L2 that gained children still validates, so the audit will not catch a member you forgot.
+5. **Never delete a node that another file points at.** Check `src/themes/legacy_aliases.py` (`OLD_TO_NEW` targets) and `config/etf_themes.yaml` first. If either references the old leaf, keep the node and leave it empty, as the `Generalist` leaves are. `tests/test_theme_taxonomy.py` fails when an alias target stops validating.
+6. **Edit `config/theme_taxonomy.yaml` and retag every member in the same PR**, with a reason that starts with `Leaf split:`.
 
 ### Phase 5 — Basket densification: cross-listings + roster gaps (AI judgment, capped)
 

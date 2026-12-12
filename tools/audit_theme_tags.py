@@ -154,15 +154,17 @@ def check_leaf_size(health: dict) -> List[Tuple[str, int, int]]:
 
 
 def check_dead(themes: Dict[str, List[str]], health: dict) -> List[Tuple[str, Optional[int]]]:
-    """Tagged tickers with no price data (None), or whose last bar is older
-    than dead_sessions. Singleton and Uncategorized tags count too."""
+    """Tagged tickers the exporter found no prices for (None), or whose last
+    bar is older than dead_sessions. A ticker tagged after the export is in
+    neither list, so it is not reported."""
     limit = health["params"]["dead_sessions"]
+    no_prices = set(health.get("no_price_data", []))
     out: List[Tuple[str, Optional[int]]] = []
     for ticker in sorted(themes):
         stats = health["tickers"].get(ticker)
-        if stats is None:
+        if ticker in no_prices:
             out.append((ticker, None))
-        elif stats["stale_sessions"] > limit:
+        elif stats is not None and stats["stale_sessions"] > limit:
             out.append((ticker, stats["stale_sessions"]))
     return out
 

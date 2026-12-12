@@ -145,5 +145,28 @@ class MarketRemovedTests(unittest.TestCase):
         self.assertNotIn("X1", [t for t, _ in leaf["candidates"]])
 
 
+class ReviewFixTests(unittest.TestCase):
+    def test_one_bad_bar_in_a_three_member_leaf_does_not_make_misfits(self):
+        px = _market(bad_bar=True)
+        themes = {"A": [LAUNCH], "B": [LAUNCH], "C": [LAUNCH]}
+        leaf = build_tag_health(px, themes, P)["leaves"][LAUNCH]
+        self.assertGreater(min(leaf["corr"].values()), 0.6)
+
+    def test_index_tickers_are_neither_untagged_stocks_nor_candidates(self):
+        px = _market()
+        px["^GSPC"] = px["SPY"].assign(volume=5e9)
+        px["QQQ"] = px["A"].assign(volume=5e9)   # tracks the leaf on purpose
+        out = build_tag_health(px, THEMES, P)
+        untagged = [t for t, _ in out["untagged_liquid"]]
+        cands = [t for t, _ in out["leaves"][LAUNCH]["candidates"]]
+        for index in ("^GSPC", "QQQ"):
+            self.assertNotIn(index, untagged)
+            self.assertNotIn(index, cands)
+
+    def test_tagged_tickers_without_prices_are_listed(self):
+        out = build_tag_health(_market(), THEMES, P)
+        self.assertEqual(out["no_price_data"], ["GONE"])
+
+
 if __name__ == "__main__":
     unittest.main()

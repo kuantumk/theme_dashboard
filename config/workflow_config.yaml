@@ -274,7 +274,7 @@ tag_health:
   liquid_dollar_vol: 2000000    # n_liquid floor (20-day dollar volume)
   coverage_dollar_vol: 10000000 # candidate and untagged-liquid floor
   # Calibrated 2026-12-10 (tools/calibrate_tag_health.py): p95 and p50 of the
-  # correlation between a member and a random other leaf. They overlap the
+  # rank correlation between a member and a random other leaf. They overlap the
   # own-leaf distribution, so candidates are a shortlist, never a tag.
   candidate_corr: 0.48
   misfit_corr: -0.01

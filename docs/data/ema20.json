@@ -19,7 +19,7 @@
               "vars_20ema": -0.84,
               "rs": 84.6,
               "price": 148.86,
-              "dollar_vol": 4217530006,
+              "dollar_vol": 4217872347,
               "adr_pct": 0.0734,
               "float": "872.3",
               "eps": "-66",
@@ -47,7 +47,7 @@
               "vars_20ema": -0.84,
               "rs": 84.6,
               "price": 148.86,
-              "dollar_vol": 4217530006,
+              "dollar_vol": 4217872347,
               "adr_pct": 0.0734,
               "float": "872.3",
               "eps": "-66",
@@ -67,7 +67,7 @@
               "vars_20ema": 5.52,
               "rs": 26.9,
               "price": 164.13,
-              "dollar_vol": 374156041,
+              "dollar_vol": 374157313,
               "adr_pct": 0.0534,
               "float": "194.8",
               "eps": "50",
@@ -87,7 +87,7 @@
           "tickers": [
             {
               "ticker": "SMTC",
-              "lead": 53,
+              "lead": 54,
               "gap": -0.12,
               "off_high": -48.4,
               "days": 43,
@@ -95,7 +95,7 @@
               "vars_20ema": -0.35,
               "rs": 76.9,
               "price": 104.2,
-              "dollar_vol": 272074675,
+              "dollar_vol": 272074961,
               "adr_pct": 0.0827,
               "float": "93.3",
               "eps": "3087",
@@ -123,7 +123,7 @@
               "vars_20ema": 10.39,
               "rs": 69.2,
               "price": 105.23,
-              "dollar_vol": 362825532,
+              "dollar_vol": 362921875,
               "adr_pct": 0.0718,
               "float": "317.5",
               "eps": "81",
@@ -239,84 +239,14 @@
     {
       "name": "Cybersecurity",
       "best_rank": 1,
-      "n": 4,
+      "n": 2,
       "leaves": [
-        {
-          "name": "Cybersecurity / Generalist",
-          "tickers": [
-            {
-              "ticker": "QLYS",
-              "theme_size": 5,
-              "rs20": 97,
-              "off_high": -9.2,
-              "days": 11,
-              "vars": 11.34,
-              "vars_20ema": 8.93,
-              "rs": 84.6,
-              "price": 232.44,
-              "dollar_vol": 170800878,
-              "adr_pct": 0.0733,
-              "float": "34.5",
-              "eps": "17",
-              "sales": "11",
-              "inst": "-0.5",
-              "short": 9.3,
-              "highlight": "ma_up",
-              "rank": 1
-            },
-            {
-              "ticker": "TENB",
-              "theme_size": 5,
-              "rs20": 97,
-              "off_high": -9.6,
-              "days": 16,
-              "vars": 11.22,
-              "vars_20ema": 8.23,
-              "rs": 76.9,
-              "price": 52.83,
-              "dollar_vol": 159552954,
-              "adr_pct": 0.0717,
-              "float": "102.9",
-              "eps": "426",
-              "sales": "9",
-              "inst": "+10.9",
-              "short": 14.5,
-              "highlight": "tight",
-              "ticker_color": "green",
-              "rank": 2
-            },
-            {
-              "ticker": "CVLT",
-              "theme_size": 5,
-              "rs20": 78,
-              "off_high": -8.0,
-              "days": 11,
-              "vars": 8.45,
-              "vars_20ema": 6.07,
-              "rs": 88.5,
-              "price": 169.3,
-              "dollar_vol": 111303396,
-              "adr_pct": 0.0517,
-              "float": "40.4",
-              "eps": "112",
-              "sales": "13",
-              "inst": "-3.3",
-              "short": 8.7,
-              "highlight": "tight",
-              "ticker_color": "green",
-              "rank": 4
-            }
-          ],
-          "l1": "Cybersecurity",
-          "l2": "Generalist",
-          "l3": null
-        },
         {
           "name": "Cybersecurity / Network",
           "tickers": [
             {
               "ticker": "PANW",
-              "theme_size": 4,
+              "theme_size": 5,
               "rs20": 98,
               "off_high": -8.6,
               "days": 15,
@@ -324,7 +254,7 @@
               "vars_20ema": 5.69,
               "rs": 76.9,
               "price": 439.82,
-              "dollar_vol": 3803743867,
+              "dollar_vol": 3805529097,
               "adr_pct": 0.0578,
               "float": "813.2",
               "eps": "22",
@@ -333,18 +263,47 @@
               "short": 2.9,
               "highlight": "tight",
               "ticker_color": "green",
-              "rank": 5
+              "rank": 1
             }
           ],
           "l1": "Cybersecurity",
           "l2": "Network",
+          "l3": null
+        },
+        {
+          "name": "Cybersecurity / Data Security",
+          "tickers": [
+            {
+              "ticker": "CVLT",
+              "theme_size": 3,
+              "rs20": 78,
+              "off_high": -8.0,
+              "days": 11,
+              "vars": 8.45,
+              "vars_20ema": 6.07,
+              "rs": 88.5,
+              "price": 169.3,
+              "dollar_vol": 111303583,
+              "adr_pct": 0.0517,
+              "float": "40.4",
+              "eps": "112",
+              "sales": "13",
+              "inst": "-3.3",
+              "short": 8.7,
+              "highlight": "tight",
+              "ticker_color": "green",
+              "rank": 5
+            }
+          ],
+          "l1": "Cybersecurity",
+          "l2": "Data Security",
           "l3": null
         }
       ]
     },
     {
       "name": "Software & Internet",
-      "best_rank": 3,
+      "best_rank": 2,
       "n": 3,
       "leaves": [
         {
@@ -356,52 +315,23 @@
               "rs20": 91,
               "off_high": -10.8,
               "days": 4,
-              "vars": 8.98,
+              "vars": 8.97,
               "vars_20ema": 5.32,
               "rs": 100.0,
               "price": 161.28,
-              "dollar_vol": 1748085323,
-              "adr_pct": 0.0565,
+              "dollar_vol": 1751110049,
+              "adr_pct": 0.0567,
               "float": "1200.0",
               "eps": "78",
               "sales": "32",
               "inst": "+0.9",
               "short": 1.4,
               "highlight": "ma_split",
-              "rank": 3
+              "rank": 2
             }
           ],
           "l1": "Software & Internet",
           "l2": "E-commerce",
-          "l3": null
-        },
-        {
-          "name": "Software & Internet / Data & Analytics",
-          "tickers": [
-            {
-              "ticker": "CVLT",
-              "theme_size": 5,
-              "rs20": 78,
-              "off_high": -8.0,
-              "days": 11,
-              "vars": 8.45,
-              "vars_20ema": 6.07,
-              "rs": 88.5,
-              "price": 169.3,
-              "dollar_vol": 111303396,
-              "adr_pct": 0.0517,
-              "float": "40.4",
-              "eps": "112",
-              "sales": "13",
-              "inst": "-3.3",
-              "short": 8.7,
-              "highlight": "tight",
-              "ticker_color": "green",
-              "rank": 4
-            }
-          ],
-          "l1": "Software & Internet",
-          "l2": "Data & Analytics",
           "l3": null
         },
         {
@@ -417,7 +347,7 @@
               "vars_20ema": 14.1,
               "rs": 80.8,
               "price": 81.94,
-              "dollar_vol": 259316905,
+              "dollar_vol": 259317114,
               "adr_pct": 0.0446,
               "float": "184.1",
               "eps": "41",
@@ -425,18 +355,47 @@
               "inst": "+1.0",
               "short": 6.6,
               "highlight": "ma_up",
-              "rank": 7
+              "rank": 4
             }
           ],
           "l1": "Software & Internet",
           "l2": "SaaS & Vertical",
+          "l3": null
+        },
+        {
+          "name": "Software & Internet / Data & Analytics",
+          "tickers": [
+            {
+              "ticker": "CVLT",
+              "theme_size": 3,
+              "rs20": 78,
+              "off_high": -8.0,
+              "days": 11,
+              "vars": 8.45,
+              "vars_20ema": 6.07,
+              "rs": 88.5,
+              "price": 169.3,
+              "dollar_vol": 111303583,
+              "adr_pct": 0.0517,
+              "float": "40.4",
+              "eps": "112",
+              "sales": "13",
+              "inst": "-3.3",
+              "short": 8.7,
+              "highlight": "tight",
+              "ticker_color": "green",
+              "rank": 5
+            }
+          ],
+          "l1": "Software & Internet",
+          "l2": "Data & Analytics",
           "l3": null
         }
       ]
     },
     {
       "name": "Fintech & Crypto",
-      "best_rank": 6,
+      "best_rank": 3,
       "n": 1,
       "leaves": [
         {
@@ -452,7 +411,7 @@
               "vars_20ema": 3.97,
               "rs": 100.0,
               "price": 25.34,
-              "dollar_vol": 70298808,
+              "dollar_vol": 70299230,
               "adr_pct": 0.0462,
               "float": "195.7",
               "eps": "644",
@@ -460,7 +419,7 @@
               "inst": "+9.7",
               "short": 10.0,
               "highlight": "tight",
-              "rank": 6
+              "rank": 3
             }
           ],
           "l1": "Fintech & Crypto",
@@ -488,7 +447,7 @@
         8.0
       ]
     },
-    "n_candidates": 7,
+    "n_candidates": 5,
     "n_floor_dropped": 0,
     "n_no_weekly": 0,
     "n_no_daily": 0,
@@ -507,7 +466,7 @@
         "highlight": "tight",
         "ticker_color": "green",
         "leaves": [
-          "Cybersecurity / Generalist",
+          "Cybersecurity / Data Security",
           "Software & Internet / Data & Analytics"
         ]
       },
@@ -546,23 +505,6 @@
         ]
       },
       {
-        "ticker": "QLYS",
-        "d_daily": 0.89,
-        "d_weekly": 2.75,
-        "zone_daily": "band",
-        "zone_weekly": "normal",
-        "state": "buy_area",
-        "vars": 11.34,
-        "rs": 84.6,
-        "tight": false,
-        "tight_len": null,
-        "highlight": "ma_up",
-        "ticker_color": null,
-        "leaves": [
-          "Cybersecurity / Generalist"
-        ]
-      },
-      {
         "ticker": "RELY",
         "d_daily": 1.63,
         "d_weekly": 2.03,
@@ -581,12 +523,12 @@
       },
       {
         "ticker": "SHOP",
-        "d_daily": 1.66,
-        "d_weekly": 1.85,
+        "d_daily": 1.65,
+        "d_weekly": 1.84,
         "zone_daily": "band",
         "zone_weekly": "normal",
         "state": "buy_area",
-        "vars": 8.98,
+        "vars": 8.97,
         "rs": 100.0,
         "tight": false,
         "tight_len": null,
@@ -594,23 +536,6 @@
         "ticker_color": null,
         "leaves": [
           "Software & Internet / E-commerce"
-        ]
-      },
-      {
-        "ticker": "TENB",
-        "d_daily": 0.8,
-        "d_weekly": 3.32,
-        "zone_daily": "band",
-        "zone_weekly": "normal",
-        "state": "buy_area",
-        "vars": 11.22,
-        "rs": 76.9,
-        "tight": true,
-        "tight_len": 7,
-        "highlight": "tight",
-        "ticker_color": "green",
-        "leaves": [
-          "Cybersecurity / Generalist"
         ]
       }
     ]

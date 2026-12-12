@@ -19459,6 +19459,83 @@
       ],
       "reason": "Retag Telecom: towers apart; fix misfiled tickers",
       "at": "2026-12-12T15:49:22"
+    },
+    {
+      "ticker": "ADI",
+      "old_paths": [
+        "Semiconductors / Power & Discrete"
+      ],
+      "new_paths": [
+        "Semiconductors / Analog & Mixed-Signal"
+      ],
+      "reason": "Retag Semiconductors: analog and mixed-signal basket",
+      "at": "2026-12-12T15:49:43"
+    },
+    {
+      "ticker": "TXN",
+      "old_paths": [
+        "Automotive (Legacy) / Semiconductors",
+        "AI / Data Center / Chips & Processors"
+      ],
+      "new_paths": [
+        "Automotive (Legacy) / Semiconductors",
+        "AI / Data Center / Chips & Processors",
+        "Semiconductors / Analog & Mixed-Signal"
+      ],
+      "reason": "Retag Semiconductors: analog and mixed-signal basket",
+      "at": "2026-12-12T15:49:43"
+    },
+    {
+      "ticker": "MCHP",
+      "old_paths": [
+        "AI / Data Center / Chips & Processors"
+      ],
+      "new_paths": [
+        "AI / Data Center / Chips & Processors",
+        "Semiconductors / Analog & Mixed-Signal"
+      ],
+      "reason": "Retag Semiconductors: analog and mixed-signal basket",
+      "at": "2026-12-12T15:49:43"
+    },
+    {
+      "ticker": "NXPI",
+      "old_paths": [
+        "Automotive (Legacy) / Semiconductors",
+        "Cybersecurity / Hardware Security"
+      ],
+      "new_paths": [
+        "Automotive (Legacy) / Semiconductors",
+        "Cybersecurity / Hardware Security",
+        "Semiconductors / Analog & Mixed-Signal"
+      ],
+      "reason": "Retag Semiconductors: analog and mixed-signal basket",
+      "at": "2026-12-12T15:49:43"
+    },
+    {
+      "ticker": "STM",
+      "old_paths": [
+        "Automotive (Legacy) / Semiconductors"
+      ],
+      "new_paths": [
+        "Automotive (Legacy) / Semiconductors",
+        "Semiconductors / Analog & Mixed-Signal"
+      ],
+      "reason": "Retag Semiconductors: analog and mixed-signal basket",
+      "at": "2026-12-12T15:49:43"
+    },
+    {
+      "ticker": "ON",
+      "old_paths": [
+        "Automotive (Legacy) / Semiconductors",
+        "AI / Data Center / Power Semiconductors"
+      ],
+      "new_paths": [
+        "Automotive (Legacy) / Semiconductors",
+        "AI / Data Center / Power Semiconductors",
+        "Semiconductors / Analog & Mixed-Signal"
+      ],
+      "reason": "Retag Semiconductors: analog and mixed-signal basket",
+      "at": "2026-12-12T15:49:43"
     }
   ],
   "link_reasons": {
@@ -19784,6 +19861,10 @@
       "Cybersecurity / Hardware Security": {
         "reason": "EdgeLock secure elements and authenticators product line",
         "at": "2026-12-12T15:24:27"
+      },
+      "Semiconductors / Analog & Mixed-Signal": {
+        "reason": "Automotive and industrial mixed-signal chips",
+        "at": "2026-12-12T15:49:43"
       }
     },
     "BAH": {
@@ -23016,6 +23097,10 @@
       "AI / Data Center / Power Semiconductors": {
         "reason": "onsemi: silicon carbide and power chips for AI data centers",
         "at": "2026-12-12T15:37:36"
+      },
+      "Semiconductors / Analog & Mixed-Signal": {
+        "reason": "onsemi: analog and power chips for autos and industry",
+        "at": "2026-12-12T15:49:43"
       }
     },
     "FIVN": {
@@ -25264,6 +25349,30 @@
       "Telecom / High-Speed Video & Data": {
         "reason": "Charter: cable broadband and video",
         "at": "2026-12-12T15:49:22"
+      }
+    },
+    "ADI": {
+      "Semiconductors / Analog & Mixed-Signal": {
+        "reason": "Analog Devices: analog and mixed-signal chips",
+        "at": "2026-12-12T15:49:43"
+      }
+    },
+    "TXN": {
+      "Semiconductors / Analog & Mixed-Signal": {
+        "reason": "Texas Instruments: largest analog chipmaker",
+        "at": "2026-12-12T15:49:43"
+      }
+    },
+    "MCHP": {
+      "Semiconductors / Analog & Mixed-Signal": {
+        "reason": "Microcontrollers and analog chips",
+        "at": "2026-12-12T15:49:43"
+      }
+    },
+    "STM": {
+      "Semiconductors / Analog & Mixed-Signal": {
+        "reason": "STMicro: analog, MCU and power chips",
+        "at": "2026-12-12T15:49:43"
       }
     }
   }

@@ -10,7 +10,7 @@ Shared domain vocabulary for this project — entities, named processes, and sta
 Several fundamentally related stocks advancing together, rather than one name moving alone. Detecting group moves is the reason this project exists: a theme confirmed by many members is treated as more tradeable than an isolated breakout.
 
 ### Theme
-A named trading narrative that a stock can belong to, written as a slash-delimited path through the taxonomy. A stock may carry more than one — a genuinely dual-role company contributes to every narrative it belongs to.
+A named trading narrative that a stock can belong to, written as a slash-delimited path through the taxonomy. A stock may carry several: it belongs to every narrative the market trades it on, each for a stated reason. Its first theme is its main narrative, the one the table views list it under.
 
 ### Taxonomy
 The canonical, three-level tree of permitted themes. It is the schema: a theme path is valid only if it exists here, so the taxonomy — not the tag data — decides what may be written.

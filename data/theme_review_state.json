@@ -19653,6 +19653,39 @@
       ],
       "reason": "Retag Nuclear: move reactor, fuel and utility names out of Uranium Mining",
       "at": "2026-12-12T15:50:56"
+    },
+    {
+      "ticker": "ADM",
+      "old_paths": [
+        "Agriculture / Crop Protection"
+      ],
+      "new_paths": [
+        "Agriculture / Processing & Trading"
+      ],
+      "reason": "Retag Agriculture: fix ADM and NTR; AGMB out of Cannabis",
+      "at": "2026-12-12T15:51:18"
+    },
+    {
+      "ticker": "NTR",
+      "old_paths": [
+        "Agriculture / Crop Protection"
+      ],
+      "new_paths": [
+        "Agriculture / Fertilizers"
+      ],
+      "reason": "Retag Agriculture: fix ADM and NTR; AGMB out of Cannabis",
+      "at": "2026-12-12T15:51:18"
+    },
+    {
+      "ticker": "AGMB",
+      "old_paths": [
+        "Cannabis / Cultivation"
+      ],
+      "new_paths": [
+        "Biotech / IBD"
+      ],
+      "reason": "Retag Agriculture: fix ADM and NTR; AGMB out of Cannabis",
+      "at": "2026-12-12T15:51:18"
     }
   ],
   "link_reasons": {
@@ -25546,6 +25579,24 @@
       "Nuclear / SMR & Reactors": {
         "reason": "Holds 49% of Westinghouse, a reactor builder",
         "at": "2026-12-12T15:50:56"
+      }
+    },
+    "ADM": {
+      "Agriculture / Processing & Trading": {
+        "reason": "ADM: grain processing and trading",
+        "at": "2026-12-12T15:51:18"
+      }
+    },
+    "NTR": {
+      "Agriculture / Fertilizers": {
+        "reason": "Nutrien: potash and nitrogen fertilizer",
+        "at": "2026-12-12T15:51:18"
+      }
+    },
+    "AGMB": {
+      "Biotech / IBD": {
+        "reason": "AgomAb: antibodies for fibrotic and IBD disease; not cannabis",
+        "at": "2026-12-12T15:51:18"
       }
     }
   }

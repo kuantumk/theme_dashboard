@@ -21,8 +21,6 @@
   const SI_HISTORY_URL = 'data/si_history.json';
   const TRENDING_DATA_URL = 'data/trending.json';
   const TRENDING_HISTORY_URL = 'data/trending_history.json';
-  const EMA20_DATA_URL = 'data/ema20.json';
-  const EMA20_HISTORY_URL = 'data/ema20_history.json';
   const PARABOLIC_DATA_URL = 'data/parabolic.json';
   const PARABOLIC_HISTORY_URL = 'data/parabolic_history.json';
   const INDUSTRY_ETF_HISTORY_URL = 'data/industry_etf_history.json';
@@ -1612,9 +1610,6 @@
     { id: 'momentum', label: 'Momentum', currentUrl: MOMENTUM_DATA_URL, historyUrl: MOMENTUM_HISTORY_URL,
       list: 'momentum-container', zone: 'momentum', bars: ['momentum-tt-dates', 'momentumviz-tt-dates'],
       render: renderMomentum },
-    { id: 'ema20', label: '20EMA', currentUrl: EMA20_DATA_URL, historyUrl: EMA20_HISTORY_URL,
-      list: 'ema20-container', zone: ['ema20short', 'ema20long'],
-      bars: ['ema20-tt-dates', 'ema20viz-tt-dates'], render: renderEma20 },
     { id: 'volume', label: 'Volume', currentUrl: VOLUME_DATA_URL, historyUrl: VOLUME_HISTORY_URL,
       list: 'volume-container', zone: 'volume', bars: ['volume-tt-dates', 'volumeviz-tt-dates'],
       render: renderVolume },
@@ -1859,7 +1854,7 @@
     onSelect(date);
   }
 
-  // ── ZONE MAP — the six Viz tabs ────────────────────────────────────
+  // ── ZONE MAP — the five Viz tabs ────────────────────────────────────
   // Each ticker sits at (close vs the daily EMA20, close vs the weekly
   // EMA20), both in daily ATR14. The server decides every zone and state
   // (export_dashboard_data.build_zone_map); this code only draws. It paints
@@ -1872,12 +1867,10 @@
     momentum: { containerId: 'momentumviz-zone', tabId: 'momentumviz', metric: 'rs' },
     volume: { containerId: 'volumeviz-zone', tabId: 'volumeviz', metric: 'vars' },
     etf: { containerId: 'etfviz-zone', tabId: 'etfviz', metric: 'vars' },
-    // 20EMA Viz draws one map per side; `key` names the snapshot block.
-    ema20short: { containerId: 'ema20viz-short-zone', tabId: 'ema20viz', metric: 'vars', key: 'zone_map_short' },
-    ema20long: { containerId: 'ema20viz-long-zone', tabId: 'ema20viz', metric: 'vars', key: 'zone_map_long' },
+    // A mode may name its snapshot block with `key` (default `zone_map`).
   };
 
-  /** Every zone map container on one tab: two on 20EMA Viz, one elsewhere. */
+  /** Every zone map container on one tab. */
   function zoneMapsOf(tabId) {
     return Object.values(ZONE_MODES).filter(m => m.tabId === tabId)
       .map(m => document.getElementById(m.containerId)).filter(Boolean);
@@ -2795,16 +2788,6 @@
     // Trending tab: rank by 1-week return across the whole side.
     rank: { th: '#', td: t => cell(null, t.rank ?? '—') },
     perf1w: { th: '1W%', td: t => cell(pctClass(t.perf_1w), fmtPct(t.perf_1w)) },
-    // 20EMA tab.
-    lead: { th: 'Lead', title: 'Sessions in the top 10% of 3-month returns over the 6 months before it lost EMA20',
-      td: t => cell(null, t.lead ?? '—') },
-    gap: { th: 'Hi-EMA20', title: "Today's high minus EMA20, in ATR",
-      td: t => cell(null, (typeof t.gap === 'number') ? t.gap.toFixed(2) : '—') },
-    themeSize: { th: 'Theme', title: 'Companies in its L2 theme with a long setup no older than 20 sessions',
-      td: t => cell(null, t.theme_size ?? '—') },
-    rs20: { th: 'RS20', title: 'Percentile of the 20-session return', td: t => cell(null, t.rs20 ?? '—') },
-    offHigh: { th: 'OffHi%', title: 'Below the 6-month high', td: t => cell('dn', fmt1(t.off_high)) },
-    days: { th: 'Days', title: 'Sessions since the close crossed EMA20', td: t => cell(null, t.days ?? '—') },
     // Parabolic tab: distance from the 50-day SMA in ATR units.
     atrMul: {
       th: 'ATRMul',
@@ -2995,7 +2978,7 @@
     { key: 'up', title: 'Up Trending', empty: 'No up-trending stocks for this date.' },
   ];
 
-  /** The Trending and 20EMA tabs: one titled block per side, each holding
+  /** The Trending tab: one titled block per side, each holding
    *  L1 sections of leaf tables. `spec(side)` is renderSections' spec. */
   function renderSidedSections(prefix, sides, data, date, noun, spec) {
     const container = document.getElementById(`${prefix}-container`);
@@ -3031,36 +3014,6 @@
       leafHeaders: 'multi',
       columns: [COLUMNS.rank, COLUMNS.perf1w, COLUMNS.streak, COLUMNS.vars, COLUMNS.rs,
         COLUMNS.float, COLUMNS.short],
-    }));
-  }
-
-  /**
-   * Render the 20EMA tab: a Short and a Long block (src/screening/ema20_setups.py).
-   * Every name is listed the session before it can trigger. Shorts are former
-   * leaders that lost EMA20 and came back up to it, ranked by how long they
-   * led; longs pulled back to EMA10 in a theme where several names set up at
-   * once, ranked by that count.
-   */
-  const EMA20_SIDES = [
-    { key: 'short', title: 'Short', empty: 'No short setups for this date.',
-      columns: [COLUMNS.rank, COLUMNS.lead, COLUMNS.offHigh, COLUMNS.gap, COLUMNS.days,
-        COLUMNS.price, COLUMNS.float, COLUMNS.short] },
-    { key: 'long', title: 'Long', empty: 'No long setups for this date.',
-      columns: [COLUMNS.rank, COLUMNS.themeSize, COLUMNS.rs20, COLUMNS.offHigh, COLUMNS.days,
-        COLUMNS.price, COLUMNS.float, COLUMNS.short] },
-  ];
-
-  function renderEma20(data, date) {
-    renderSidedSections('ema20', EMA20_SIDES, data, date, '20EMA', side => ({
-      section: grp => ({
-        name: grp.name,
-        hot: false,
-        meta: `best #${grp.best_rank} · ${plural(grp.n, 'ticker')}`,
-        leaves: grp.leaves,
-      }),
-      leafMeta: leaf => `best #${leaf.tickers[0].rank}`,
-      leafHeaders: 'multi',
-      columns: side.columns,
     }));
   }
 

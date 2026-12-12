@@ -7,6 +7,10 @@ from $0.007 to $1.48 in one bar, and its leaf's mean read +1,485% where the
 median read +1.1%. A theme's volatility comes from the daily median return of
 its members, annualised, so one such bar moves it little too.
 
+A theme's market cap (the dot size) is the sum of its members' shares
+outstanding times their close on the session. The share count is today's,
+so on an older session the cap is an approximation.
+
 Every figure reads only the bars up to its session, so the same builder backs
 both the newest snapshot and the rebuilt history. Short interest is the one
 exception: Finviz publishes a single current figure, so it reaches the newest
@@ -68,7 +72,7 @@ class _Prepared:
     """The tagged stocks' columns, aligned once on the calendar."""
 
     def __init__(self, price_data: Mapping[str, pd.DataFrame], themes: Mapping[str, List[str]],
-                 params: ThemeMapParams):
+                 params: ThemeMapParams, shares: Mapping[str, float]):
         self.calendar = price_data[CALENDAR_TICKER].index
         tickers = [t for t in themes if t in price_data and t not in INDEX_TICKERS
                    and "close" in price_data[t]]
@@ -88,6 +92,9 @@ class _Prepared:
         self.vars = column("vars")
         self.tightness = column("tightness")
         self.tight = column("tight_range")
+        # Today's share count against each session's split-adjusted close.
+        # A stock with no count is NaN and adds nothing to its theme.
+        self.mcap = self.close * pd.Series({t: shares.get(t, np.nan) for t in self.close.columns})
         bench = price_data.get(params.benchmark)
         self.bench_close = bench["close"].reindex(self.calendar) if bench is not None else None
 
@@ -98,12 +105,15 @@ def _theme_entry(name, members, prep, i, p, shorts, extra=None):
     r5 = [prep.close.iat[i, prep.close.columns.get_loc(t)] / prep.close.iat[i - p.move_window, prep.close.columns.get_loc(t)] - 1
           for t in members]
     short_vals = [shorts[t] for t in members if shorts.get(t) is not None]
+    caps = prep.mcap.iloc[i][members].dropna()
     entry = {
         "name": name,
         **(extra or {}),
         "n": len(members),
         "r5": _r(float(np.median(r5))),
         "vol21": _r(basket.std() * math.sqrt(252)),
+        "mcap": round(float(caps.sum())) if len(caps) else None,
+        "n_mcap": len(caps),
         "short": _r(sum(short_vals) / len(short_vals)) if short_vals else None,
         "n_short": len(short_vals),
         "vars": _r(_finite_mean(prep.vars.iloc[i][members])),
@@ -188,16 +198,18 @@ def _build_at(prep: _Prepared, themes, fundamentals, params: ThemeMapParams, i: 
 
 def build_theme_map(price_data: Mapping[str, pd.DataFrame], themes: Mapping[str, List[str]],
                     fundamentals: Mapping[str, dict], params: ThemeMapParams,
-                    session: Optional[pd.Timestamp] = None) -> dict:
-    prep = _Prepared(price_data, themes, params)
+                    session: Optional[pd.Timestamp] = None,
+                    shares: Optional[Mapping[str, float]] = None) -> dict:
+    prep = _Prepared(price_data, themes, params, shares or {})
     i = len(prep.calendar) - 1 if session is None else prep.calendar.get_loc(pd.Timestamp(session))
     return _build_at(prep, themes, fundamentals, params, i)
 
 
 def build_theme_map_history(price_data: Mapping[str, pd.DataFrame], themes: Mapping[str, List[str]],
                             fundamentals: Mapping[str, dict], params: ThemeMapParams,
-                            days: int = 180) -> List[dict]:
-    prep = _Prepared(price_data, themes, params)
+                            days: int = 180,
+                            shares: Optional[Mapping[str, float]] = None) -> List[dict]:
+    prep = _Prepared(price_data, themes, params, shares or {})
     cutoff = prep.calendar[-1] - pd.Timedelta(days=days)
     idx = [i for i, d in enumerate(prep.calendar) if d >= cutoff]
     return [_build_at(prep, themes, fundamentals, params, i) for i in reversed(idx)]

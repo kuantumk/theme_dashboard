@@ -351,9 +351,6 @@
 
     if (!areaEl) return;
     openCharts[tabId] = { sym, interval: chartInterval };
-    // The Themes tab shares its chart pane with the map. Clicks and arrow
-    // keys both open charts here, so the swap lives here too.
-    if (tabId === 'thememap') showThemeMapChart(true);
 
     const containerId = 'tv_container_' + tabId;
     // Pin the widget container with absolute positioning so it always fills
@@ -2550,6 +2547,10 @@
   };
   const THEME_MAP_LABELS = 10;
   const TM_PAD = { l: 46, r: 18, t: 16, b: 34 };
+  // Dot area is proportional to the theme's market cap, so the radius grows
+  // with its square root. The floor keeps a small theme clickable.
+  const TM_R_MIN = 3;
+  const TM_R_MAX = 26;
   const themeMapState = {
     snap: null, date: null, loading: false, level: 'l1s', query: '', sort: 'r5',
     open: new Set(), selected: null,
@@ -2615,8 +2616,7 @@
     const snap = themeMapState.snap;
     const rows = theme.members.map(t => themeMapStock(snap, t)).filter(Boolean).map(s => `
       <tr>
-        <td><span class="tn-link${s.tight ? ' tight-range' : ''}" data-sym="${escAttr(s.ticker)}"
-          data-nm="${escAttr(themeMapLabel(theme) + ' · ' + s.ticker)}">${escHtml(s.ticker)}</span></td>
+        <td><span class="tm-tkr${s.tight ? ' tight-range' : ''}">${escHtml(s.ticker)}</span></td>
         <td class="${pctClass(s.r5 * 100)}">${fmtPct(s.r5 * 100)}</td>
         <td>${s.vol21 == null ? '—' : Math.round(s.vol21 * 100) + '%'}</td>
         <td>${s.vars == null ? '—' : s.vars.toFixed(2)}</td>
@@ -2660,6 +2660,14 @@
       </div>`;
     }).join('');
     applyTickerFilters();
+  }
+
+  /** A theme's market cap for the dot tooltip. A stock with no share count
+   *  adds nothing, so the tooltip says how many stocks the figure covers. */
+  function fmtThemeCap(t) {
+    if (!t.mcap) return 'no market cap';
+    const v = t.mcap >= 1e12 ? `$${(t.mcap / 1e12).toFixed(2)}T` : `$${(t.mcap / 1e9).toFixed(1)}B`;
+    return t.n_mcap < t.n ? `${v} cap (${t.n_mcap} of ${t.n} stocks)` : `${v} cap`;
   }
 
   function themeMapNiceStep(span, target) {
@@ -2721,26 +2729,27 @@
     }
 
     const q = themeMapState.query.trim().toLowerCase();
-    const nMax = Math.max(...themes.map(t => t.n));
+    const capMax = Math.max(0, ...themes.map(t => t.mcap || 0));
+    const radius = t => TM_R_MIN + (capMax && t.mcap ? (TM_R_MAX - TM_R_MIN) * Math.sqrt(t.mcap / capMax) : 0);
     const labelled = new Set(themes.filter(t => t.r5 != null && (!q || t.name.toLowerCase().includes(q)))
       .sort((a, b) => b.r5 - a.r5).slice(0, THEME_MAP_LABELS).map(t => t.name));
     if (themeMapState.selected) labelled.add(themeMapState.selected);
     // Big bubbles first, so a small theme on top of a large one stays clickable.
-    themes.slice().sort((a, b) => b.n - a.n).forEach(t => {
+    themes.slice().sort((a, b) => (b.mcap || 0) - (a.mcap || 0)).forEach(t => {
       if (t.vol21 == null || t.r5 == null) return;
       const cx = X(t.vol21);
       const cy = Y(t.r5);
-      const r = 3 + 9 * Math.sqrt(t.n / nMax);
+      const r = radius(t);
       const miss = q && !t.name.toLowerCase().includes(q);
       const cls = ['tm-dot', pctClass(t.r5 * 100)];
       if (themeMapState.selected === t.name) cls.push('sel');
       if (miss) cls.push('dim');
       out += `<circle class="${cls.join(' ')}" data-name="${escAttr(t.name)}" cx="${cx}" cy="${cy}" r="${r}">`
-        + `<title>${escHtml(t.name)} · ${plural(t.n, 'stock')} · 5D ${fmtPct(t.r5 * 100)} · vol ${Math.round(t.vol21 * 100)}%</title></circle>`;
+        + `<title>${escHtml(t.name)} · ${plural(t.n, 'stock')} · ${fmtThemeCap(t)} · 5D ${fmtPct(t.r5 * 100)} · vol ${Math.round(t.vol21 * 100)}%</title></circle>`;
     });
     themes.forEach(t => {
       if (!labelled.has(t.name) || t.vol21 == null || t.r5 == null) return;
-      const r = 3 + 9 * Math.sqrt(t.n / nMax);
+      const r = radius(t);
       // On the right fifth of the map a label would run off the edge, so it
       // sits to the left of its dot there.
       const left = X(t.vol21) > w * 0.8;
@@ -2760,12 +2769,6 @@
     tmRedrawTimer = setTimeout(drawThemeMap, 60);
   }
 
-  function showThemeMapChart(show) {
-    const right = document.getElementById('thememap-right');
-    if (right) right.classList.toggle('show-chart', show);
-    if (!show) redrawThemeMapNow();
-  }
-
   function selectThemeMapRow(name, scroll) {
     themeMapState.selected = name;
     themeMapState.open.add(name);
@@ -2783,7 +2786,6 @@
     const search = document.getElementById('thememap-search');
     const sort = document.getElementById('thememap-sort');
     const level = document.getElementById('thememap-level');
-    const back = document.getElementById('thememap-back');
     if (!list || !svg) return;
     list.addEventListener('click', (e) => {
       const hdr = e.target.closest('.tm-row-hdr');
@@ -2817,7 +2819,6 @@
       renderThemeMapList();
       redrawThemeMapNow();
     });
-    if (back) back.addEventListener('click', () => showThemeMapChart(false));
     window.addEventListener('resize', redrawThemeMapSoon);
   }
 

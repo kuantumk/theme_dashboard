@@ -2819,8 +2819,6 @@ circle.cot-oi { fill: var(--green); }
   color: var(--text3);
 }
 
-/* The chart pane holds the map; a ticker click swaps in the TradingView
-   chart, and "Map" swaps back. */
 #thememap-right {
   position: relative;
 }
@@ -2836,20 +2834,8 @@ circle.cot-oi { fill: var(--green); }
   display: block;
 }
 
-#thememap-right:not(.show-chart) #thememap-chart-area,
-#thememap-right.show-chart .tm-map {
-  display: none;
-}
-
-.tm-back {
-  position: absolute;
-  top: 8px;
-  right: 12px;
-  z-index: 2;
-}
-
-#thememap-right:not(.show-chart) .tm-back {
-  display: none;
+.tm-tkr.tight-range {
+  background: var(--tight-dim);
 }
 
 .tm-grid {

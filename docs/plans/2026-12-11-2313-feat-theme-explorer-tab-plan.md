@@ -28,7 +28,7 @@ The user confirmed the restatement, then set Decisions 1 and 9 on 2026-12-11. Th
    - Tightness: the mean member `tightness` ratio, lowest (tightest) first. NaN is skipped, never read as 0 (CLAUDE.md: a zero-filled `tightness` reads as perfectly tight).
 6. **"Themes" = our L1s; "Sub-themes" = our leaves.** An L1's members are the union of its leaves' members. `Singleton` and `Uncategorized` are not themes. Code and JSON say `l1s` and `leaves`, per the CLAUDE.md vocabulary rule; only the UI says "Themes" and "Sub-themes".
 7. **Benchmark: SPX (`^GSPC`)**, as on Marios's chart.
-8. **Clicking a stock opens the TradingView chart in the chart pane**, in place of the scatter. A "Map" button brings the scatter back.
+8. **The chart pane always holds the scatter.** Member tickers are plain labels. (Changed on 2026-12-12 at the user's request: the first version swapped a TradingView chart in for the scatter on a ticker click. The same change sized each dot by the theme's market cap, not by its stock count.)
 9. **Time travel, backfilled (user, 2026-12-11).** `theme_map_history.json` holds one snapshot per session for the last 180 calendar days (`THEMES_HISTORY_DAYS`), rebuilt from `price_daily_ta.pkl` on every run. The pickle holds about 500 sessions, so the first run fills the whole window. What a back-dated session can and cannot show:
    - **5-session return, volatility, VARS, tightness and liquidity are point in time.** Each comes from the bars up to that session.
    - **Short interest is the newest session only.** Finviz publishes one current figure; pinning it on an old session would be a fabricated reading (the CLAUDE.md SI and highlight rules). Back-dated rows show "—", and the short-interest sort puts them last.

@@ -36,11 +36,21 @@ class ThemeMapTabTests(unittest.TestCase):
     def test_a_missing_file_says_when_data_arrives(self):
         self.assertIn("Theme map data arrives with the next daily run", APP)
 
-    def test_the_chart_pane_keeps_the_map_beside_the_chart_target(self):
+    def test_the_chart_pane_holds_only_the_map(self):
+        # The map is the tab: no stock chart may take its place.
         right = BLOCK.split('id="thememap-right"')[1]
         self.assertIn('id="thememap-map"', right)
-        self.assertIn('id="thememap-chart-area"', right)
-        self.assertIn('id="thememap-back"', right)
+        self.assertNotIn("chart-area", right)
+        self.assertNotIn("showThemeMapChart", APP)
+
+    def test_member_tickers_are_not_chart_links(self):
+        # A .tn-link opens a chart and takes the arrow keys.
+        self.assertNotIn("tn-link", _fn("themeMapMembers"))
+
+    def test_a_dot_is_sized_by_the_theme_market_cap(self):
+        draw = _fn("drawThemeMap")
+        self.assertRegex(draw, r"Math\.sqrt\(\s*t\.mcap\s*/")
+        self.assertNotIn("t.n / nMax", draw)
 
     def test_the_theme_map_has_a_session_bar_and_a_tabs_entry(self):
         self.assertIn('id="thememap-tt-dates"', BLOCK)
@@ -61,10 +71,6 @@ def _fn(name):
 
 
 class ReviewFixTests(unittest.TestCase):
-    def test_any_chart_open_on_the_themes_tab_shows_the_chart_pane(self):
-        # Arrow keys open charts through openChart too, not only clicks.
-        self.assertIn("showThemeMapChart(true)", _fn("openChart"))
-
     def test_a_session_still_loading_clears_the_theme_map(self):
         self.assertIn("cfg.onLoading", _fn("showSession"))
         self.assertRegex(APP, r"id:\s*'thememap'[^}]*onLoading:")

@@ -18,7 +18,7 @@ from datetime import datetime, date, timedelta, timezone
 from config.settings import (
     CONFIG, REPORTS_DIR, BREADTH_FILE, BREADTH_HISTORY_FILE,
     DOCS_DATA_DIR, FUNDAMENTALS_DB, GOOGLE_SHEET_ID, PRICE_DATA_TA_FILE,
-    PROJECT_ROOT, SCREENING_OUTPUT_DIR, SHORT_INTEREST_FILE
+    PROJECT_ROOT, SCREENING_OUTPUT_DIR, SHARES_OUTSTANDING_FILE, SHORT_INTEREST_FILE
 )
 import src.stock_utils as su
 # Re-exported: update_breadth_history calls it through this module's namespace,
@@ -2802,15 +2802,27 @@ def export_theme_map(out_dir=None):
     backfills the whole window and never drifts. Short interest reaches the
     newest session only (see src/themes/theme_map.py).
     """
-    from src.themes.theme_map import ThemeMapParams, build_theme_map_history
+    from src.data_collection.fetch_shares_outstanding import (
+        fetch_nasdaq_shares, fetch_yahoo_shares, refresh_shares_outstanding)
+    from src.themes.theme_map import CALENDAR_TICKER, ThemeMapParams, build_theme_map_history
     from src.themes.theme_registry import load_ticker_themes
 
     out_dir = Path(out_dir or OUTPUT_DIR)
     themes = load_ticker_themes()
     price_data = su.load_object_from_pickle(PRICE_DATA_TA_FILE)
+    # Yahoo is asked only for tagged stocks that traded on the newest session:
+    # most tagged tickers Nasdaq does not list are delisted.
+    newest_session = price_data[CALENDAR_TICKER].index[-1]
+    trading = [t for t in themes if t in price_data and len(price_data[t])
+               and price_data[t].index[-1] == newest_session]
+    shares = refresh_shares_outstanding(
+        SHARES_OUTSTANDING_FILE, trading,
+        fetch_nasdaq=lambda: fetch_nasdaq_shares(CONFIG['market_breadth']['user_agent']),
+        fetch_fallback=fetch_yahoo_shares)
     history = build_theme_map_history(
         price_data, themes, _load_fundamentals_for_tickers(themes.keys()),
-        ThemeMapParams.from_config(CONFIG['theme_map']), days=THEMES_HISTORY_DAYS)
+        ThemeMapParams.from_config(CONFIG['theme_map']), days=THEMES_HISTORY_DAYS,
+        shares=shares)
     if not history:
         print("   No sessions to map, skipping theme map export")
         return None

@@ -2556,7 +2556,7 @@
   const TM_R_FLOOR = 2;
   const themeMapState = {
     snap: null, date: null, loading: false, level: 'l1s', query: '', sort: 'r5',
-    open: new Set(), selected: null,
+    open: null, selected: null,
   };
 
   function renderThemeMap(snap, date) {
@@ -2648,7 +2648,7 @@
       return;
     }
     list.innerHTML = rows.map(theme => {
-      const open = themeMapState.open.has(theme.name);
+      const open = themeMapState.open === theme.name;
       const sel = themeMapState.selected === theme.name;
       const sub = theme.l1 ? `<span class="tm-sub">${escHtml(theme.l1)}</span>` : '';
       return `<div class="tm-row${open ? ' open' : ''}${sel ? ' selected' : ''}" data-name="${escAttr(theme.name)}">
@@ -2765,7 +2765,7 @@
 
   function selectThemeMapRow(name, scroll) {
     themeMapState.selected = name;
-    themeMapState.open.add(name);
+    themeMapState.open = name;
     renderThemeMapList();
     redrawThemeMapNow();
     if (scroll) {
@@ -2785,8 +2785,7 @@
       const hdr = e.target.closest('.tm-row-hdr');
       if (!hdr) return;
       const name = hdr.closest('.tm-row').dataset.name;
-      if (themeMapState.open.has(name)) themeMapState.open.delete(name);
-      else themeMapState.open.add(name);
+      themeMapState.open = themeMapState.open === name ? null : name;
       themeMapState.selected = name;
       renderThemeMapList();
       redrawThemeMapNow();

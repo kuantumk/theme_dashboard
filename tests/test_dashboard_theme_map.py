@@ -43,6 +43,13 @@ class ThemeMapTabTests(unittest.TestCase):
         self.assertNotIn("chart-area", right)
         self.assertNotIn("showThemeMapChart", APP)
 
+    def test_opening_a_theme_row_closes_the_one_open_before(self):
+        # One row at a time, so the list does not grow with every click.
+        self.assertRegex(APP, r"themeMapState\s*=\s*\{[^}]*\bopen:\s*null")
+        self.assertNotIn("themeMapState.open.add", APP)
+        self.assertRegex(_fn("initThemeMap"),
+                         r"themeMapState\.open\s*=\s*themeMapState\.open\s*===\s*name\s*\?\s*null\s*:\s*name")
+
     def test_member_tickers_are_not_chart_links(self):
         # A .tn-link opens a chart and takes the arrow keys.
         self.assertNotIn("tn-link", _fn("themeMapMembers"))

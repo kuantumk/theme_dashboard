@@ -67,8 +67,24 @@ themes:
   Fintech & Crypto:
     children:
       Payments: {}
+      Cross-Border & Remittance: {}
+      B2B & Spend Management: {}
+      Bank & Lending Tech: {}
+      Neobanks & Digital Lending: {}
       Consumer Finance: {}
+      Credit Bureaus & Ratings: {}
+      Money-Center Banks: {}
+      Regional Banks: {}
+      International Banks: {}
       Wealth & Asset Management: {}
+      Brokerage & Trading Platforms: {}
+      Exchanges & Market Structure: {}
+      Alternative Asset Managers: {}
+      P&C Insurance: {}
+      Life & Retirement: {}
+      Insurance Brokers: {}
+      Insurtech: {}
+      Mortgage REITs: {}
       Insurance & Insurtech: {}
       Investment Banking: {}
       Mortgage Lending: {}
@@ -80,7 +96,7 @@ themes:
       Crypto:
         # "Generalist" is kept for legacy_aliases, market_history and
         # config/etf_themes.yaml (ETHU); holds no tickers.
-        children: ["Bitcoin Proxy", "Mining", "Infrastructure",
+        children: ["Bitcoin Proxy", "Mining", "Infrastructure", "Stablecoins",
                    "Exchanges & Brokers", "Digital Asset Treasury", "Generalist"]
 
   Biotech:

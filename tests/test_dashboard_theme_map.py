@@ -47,10 +47,13 @@ class ThemeMapTabTests(unittest.TestCase):
         # A .tn-link opens a chart and takes the arrow keys.
         self.assertNotIn("tn-link", _fn("themeMapMembers"))
 
-    def test_a_dot_is_sized_by_the_theme_market_cap(self):
-        draw = _fn("drawThemeMap")
-        self.assertRegex(draw, r"Math\.sqrt\(\s*t\.mcap\s*/")
-        self.assertNotIn("t.n / nMax", draw)
+    def test_a_dot_is_sized_by_its_stock_count_on_a_fixed_scale(self):
+        # Measured on the external map (2026-11-30): radius = 0.6 + 0.6 * sqrt(stocks),
+        # in pixels, not scaled to the largest theme.
+        self.assertRegex(APP, r"TM_R_BASE\s*=\s*0\.6;")
+        self.assertRegex(APP, r"TM_R_PER_ROOT\s*=\s*0\.6;")
+        self.assertRegex(APP, r"Math\.sqrt\(t\.n\)")
+        self.assertNotIn("mcap", APP)
 
     def test_the_theme_map_has_a_session_bar_and_a_tabs_entry(self):
         self.assertIn('id="thememap-tt-dates"', BLOCK)

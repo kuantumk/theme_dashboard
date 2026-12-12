@@ -166,21 +166,6 @@ class ThemeMapTests(unittest.TestCase):
                 if v is not None:
                     self.assertEqual(v, round(v, 2), field)
 
-    def test_a_theme_market_cap_is_shares_times_the_session_close(self):
-        # D has no share count, so it adds nothing and is not counted.
-        shares = {"A": 1e6, "B": 2e6, "C": 3e6}
-        for at, snap in ((-1, build_theme_map(self.px, THEMES, {}, P, shares=shares)),
-                         (-10, build_theme_map(self.px, THEMES, {}, P, shares=shares, session=INDEX[-10]))):
-            leaf = _leaf(snap, LAUNCH)
-            want = sum(n * self.px[t]["close"].iloc[at] for t, n in shares.items())
-            self.assertAlmostEqual(leaf["mcap"], want, delta=1)
-            self.assertEqual(leaf["n_mcap"], 3)
-
-    def test_a_theme_with_no_share_counts_has_no_market_cap(self):
-        leaf = _leaf(self.out, LAUNCH)
-        self.assertIsNone(leaf["mcap"])
-        self.assertEqual(leaf["n_mcap"], 0)
-
 
 if __name__ == "__main__":
     unittest.main()

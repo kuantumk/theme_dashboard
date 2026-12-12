@@ -849,7 +849,7 @@
               ['<svg class="lg-zm" style="width:16px" viewBox="0 0 16 16"><circle class="tm-dot up dim" cx="8" cy="8" r="5"/></svg>', 'Faded: the theme does not match the search.'],
               ['<span class="tm-tkr tight-range">ABC</span>', 'Violet behind a ticker in an open row: the stock is in a tight range on that session.'],
               ['<svg class="lg-zm" style="width:16px" viewBox="0 0 16 16"><path class="tm-bench" d="M8 2L14 8L8 14L2 8Z"/></svg>', 'White diamond and dashed lines: the S&amp;P 500 on the same two measures.'],
-            ]) + '<p>Dot area is proportional to the theme\'s market cap on that session: each stock\'s shares outstanding times its close, summed. A stock with no share count adds nothing.</p>',
+            ]) + '<p>Dot area grows with the number of stocks in the theme.</p>',
           },
         ],
       },

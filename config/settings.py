@@ -52,7 +52,6 @@ TICKER_COMPANY_METADATA_FILE = PROJECT_ROOT / CONFIG["themes"]["company_metadata
 THEME_REVIEW_STATE_FILE = PROJECT_ROOT / CONFIG["themes"]["review_state_file"]
 SHORT_INTEREST_FILE = DATA_DIR / "short_interest.json"
 TAG_HEALTH_FILE = DATA_DIR / "tag_health.json"
-SHARES_OUTSTANDING_FILE = DATA_DIR / "shares_outstanding.json"
 BREADTH_FILE = DATA_DIR / "market_breadth_latest.json"
 BREADTH_HISTORY_FILE = DOCS_DATA_DIR / "market_breadth.json"
 

@@ -2547,10 +2547,13 @@
   };
   const THEME_MAP_LABELS = 10;
   const TM_PAD = { l: 46, r: 18, t: 16, b: 34 };
-  // Dot area is proportional to the theme's market cap, so the radius grows
-  // with its square root. The floor keeps a small theme clickable.
-  const TM_R_MIN = 3;
-  const TM_R_MAX = 26;
+  // Dot area grows with the theme's stock count, on a fixed pixel scale.
+  // Measured on the external map the tab follows (session 2026-11-30): 4
+  // stocks drew at 1.8 px, 11-12 at 2.6-2.8 px, 22 at 3.4 px. The floor keeps
+  // a 3-stock theme clickable.
+  const TM_R_BASE = 0.6;
+  const TM_R_PER_ROOT = 0.6;
+  const TM_R_FLOOR = 2;
   const themeMapState = {
     snap: null, date: null, loading: false, level: 'l1s', query: '', sort: 'r5',
     open: new Set(), selected: null,
@@ -2662,14 +2665,6 @@
     applyTickerFilters();
   }
 
-  /** A theme's market cap for the dot tooltip. A stock with no share count
-   *  adds nothing, so the tooltip says how many stocks the figure covers. */
-  function fmtThemeCap(t) {
-    if (!t.mcap) return 'no market cap';
-    const v = t.mcap >= 1e12 ? `$${(t.mcap / 1e12).toFixed(2)}T` : `$${(t.mcap / 1e9).toFixed(1)}B`;
-    return t.n_mcap < t.n ? `${v} cap (${t.n_mcap} of ${t.n} stocks)` : `${v} cap`;
-  }
-
   function themeMapNiceStep(span, target) {
     const raw = span / target;
     const mag = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -2729,13 +2724,12 @@
     }
 
     const q = themeMapState.query.trim().toLowerCase();
-    const capMax = Math.max(0, ...themes.map(t => t.mcap || 0));
-    const radius = t => TM_R_MIN + (capMax && t.mcap ? (TM_R_MAX - TM_R_MIN) * Math.sqrt(t.mcap / capMax) : 0);
+    const radius = t => Math.max(TM_R_FLOOR, TM_R_BASE + TM_R_PER_ROOT * Math.sqrt(t.n));
     const labelled = new Set(themes.filter(t => t.r5 != null && (!q || t.name.toLowerCase().includes(q)))
       .sort((a, b) => b.r5 - a.r5).slice(0, THEME_MAP_LABELS).map(t => t.name));
     if (themeMapState.selected) labelled.add(themeMapState.selected);
     // Big bubbles first, so a small theme on top of a large one stays clickable.
-    themes.slice().sort((a, b) => (b.mcap || 0) - (a.mcap || 0)).forEach(t => {
+    themes.slice().sort((a, b) => b.n - a.n).forEach(t => {
       if (t.vol21 == null || t.r5 == null) return;
       const cx = X(t.vol21);
       const cy = Y(t.r5);
@@ -2745,7 +2739,7 @@
       if (themeMapState.selected === t.name) cls.push('sel');
       if (miss) cls.push('dim');
       out += `<circle class="${cls.join(' ')}" data-name="${escAttr(t.name)}" cx="${cx}" cy="${cy}" r="${r}">`
-        + `<title>${escHtml(t.name)} · ${plural(t.n, 'stock')} · ${fmtThemeCap(t)} · 5D ${fmtPct(t.r5 * 100)} · vol ${Math.round(t.vol21 * 100)}%</title></circle>`;
+        + `<title>${escHtml(t.name)} · ${plural(t.n, 'stock')} · 5D ${fmtPct(t.r5 * 100)} · vol ${Math.round(t.vol21 * 100)}%</title></circle>`;
     });
     themes.forEach(t => {
       if (!labelled.has(t.name) || t.vol21 == null || t.r5 == null) return;

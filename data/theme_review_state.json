@@ -22426,6 +22426,128 @@
       ],
       "reason": "Thin sub-themes: merge tiny ones into a sibling; widen with listed peers",
       "at": "2026-12-12T18:41:45"
+    },
+    {
+      "ticker": "VZ",
+      "old_paths": [
+        "Telecom / 5G Infrastructure",
+        "AI / Data Center / Networking & Connectivity"
+      ],
+      "new_paths": [
+        "Telecom / Wireless Carriers"
+      ],
+      "reason": "Misfit review: fix links that name the wrong business",
+      "at": "2026-12-12T18:44:25"
+    },
+    {
+      "ticker": "EXC",
+      "old_paths": [
+        "Power & Utilities / Power Generation"
+      ],
+      "new_paths": [
+        "Power & Utilities / Regulated Electric Utilities"
+      ],
+      "reason": "Misfit review: fix links that name the wrong business",
+      "at": "2026-12-12T18:44:25"
+    },
+    {
+      "ticker": "AAPL",
+      "old_paths": [
+        "AI / Applications",
+        "Software & Internet / Social & Communication",
+        "Fintech & Crypto / Payments",
+        "AI / Hardware / PCs & Devices"
+      ],
+      "new_paths": [
+        "Fintech & Crypto / Payments",
+        "AI / Hardware / PCs & Devices"
+      ],
+      "reason": "Misfit review: fix links that name the wrong business",
+      "at": "2026-12-12T18:44:25"
+    },
+    {
+      "ticker": "BALL",
+      "old_paths": [
+        "Metals & Mining / Aluminum",
+        "Specialty Chemicals / Recycling & Sustainability"
+      ],
+      "new_paths": [
+        "Industrials / Packaging & Containers"
+      ],
+      "reason": "Misfit review: fix links that name the wrong business",
+      "at": "2026-12-12T18:44:25"
+    },
+    {
+      "ticker": "COO",
+      "old_paths": [
+        "MedTech / Eye Care",
+        "Healthcare / Women's Health",
+        "MedTech / Diagnostics"
+      ],
+      "new_paths": [
+        "MedTech / Eye Care",
+        "Healthcare / Women's Health"
+      ],
+      "reason": "Misfit review: fix links that name the wrong business",
+      "at": "2026-12-12T18:44:25"
+    },
+    {
+      "ticker": "NEE",
+      "old_paths": [
+        "Power & Utilities / Regulated Electric Utilities",
+        "Clean Energy / Grid Infrastructure",
+        "Power & Utilities / Renewable Utilities"
+      ],
+      "new_paths": [
+        "Power & Utilities / Regulated Electric Utilities",
+        "Power & Utilities / Renewable Utilities"
+      ],
+      "reason": "Misfit review: fix links that name the wrong business",
+      "at": "2026-12-12T18:44:25"
+    },
+    {
+      "ticker": "ENR",
+      "old_paths": [
+        "Clean Energy / Batteries & Storage"
+      ],
+      "new_paths": [
+        "Consumer / Home Goods & Furnishings"
+      ],
+      "reason": "Misfit review: fix links that name the wrong business",
+      "at": "2026-12-12T18:44:25"
+    },
+    {
+      "ticker": "TTEK",
+      "old_paths": [
+        "Clean Energy / Grid Infrastructure"
+      ],
+      "new_paths": [
+        "Industrials / Engineering & Construction"
+      ],
+      "reason": "Misfit review: fix links that name the wrong business",
+      "at": "2026-12-12T18:44:25"
+    },
+    {
+      "ticker": "XRAY",
+      "old_paths": [
+        "MedTech / Diagnostics"
+      ],
+      "new_paths": [
+        "MedTech / Surgical & Devices"
+      ],
+      "reason": "Misfit review: fix links that name the wrong business",
+      "at": "2026-12-12T18:44:25"
+    },
+    {
+      "ticker": "MDU",
+      "old_paths": [
+        "Clean Energy / Grid Infrastructure"
+      ],
+      "new_paths": [
+        "Power & Utilities / Diversified Utilities"
+      ],
+      "reason": "Misfit review: fix links that name the wrong business",
+      "at": "2026-12-12T18:44:25"
     }
   ],
   "link_reasons": {
@@ -26164,10 +26286,6 @@
       }
     },
     "AAPL": {
-      "AI / Applications": {
-        "reason": "AI-driven consumer or vertical application",
-        "at": "2026-12-12T15:37:36"
-      },
       "AI / Hardware / PCs & Devices": {
         "reason": "Mac and iPhone with on-device AI",
         "at": "2026-12-12T18:41:45"
@@ -28905,6 +29023,48 @@
       "Semiconductors / Specialty Foundry": {
         "reason": "Intel Foundry sells manufacturing to outside chip designers",
         "at": "2026-12-12T18:41:45"
+      }
+    },
+    "VZ": {
+      "Telecom / Wireless Carriers": {
+        "reason": "Verizon: wireless carrier",
+        "at": "2026-12-12T18:44:25"
+      }
+    },
+    "EXC": {
+      "Power & Utilities / Regulated Electric Utilities": {
+        "reason": "Exelon: regulated wires utility since the Constellation spin-off",
+        "at": "2026-12-12T18:44:25"
+      }
+    },
+    "BALL": {
+      "Industrials / Packaging & Containers": {
+        "reason": "Ball: aluminum beverage cans, a packaging maker",
+        "at": "2026-12-12T18:44:25"
+      }
+    },
+    "ENR": {
+      "Consumer / Home Goods & Furnishings": {
+        "reason": "Energizer: household batteries and auto-care products",
+        "at": "2026-12-12T18:44:25"
+      }
+    },
+    "TTEK": {
+      "Industrials / Engineering & Construction": {
+        "reason": "Tetra Tech: water and environmental engineering consulting",
+        "at": "2026-12-12T18:44:25"
+      }
+    },
+    "XRAY": {
+      "MedTech / Surgical & Devices": {
+        "reason": "Dentsply Sirona: dental equipment and consumables",
+        "at": "2026-12-12T18:44:25"
+      }
+    },
+    "MDU": {
+      "Power & Utilities / Diversified Utilities": {
+        "reason": "MDU Resources: regulated gas and electric utility after its spin-offs",
+        "at": "2026-12-12T18:44:25"
       }
     }
   }

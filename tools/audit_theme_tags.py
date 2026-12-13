@@ -30,6 +30,8 @@ from datetime import date
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -46,7 +48,11 @@ TICKER_THEMES_FILE = ROOT / "data" / "ticker_themes.json"
 SCREENED_UNION_FILE = ROOT / "data" / "screened_union.json"
 TAG_HEALTH_FILE = ROOT / "data" / "tag_health.json"
 HEALTH_MAX_AGE_DAYS = 5
-MIN_LIQUID_MEMBERS = 3
+# A sub-theme lists on the theme map only with enough stocks over its $5M
+# floor (tag_health.liquid_dollar_vol); 5 keeps one stock from setting its move.
+MIN_LIQUID_MEMBERS = 5
+# A soft cap: the CLI accepts more paths, the audit reports them.
+SOFT_MAX_PATHS = 6
 
 
 def load_ticker_themes(themes_file: Path = TICKER_THEMES_FILE) -> Dict[str, List[str]]:
@@ -109,8 +115,7 @@ def check_empty_tags(themes: Dict[str, List[str]]) -> List[str]:
 
 
 def check_excessive_paths(themes: Dict[str, List[str]]) -> List[Tuple[str, int]]:
-    """Taxonomy says 1-3 paths per ticker."""
-    return [(t, len(paths)) for t, paths in themes.items() if len(paths) > 3]
+    return [(t, len(paths)) for t, paths in themes.items() if len(paths) > SOFT_MAX_PATHS]
 
 
 def check_duplicate_paths(
@@ -151,6 +156,30 @@ def check_leaf_size(health: dict) -> List[Tuple[str, int, int]]:
     cap = health["params"]["max_leaf_members"]
     return [(leaf, v["n"], v["n_liquid"]) for leaf, v in sorted(health["leaves"].items())
             if v["n"] > cap or v["n_liquid"] < MIN_LIQUID_MEMBERS]
+
+
+def coverage_summary(themes: Dict[str, List[str]], health: Optional[dict]) -> dict:
+    """How wide the tagging is: links, paths per ticker and sub-theme sizes.
+
+    The size fields read tag_health.json and are left out without it.
+    """
+    counts = Counter(len(paths) for paths in themes.values() if paths)
+    leaves = {p for paths in themes.values() for p in paths
+              if p not in ("Singleton", "Uncategorized")}
+    out = {
+        "links": sum(len(paths) for paths in themes.values()),
+        "paths_per_ticker": dict(sorted(counts.items())),
+        "subthemes": len(leaves),
+    }
+    if health:
+        cap = health["params"]["max_leaf_members"]
+        sizes = [v["n_liquid"] for v in health["leaves"].values()]
+        out["subthemes_in_range"] = sum(
+            v["n_liquid"] >= MIN_LIQUID_MEMBERS and v["n"] <= cap
+            for v in health["leaves"].values())
+        out["size_p10_p50_p90"] = tuple(
+            round(float(x), 1) for x in np.percentile(sizes, [10, 50, 90])) if sizes else None
+    return out
 
 
 def check_dead(themes: Dict[str, List[str]], health: dict) -> List[Tuple[str, Optional[int]]]:
@@ -229,7 +258,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"    Fix: pick an L2 per ticker, then run")
             print(
                 f"      python -m src.themes.retag --ticker <T> "
-                f'--reason "..." --paths "{l1} / <L2>"'
+                f'--reason "..." --paths "{l1} / <L2>" --reasons "<why this L2>"'
             )
 
     # BUG: invalid paths
@@ -255,7 +284,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     too_many = check_excessive_paths(themes)
     if too_many:
         warn_count += len(too_many)
-        print(f"\n[WARN] Tickers with > 3 paths: {len(too_many)}")
+        print(f"\n[WARN] Tickers with > {SOFT_MAX_PATHS} paths: {len(too_many)}")
         for ticker, count in too_many[:10]:
             print(f"  {ticker}: {count} paths -> {themes[ticker]}")
 
@@ -287,7 +316,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             print("  Fix: classify each via the audit-theme-tags skill, writing with")
             print(
                 '    python -m src.themes.retag --ticker <T> '
-                '--reason "New ticker classification: ..." --paths "<L1 / L2 [/ L3]>"'
+                '--reason "New ticker classification: ..." --paths "<L1 / L2 [/ L3]>" '
+                '--reasons "<why this path>"'
             )
 
     # GENERALIST: needs no price data, so it always runs.
@@ -297,7 +327,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         for ticker, path in generalist[:20]:
             print(f"  {ticker}: {path!r} (all paths: {themes[ticker]})")
         print("  Fix: move each to a specific leaf (or Singleton) with")
-        print('    python -m src.themes.retag --ticker <T> --reason "Generalist leaf emptied: ..." --paths ...')
+        print('    python -m src.themes.retag --ticker <T> --reason "Generalist leaf emptied: ..." --paths ... --reasons ...')
 
     health = load_tag_health(args.health_file)
     skip = None
@@ -336,6 +366,15 @@ def main(argv: Optional[List[str]] = None) -> int:
             for leaf, ticker, corr in candidates[:20]:
                 print(f"  candidate {ticker} for {leaf}: {corr}")
             print("  Misfits go to Phase 3; candidates go to Phase 5 and need a web check.")
+
+    cov = coverage_summary(themes, None if skip else health)
+    print(f"\n[COVERAGE] {cov['links']} links over {len(themes)} tickers, "
+          f"{cov['subthemes']} sub-themes")
+    print(f"  Paths per ticker: {cov['paths_per_ticker']}")
+    if "subthemes_in_range" in cov:
+        print(f"  Sub-themes with {MIN_LIQUID_MEMBERS}+ liquid and at most "
+              f"{health['params']['max_leaf_members']} members: {cov['subthemes_in_range']} "
+              f"of {len(health['leaves'])}; liquid members p10/p50/p90 {cov['size_p10_p50_p90']}")
 
     # INFO: generic-only counts
     generic = count_generic_only(themes)

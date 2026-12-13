@@ -1534,9 +1534,9 @@ def export_etf_viz(etf_data, etf_metrics, report_date):
     `export_all` (macro data, report meta, the prune) still runs.
     """
     try:
-        from src.themes.theme_registry import load_ticker_themes
+        from src.themes.theme_registry import load_ticker_themes, primary_paths
         etf_viz = build_etf_viz_snapshot(etf_data, etf_metrics, load_etf_theme_map(),
-                                         load_ticker_themes(), report_date)
+                                         primary_paths(load_ticker_themes()), report_date)
         if etf_viz is None:
             print("   Warning: no Lev ETF bars; keeping the last etf_viz.json")
             return
@@ -1560,15 +1560,16 @@ def export_etf_viz(etf_data, etf_metrics, report_date):
 def _screener_theme_buckets(tickers):
     """``(ticker_themes, theme_to_tickers)`` for one screener's tickers.
 
-    An untagged ticker falls back to Uncategorized so it still appears. The
-    full tag map comes back too, because the zone map reads it for its cluster
-    rows. The import stays function-local: tests patch
+    Each ticker sits under its first path only, so a cross-listed stock is
+    one row. An untagged ticker falls back to Uncategorized so it still
+    appears. The tag map comes back too, because the zone map reads it for its
+    cluster rows. The import stays function-local: tests patch
     `src.themes.theme_registry.load_ticker_themes`.
     """
-    from src.themes.theme_registry import load_ticker_themes
+    from src.themes.theme_registry import load_ticker_themes, primary_paths
     from src.themes.theme_taxonomy import build_theme_to_tickers
 
-    ticker_themes = load_ticker_themes()
+    ticker_themes = primary_paths(load_ticker_themes())
     filtered_map = {t: ticker_themes.get(t) or ['Uncategorized'] for t in tickers}
     return ticker_themes, build_theme_to_tickers(filtered_map)
 
@@ -1950,90 +1951,6 @@ def export_trending(day_flags_by_date, fundamentals=None):
         lambda cur: f"{count(cur['down'])} down, {count(cur['up'])} up")
 
 
-# ── 20EMA tab (EMA20 cross setups, src/screening/ema20_setups.py) ───────────
-
-#: Per side: the sort key (best first) and the side's own row fields.
-_EMA20_SIDES = {
-    'short': (lambda td: (-td['lead'], td['ticker']), lambda row: {
-        'lead': int(row.get('lead', 0) or 0),
-        'gap': round(float(row.get('gap', 0) or 0), 2),
-    }),
-    'long': (lambda td: (-td['theme_size'], -td['rs20'], td['ticker']), lambda row: {
-        'theme_size': int(row.get('theme_size', 0) or 0),
-        'rs20': round(float(row.get('rs20', 0) or 0) * 100),
-    }),
-}
-
-
-def _build_ema20_snapshot(path, day_flags, newest_session=False, fundamentals=None):
-    """Build a single 20EMA snapshot dict from one `ema20_<date>.parquet`.
-
-    `short` and `long` each hold L1 sections of leaf tables, laid out like
-    the Trending tab: shorts ranked by how long the stock led before it lost
-    EMA20, longs by how many names in their theme are setting up, then by
-    20-session strength. `zone_map_short` and `zone_map_long` plot each side
-    on its own map, because the map's states read from a long's point of
-    view: a short sitting just under EMA20 is in the "buy area".
-    Returns the JSON dict or None if the parquet is empty.
-
-    `newest_session` and `fundamentals` are as in `_build_momentum_136_snapshot`.
-    """
-    df = su.load_df_from_parquet(path).fillna(0)
-    if df.empty:
-        return None
-
-    session_date = str(df['date'].iloc[0])
-    tickers = df['ticker'].astype(str).str.upper().unique().tolist()
-    ticker_themes, theme_to_tickers = _screener_theme_buckets(tickers)
-    if fundamentals is None:
-        fundamentals = _load_fundamentals_for_tickers(tickers)
-    master = _load_zone_master(session_date)
-    # The setups pass their own volume floor, which admits names under the
-    # map's $100M on 2M shares a day, so the map adds no second floor.
-    zone_cfg = {**zone_map_config(), 'min_avg_dollar_vol': 0}
-
-    snapshot = {'report_date': session_date}
-    for side, (order, fields) in _EMA20_SIDES.items():
-        rows = _screener_ticker_rows(
-            df[df['side'] == side], fundamentals, newest_session,
-            lead=lambda row, _t, fields=fields: {
-                **fields(row),
-                'off_high': round(float(row.get('off_high', 0) or 0) * 100, 1),
-                'days': int(row.get('days', 0) or 0),
-                **_vars_fields(row),
-            })
-        if day_flags:
-            enrich_with_ticker_color(list(rows.values()), day_flags)
-        snapshot[side] = _ranked_sections(rows, theme_to_tickers, order)
-        snapshot[f'zone_map_{side}'] = build_zone_map(
-            rows.values(), master, ticker_themes, zone_cfg)
-    return snapshot
-
-
-def export_ema20(day_flags_by_date, fundamentals=None):
-    """Export 20EMA — rebuilds the full retention-window history every run."""
-    files = (SCREENING_OUTPUT_DIR / 'ema20').glob('ema20_*.parquet')
-    sessions = [(f.stem.replace('ema20_', ''), f) for f in files]
-    if not sessions:
-        print("   No ema20 parquet found, skipping 20EMA export")
-        return None
-    if fundamentals is None:
-        fundamentals = _load_fundamentals_for_tickers()
-
-    def build(date_str, path, newest_session):
-        return _build_ema20_snapshot(
-            path, day_flags_by_date.get(date_str, {}),
-            newest_session=newest_session, fundamentals=fundamentals)
-
-    def count(side):
-        return len({td['ticker'] for grp in side for leaf in grp['leaves']
-                    for td in leaf['tickers']})
-
-    return _export_session_history(
-        sessions, build, OUTPUT_DIR, 'ema20',
-        lambda cur: f"{count(cur['short'])} short, {count(cur['long'])} long")
-
-
 # ── SI tab (heavily shorted names that have already sold off) ───────────────
 
 def _finite(value):
@@ -2258,7 +2175,7 @@ def export_si(day_flags_by_date, root=None, out_dir=None, si_file=None):
     fabricated number, not a stale one. So this appends one entry per run,
     like the ETF tabs, pruned to the same retention window.
     """
-    from src.themes.theme_registry import load_ticker_themes
+    from src.themes.theme_registry import load_ticker_themes, primary_paths
 
     root = Path(root) if root is not None else SCREENING_OUTPUT_DIR
     out_dir = Path(out_dir) if out_dir is not None else OUTPUT_DIR
@@ -2285,7 +2202,7 @@ def export_si(day_flags_by_date, root=None, out_dir=None, si_file=None):
     master_date = master_files[0].stem.replace('master_', '')
     snapshot = _build_si_snapshot(
         si_rows, master_df, day_flags_by_date.get(master_date, {}),
-        load_ticker_themes(),
+        primary_paths(load_ticker_themes()),
         _load_radar_ranks(out_dir / 'radar.json'), CONFIG.get('si_tab', {}),
         si_date=payload.get('date'),
     )
@@ -2338,6 +2255,7 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
     `_highlight_from_row` for why an older session must not.
     """
     from src.themes.l1_score import compute_radar
+    from src.themes.theme_registry import load_ticker_themes, primary_paths
 
     master_df = su.load_df_from_parquet(master_file)
     if master_df.empty:
@@ -2383,7 +2301,9 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
     zone_cfg = zone_map_config()
     top_leaves = int(zone_cfg['top_leaves'])
     zone_rows = []
-    leaves_by_ticker = {}
+    # The radar scores a stock in every leaf it holds; the zone map's cluster
+    # lists name only its first path, like the other table tabs.
+    leaves_by_ticker = primary_paths(load_ticker_themes())
 
     l1s = []
     for l1_entry in body['l1s']:
@@ -2409,8 +2329,6 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
             } for m in leaf['members']]
             if day_flags:
                 enrich_with_ticker_color(members, day_flags)
-            for td in members:
-                leaves_by_ticker.setdefault(str(td['ticker']).upper(), []).append(leaf['theme'])
             if leaf['global_rank'] <= top_leaves:
                 zone_rows.extend(members)
             ticker_dicts = members[:tickers_per_leaf]
@@ -2878,6 +2796,37 @@ def _write_json(path, payload):
         json.dump(payload, f, indent=2)
 
 
+def export_theme_map(out_dir=None):
+    """The Themes tab: `theme_map.json` (newest session) and
+    `theme_map_history.json` (every session in the time-travel window).
+
+    The history is rebuilt from `price_daily_ta.pkl` on every run, so it
+    backfills the whole window and never drifts. Short interest reaches the
+    newest session only (see src/themes/theme_map.py).
+    """
+    from src.themes.theme_map import ThemeMapParams, build_theme_map_history
+    from src.themes.theme_registry import load_ticker_themes
+
+    out_dir = Path(out_dir or OUTPUT_DIR)
+    themes = load_ticker_themes()
+    price_data = su.load_object_from_pickle(PRICE_DATA_TA_FILE)
+    history = build_theme_map_history(
+        price_data, themes, _load_fundamentals_for_tickers(themes.keys()),
+        ThemeMapParams.from_config(CONFIG['theme_map']), days=THEMES_HISTORY_DAYS)
+    if not history:
+        print("   No sessions to map, skipping theme map export")
+        return None
+    newest = history[0]
+    with open(out_dir / 'theme_map.json', 'w', encoding='utf-8') as f:
+        json.dump(newest, f, indent=1)
+    with open(out_dir / 'theme_map_history.json', 'w', encoding='utf-8') as f:
+        json.dump(history, f, separators=(',', ':'))
+    print(f"   -> {out_dir / 'theme_map.json'} ({len(newest['l1s'])} themes, "
+          f"{len(newest['leaves'])} sub-themes, session {newest['report_date']}); "
+          f"history {len(history)} sessions")
+    return out_dir / 'theme_map.json'
+
+
 def export_etf_tabs(report_date):
     """The Lev ETF and Industry tabs, their histories, and ETF Viz.
 
@@ -2993,8 +2942,8 @@ def export_all():
     print("\n1d2. Exporting trending data")
     step('trending', export_trending, day_flags_by_date, fundamentals=fundamentals)
 
-    print("\n1d3. Exporting 20EMA data")
-    step('ema20', export_ema20, day_flags_by_date, fundamentals=fundamentals)
+    print("\n1d3. Exporting theme map data")
+    step('theme map', export_theme_map)
 
     print("\n1e. Exporting parabolic data")
     step('parabolic', export_parabolic, fundamentals=fundamentals)

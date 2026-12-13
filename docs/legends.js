@@ -553,7 +553,7 @@
                 ${miniRow('active-ticker', 'nav-active', 'AMD', ['88'])}
                 ${miniRow('', '', 'AVGO', ['84'])}
               </tbody></table>
-              <p>Selection always wins over the tints below. A selected chip on the Themes tab gets a yellow outline.</p>
+              <p>Selection always wins over the tints below. A selected chip on the Themes Tickers tab gets a yellow outline.</p>
               <div class="lg-chips">${chip('chip-screened active-ticker', 'AMD')}${chip('chip-quiet tight-range active-ticker', 'MU')}</div>`,
           },
           {
@@ -606,7 +606,7 @@
                   <i>support</i> — the window's lowest close is within ${R.tightSupportAdr} × ADR of a major swing low, or the window undercuts that low and closes back above it.</li>
               </ul>
               <p class="lg-formula">tight range = shape AND gate</p>
-              <p>Closes, not highs and lows: long wicks are allowed. The chip tooltip on the Themes tab shows the window length, the ratio, its percentile and the gate. This is rung 1 of the ladder. On the Themes tab it also drives the TIGHT badges and the TIGHT strip.</p>`,
+              <p>Closes, not highs and lows: long wicks are allowed. The chip tooltip on the Themes Tickers tab shows the window length, the ratio, its percentile and the gate. This is rung 1 of the ladder. On the Themes Tickers tab it also drives the TIGHT badges and the TIGHT strip.</p>`,
             fig: figure(candleSvg(tightRange, { lines: ['e10', 'e20'], box: { count: tightRes.len, label: `last ${tightRes.len} closes` } }),
               checkList(tightRes, { expect: true, yes: 'Result: violet tint', no: 'Result: no tight tint' }),
               'Tight closes above a rising EMA'),
@@ -635,7 +635,7 @@
         ],
       },
       {
-        id: 'themes-tab', title: 'Themes tab — chips, badges and the tight strip',
+        id: 'themes-tab', title: 'Themes Tickers tab — chips, badges and the tight strip',
         intro: 'Each chip is one ticker in a leaf theme. The chip border and weight tell you if the ticker passed a screener today.',
         cards: [
           {
@@ -671,7 +671,7 @@
               ${keyList([
                 ['<span class="theme-rank">#1</span>', 'Amber numbers are ranks.'],
                 ['<span class="radar-scores">0.81<span class="radar-arrow">→</span><span class="radar-boosted">1.10</span></span>',
-                  'Themes tab: grey is the raw score, blue is the score after the L1 sibling boost.'],
+                  'Themes Tickers tab: grey is the raw score, blue is the score after the L1 sibling boost.'],
               ])}`,
           },
         ],
@@ -834,8 +834,28 @@
         ],
       },
       {
+        id: 'thememap', title: 'Theme map (Themes tab)',
+        intro: 'Each dot is a theme, or a sub-theme with the toggle. Across: the volatility of its stocks\' daily median return over 21 sessions, annualised. Up: the median 5-session return of its stocks. A stock counts on a session when it trades at least $5M a day.',
+        cards: [
+          {
+            id: 'tm-dots', title: 'Dot colour and size',
+            sample: '<svg class="lg-zm" style="width:30px" viewBox="0 0 30 16"><circle class="tm-dot up" cx="15" cy="8" r="6"/></svg>',
+            where: ['thememap'],
+            body: keyList([
+              ['<svg class="lg-zm" style="width:16px" viewBox="0 0 16 16"><circle class="tm-dot up" cx="8" cy="8" r="5"/></svg>', 'Green: the theme rose over 5 sessions.'],
+              ['<svg class="lg-zm" style="width:16px" viewBox="0 0 16 16"><circle class="tm-dot dn" cx="8" cy="8" r="5"/></svg>', 'Red: the theme fell over 5 sessions.'],
+              ['<svg class="lg-zm" style="width:16px" viewBox="0 0 16 16"><circle class="tm-dot neu" cx="8" cy="8" r="5"/></svg>', 'Grey: no change.'],
+              ['<svg class="lg-zm" style="width:16px" viewBox="0 0 16 16"><circle class="tm-dot up sel" cx="8" cy="8" r="5"/></svg>', 'Yellow outline: the selected theme. Its row in the list is tinted yellow (<span class="tm-row selected" style="display:inline-block"><span class="tm-row-hdr" style="display:inline-block;padding:0 4px">row</span></span>).'],
+              ['<svg class="lg-zm" style="width:16px" viewBox="0 0 16 16"><circle class="tm-dot up dim" cx="8" cy="8" r="5"/></svg>', 'Faded: the theme does not match the search.'],
+              ['<span class="tm-tkr tight-range">ABC</span>', 'Violet behind a ticker in an open row: the stock is in a tight range on that session.'],
+              ['<svg class="lg-zm" style="width:16px" viewBox="0 0 16 16"><path class="tm-bench" d="M8 2L14 8L8 14L2 8Z"/></svg>', 'White diamond and dashed lines: the S&amp;P 500 on the same two measures.'],
+            ]) + '<p>Dot area grows with the number of stocks in the theme.</p>',
+          },
+        ],
+      },
+      {
         id: 'zone', title: 'Zone map (Viz tabs)',
-        intro: 'The six Viz tabs place each ticker by two distances, both in daily ATR14. Across: the close against the daily EMA20. Up: the close against the weekly EMA20. ETF Viz plots only long ETFs, with a lower dollar-volume floor than the other Viz tabs. 20EMA Viz draws one map for its shorts and one for its longs.',
+        intro: 'The five Viz tabs place each ticker by two distances, both in daily ATR14. Across: the close against the daily EMA20. Up: the close against the weekly EMA20. ETF Viz plots only long ETFs, with a lower dollar-volume floor than the other Viz tabs.',
         cards: [
           {
             id: 'zone-dots', title: 'Dot colour — the daily zone',

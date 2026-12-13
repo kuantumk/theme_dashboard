@@ -91,6 +91,18 @@ class MainExitCodeTests(unittest.TestCase):
         self.assertIn("[UNTAGGED] Screened tickers awaiting classification: 1", output)
         self.assertIn("NEW", output)
 
+    def test_every_printed_retag_command_that_sets_paths_carries_reasons(self) -> None:
+        # The CLI rejects a new path without a reason, so a template
+        # without --reasons fails the first time the routine copies it.
+        _, output = self._run_main(
+            {"BARE": ["Space"], "GEN": ["Cybersecurity / Generalist"], "CAN": ["Space / Launch"]},
+            ["NEW", "CAN"],
+        )
+        commands = [line for line in output.splitlines() if "src.themes.retag" in line and "--paths" in line]
+        self.assertEqual(len(commands), 3)
+        for line in commands:
+            self.assertIn("--reasons", line)
+
     def test_bug_still_exits_one(self) -> None:
         # Bare-L1 path for an L1 with children (Space) is a [BUG].
         code, output = self._run_main(
@@ -151,9 +163,44 @@ class TagHealthCheckTests(unittest.TestCase):
                   "Y": ["Space / Launch"]}
         self.assertEqual(audit.check_generalist(themes), [("X", "Cybersecurity / Generalist")])
 
-    def test_a_leaf_over_the_cap_or_under_three_liquid_is_flagged(self) -> None:
+    def test_a_leaf_over_the_cap_or_under_five_liquid_is_flagged(self) -> None:
         self.assertEqual(sorted(audit.check_leaf_size(_health())),
-                         [("Space / Infrastructure", 5, 2), ("Space / Launch", 31, 20)])
+                         [("Robotics / Service Robots", 5, 3), ("Space / Infrastructure", 5, 2),
+                          ("Space / Launch", 31, 20)])
+
+    def _sized(self, n, n_liquid):
+        health = _health(params=dict(PARAMS, max_leaf_members=40),
+                         leaves={"Space / Launch": {"n": n, "n_liquid": n_liquid}})
+        return audit.check_leaf_size(health)
+
+    def test_a_leaf_with_four_liquid_members_is_too_small(self) -> None:
+        self.assertEqual(self._sized(12, 4), [("Space / Launch", 12, 4)])
+        self.assertEqual(self._sized(12, 5), [])
+
+    def test_a_leaf_with_41_members_is_too_large(self) -> None:
+        self.assertEqual(self._sized(41, 20), [("Space / Launch", 41, 20)])
+        self.assertEqual(self._sized(40, 20), [])
+
+    def test_six_paths_pass_and_seven_warn(self) -> None:
+        paths = [f"Space / P{i}" for i in range(7)]
+        themes = {"SIX": paths[:6], "SEVEN": paths}
+        self.assertEqual(audit.check_excessive_paths(themes), [("SEVEN", 7)])
+
+    def test_coverage_counts_links_and_paths_per_ticker(self) -> None:
+        themes = {"A": ["Space / Launch"], "B": ["Space / Launch", "Robotics / Service Robots"],
+                  "C": ["Space / Launch", "Robotics / Service Robots", "Space / Infrastructure",
+                        "Space / P3", "Space / P4", "Space / P5", "Space / P6"]}
+        cov = audit.coverage_summary(themes, _health())
+        self.assertEqual(cov["links"], 10)
+        self.assertEqual(cov["paths_per_ticker"], {1: 1, 2: 1, 7: 1})
+        self.assertEqual(cov["subthemes"], 7)
+        # Launch is over the cap (30 here); Infrastructure and Robotics are thin.
+        self.assertEqual(cov["subthemes_in_range"], 0)
+        self.assertEqual(cov["size_p10_p50_p90"], (2.2, 3.0, 16.6))
+
+    def test_coverage_without_tag_health_omits_size_fields(self) -> None:
+        cov = audit.coverage_summary({"A": ["Space / Launch"]}, None)
+        self.assertEqual(cov, {"links": 1, "paths_per_ticker": {1: 1}, "subthemes": 1})
 
     def test_dead_lists_absent_and_stale_tickers_but_not_ones_tagged_after_the_export(self) -> None:
         themes = {"GONE": ["Space / Launch"], "OLD": ["Space / Launch"], "NEW": ["Space / Launch"],
@@ -190,7 +237,7 @@ class TagHealthMainTests(unittest.TestCase):
     def test_a_fresh_health_file_reports_every_check_and_exits_zero(self) -> None:
         code, out = self._run(self.THEMES, _health())
         self.assertEqual(code, 0)
-        for tag in ("[GENERALIST]", "[SIZE]", "[DEAD]", "[COHESION]"):
+        for tag in ("[GENERALIST]", "[SIZE]", "[DEAD]", "[COHESION]", "[COVERAGE]"):
             self.assertIn(tag, out)
 
     def test_a_stale_health_file_skips_the_data_checks_and_exits_zero(self) -> None:

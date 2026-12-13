@@ -270,6 +270,8 @@ body {
 }
 
 /* ── TAB BAR ────────────────────────────────────────────── */
+/* The bar still scrolls (touch swipe, trackpad), but shows no scrollbar: a
+   mouse drags it sideways instead (initTabBarDrag in app.js). */
 .tab-bar {
   display: flex;
   gap: 0;
@@ -279,6 +281,20 @@ body {
   padding: 0 20px;
   overflow-x: auto;
   overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.tab-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-bar.can-drag {
+  cursor: grab;
+}
+
+.tab-bar.dragging,
+.tab-bar.dragging .tab-btn {
+  cursor: grabbing;
 }
 
 .tab-btn {
@@ -341,7 +357,7 @@ body {
    renderTimeTravelBar goes back up.
 
    This is the default for tabs whose table fits it — Themes, Parabolic, and
-   the six Viz tabs. The list-heavy tabs override it below with a width
+   the five Viz tabs. The list-heavy tabs override it below with a width
    measured from their own table; that block is the one to re-measure when a
    column is added.
 
@@ -378,7 +394,6 @@ body {
      Momentum (7 col)   389px  ->  440px
      Trending (8 col)   418px  ->  490px   (Float/Short read — in that
                                              sample; real figures widen it)
-     20EMA    (8 col)   472px  ->  530px   (same, Float/Short read —)
 
    Sized per tab rather than one shared width because column counts genuinely
    differ — a single value big enough for Volume would cost Momentum ~170px of
@@ -396,9 +411,13 @@ body {
    overflows and the Inst% column is clipped off the right edge with no
    scrollbar to reveal it. It still clears the 385px bar floor.
 
-   Tabs absent here (Themes, Parabolic, the six Viz tabs) use the shared
-   default above — Parabolic's 5-column table measures 286px and Themes renders
-   chips, not a table. tests/test_dashboard_panel_layout.py pins these values
+   Themes Tickers is sized by its bar, not a table: the Expand all button
+   joins the dates and the V/A cutoffs, and the bar needs 486px to stay on one
+   row with the wider "Collapse all" label (measured 2026-12-11 at 1440px, by
+   vertical centre). 520px keeps slack for a wider date label.
+
+   Tabs absent here (Parabolic, the five Viz tabs) use the shared default
+   above — Parabolic's 5-column table measures 286px. tests/test_dashboard_panel_layout.py pins these values
    and the 385px time-travel-bar floor they all clear. */
 #volume-left { width: 610px; }
 #etf-left { width: 585px; }
@@ -407,7 +426,7 @@ body {
 #momentum-left { width: 440px; }
 #si-left { width: 505px; }
 #trending-left { width: 490px; }
-#ema20-left { width: 530px; }
+#themes-left { width: 520px; }
 
 /* SI tab: the roster-age warning. Amber, not red -- a one-session-old short
    interest roster is still worth reading, which is why the tab publishes it
@@ -901,11 +920,6 @@ tr.filtered-out:hover td {
 .trend-side-count {
   font-size: 11px;
   font-weight: 300;
-}
-
-/* 20EMA Viz: the second side's title, below the first side's map. */
-.zm-side-title {
-  margin-top: 24px;
 }
 
 .theme-header.l1-hot {
@@ -1513,7 +1527,7 @@ tbody tr.nav-active {
 }
 
 /* ═══════════════════════════════════════════════════════
-   ZONE MAP — the six Viz tabs
+   ZONE MAP — the five Viz tabs
    Every colour is an existing token. The three daily-zone classes
    (zm-under / zm-band / zm-above) paint the dots, the zone backgrounds,
    the cluster bar segments and the state rows. A rail is grey, never a
@@ -1616,6 +1630,20 @@ tbody tr.nav-active {
   align-items: baseline;
   gap: 7px;
   margin-bottom: 3px;
+  cursor: pointer;
+}
+
+.radar-caret {
+  width: 9px;
+  font-size: 9px;
+}
+
+.radar-leaf:not(.open) .radar-stocks-wrap {
+  display: none;
+}
+
+.radar-leaf:not(.open) .radar-leaf-hdr {
+  margin-bottom: 0;
 }
 
 .radar-leaf-name {
@@ -2674,4 +2702,202 @@ circle.cot-oi { fill: var(--green); }
 
 @media (max-width: 1100px) {
   .lg-grid { grid-template-columns: 1fr; }
+}
+
+/* ── THEME MAP (the Themes tab) ─────────────────────────── */
+.tm-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 8px 0 10px;
+}
+
+.tm-level {
+  display: flex;
+  gap: 4px;
+}
+
+.tm-search {
+  flex: 1;
+  min-width: 120px;
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* Its own class, not .tt-filter-select: that class marks the V/A cutoffs,
+   and the filter code reads every element that carries it. */
+.tm-sort {
+  padding: 4px 6px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.tm-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.tm-row-hdr {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+
+.tm-row-hdr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tm-row.selected > .tm-row-hdr {
+  background: var(--ydim);
+}
+
+.tm-caret {
+  width: 9px;
+  font-size: 9px;
+}
+
+.tm-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.tm-sub {
+  display: block;
+  font-size: 10px;
+  color: var(--text3);
+}
+
+.tm-n,
+.tm-extra {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  white-space: nowrap;
+}
+
+.tm-r5 {
+  font-family: var(--mono);
+  font-size: 12px;
+  min-width: 56px;
+  text-align: right;
+}
+
+.tm-members {
+  width: 100%;
+  margin: 2px 0 8px;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.tm-members th,
+.tm-members td {
+  padding: 3px 6px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tm-members th:first-child,
+.tm-members td:first-child {
+  text-align: left;
+}
+
+.tm-members th {
+  font-weight: 400;
+  color: var(--text3);
+}
+
+#thememap-right {
+  position: relative;
+}
+
+.tm-map {
+  position: absolute;
+  inset: 0;
+}
+
+.tm-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tm-tkr.tight-range {
+  background: var(--tight-dim);
+}
+
+.tm-grid {
+  stroke: #1f1f1f;
+  stroke-width: 1;
+}
+
+.tm-grid.tm-zero {
+  stroke: #3a3a3a;
+}
+
+.tm-axis {
+  fill: #777777;
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.tm-dot {
+  cursor: pointer;
+  fill-opacity: 0.8;
+}
+
+.tm-dot.up {
+  fill: var(--green);
+}
+
+.tm-dot.dn {
+  fill: var(--red);
+}
+
+.tm-dot.neu {
+  fill: #888888;
+}
+
+.tm-dot.sel {
+  stroke: var(--yellow);
+  stroke-width: 2;
+  fill-opacity: 1;
+}
+
+.tm-dot.dim {
+  fill-opacity: 0.15;
+}
+
+.tm-label {
+  fill: #dddddd;
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.tm-bench {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+.tm-bench-line {
+  stroke: #666666;
+  stroke-dasharray: 3 3;
+}
+
+.tm-bench-label {
+  fill: #ffffff;
+  font-size: 10px;
 }

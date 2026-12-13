@@ -29,10 +29,10 @@ THEME_MAP = {
     'CRWD': ['Cybersecurity / Endpoint'],
     'S': ['Cybersecurity / Endpoint'],
     'OKTA': ['Cybersecurity / Identity'],
-    # Dual-tagged across L1s: the Software & Internet L1 (n=1) is
-    # dropped by the L1 minimum, the cyber leaf keeps DDOG.
-    'DDOG': ['Software & Internet / DevOps & Data', 'Cybersecurity / Data Security'],
-    # Dual-tagged within ONE L1: must count once in L1 n / avg_rs.
+    # Cross-listed: the table tabs read only the first path, so DDOG sits
+    # in the cyber leaf and nothing reaches Software & Internet.
+    'DDOG': ['Cybersecurity / Data Security', 'Software & Internet / DevOps & Data'],
+    # Cross-listed within ONE L1: one row, under the first path.
     'NET': ['Cybersecurity / Generalist', 'Cybersecurity / Data Security'],
     'DELL': ['AI / Data Center / Cloud & Hyperscalers'],
     'HPE': ['AI / Data Center / Cloud & Hyperscalers'],
@@ -127,11 +127,11 @@ class VarsL1GroupingTests(unittest.TestCase):
             for leaf in grp['leaves']:
                 self.assertEqual(leaf['l1'], grp['name'])
 
-    def test_dual_tagged_ticker_counts_once_per_l1(self):
+    def test_a_cross_listed_ticker_shows_once_under_its_first_path(self):
         cyber = self._l1_section('Cybersecurity')
-        self.assertEqual(cyber['n'], 7)  # NET dual-leafed within cyber, counted once
-        members = [t['ticker'] for lf in cyber['leaves'] for t in lf['tickers']]
-        self.assertEqual(members.count('NET'), 2)  # still shown in both leaf tables
+        self.assertEqual(cyber['n'], 7)
+        rows = [(lf['name'], t['ticker']) for lf in cyber['leaves'] for t in lf['tickers']]
+        self.assertEqual([lf for lf, t in rows if t == 'NET'], ['Cybersecurity / Generalist'])
 
 
 if __name__ == '__main__':

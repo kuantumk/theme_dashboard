@@ -6,11 +6,13 @@
   'use strict';
 
   // ── CONFIG ────────────────────────────────────────────
-  // The Themes tab renders the L1 Radar (screener-independent
+  // The Themes Tickers tab renders the L1 Radar (screener-independent
   // theme-basket scoring with L1 roll-up + confirmation boost). The legacy
   // screened themes.json/themes_history.json exports are retired.
   const THEME_DATA_URL = 'data/radar.json';
   const THEME_HISTORY_URL = 'data/radar_history.json';
+  const THEME_MAP_URL = 'data/theme_map.json';
+  const THEME_MAP_HISTORY_URL = 'data/theme_map_history.json';
   const MOMENTUM_DATA_URL = 'data/momentum_136.json';
   const MOMENTUM_HISTORY_URL = 'data/momentum_136_history.json';
   const VOLUME_DATA_URL = 'data/volume.json';
@@ -21,8 +23,6 @@
   const SI_HISTORY_URL = 'data/si_history.json';
   const TRENDING_DATA_URL = 'data/trending.json';
   const TRENDING_HISTORY_URL = 'data/trending_history.json';
-  const EMA20_DATA_URL = 'data/ema20.json';
-  const EMA20_HISTORY_URL = 'data/ema20_history.json';
   const PARABOLIC_DATA_URL = 'data/parabolic.json';
   const PARABOLIC_HISTORY_URL = 'data/parabolic_history.json';
   const INDUSTRY_ETF_HISTORY_URL = 'data/industry_etf_history.json';
@@ -101,6 +101,9 @@
     initClock();
     initMarketStatus();
     initTabs();
+    initTabBarDrag();
+    initRadarLeafFolding();
+    initThemeMap();
     initTickerClicks();
     initChartInterval();
     initZoneMaps();
@@ -169,11 +172,79 @@
         if (btn.dataset.tab === 'themes') syncRadarClampsNow();
         // The COT chart sizes itself from its box, which a hidden tab lacks.
         if (btn.dataset.tab === 'cot') redrawCotNow();
+        // The theme map sizes itself from its pane, which a hidden tab lacks.
+        if (btn.dataset.tab === 'thememap') redrawThemeMapNow();
         // A zone map rendered on a hidden tab draws once the tab has a width.
         redrawZoneMapsNow();
         refreshChartInterval(btn.dataset.tab);
       });
     });
+  }
+
+  // ── TAB BAR DRAG ──────────────────────────────────────
+  // The tab bar hides its scrollbar, so a mouse drags it sideways to reach the
+  // tabs that do not fit. Touch is left alone: the native swipe already
+  // scrolls an overflow-x box. A drag past the threshold swallows the click
+  // that ends it, so letting go over a tab does not open that tab.
+  const TAB_DRAG_THRESHOLD_PX = 5;
+
+  function initTabBarDrag() {
+    const bar = document.querySelector('.tab-bar');
+    if (!bar) return;
+    let startX = 0;
+    let startScroll = 0;
+    let pressed = false;
+    let dragged = false;
+
+    function syncCanDrag() {
+      bar.classList.toggle('can-drag', bar.scrollWidth > bar.clientWidth);
+    }
+
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      pressed = true;
+      dragged = false;
+      startX = e.clientX;
+      startScroll = bar.scrollLeft;
+    });
+
+    bar.addEventListener('pointermove', (e) => {
+      if (!pressed) return;
+      // A press released outside the bar before the drag began sends no
+      // pointerup here, so a later hover must not scroll the bar.
+      if (!(e.buttons & 1)) {
+        endDrag();
+        dragged = false;
+        return;
+      }
+      const dx = e.clientX - startX;
+      if (!dragged && Math.abs(dx) <= TAB_DRAG_THRESHOLD_PX) return;
+      if (!dragged) {
+        dragged = true;
+        bar.classList.add('dragging');
+        bar.setPointerCapture(e.pointerId);
+      }
+      bar.scrollLeft = startScroll - dx;
+    });
+
+    function endDrag() {
+      pressed = false;
+      bar.classList.remove('dragging');
+    }
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+
+    function swallowDragClick(e) {
+      if (!dragged) return;
+      dragged = false;
+      e.stopPropagation();
+      e.preventDefault();
+    }
+    bar.addEventListener('click', swallowDragClick, { capture: true });
+
+    syncCanDrag();
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncCanDrag).observe(bar);
+    window.addEventListener('resize', syncCanDrag);
   }
 
   // ── RESIZABLE PANELS ──────────────────────────────────
@@ -203,9 +274,11 @@
           syncRadarClampsNow();
           redrawNasiNow();
           redrawZoneMapsSoon();
+          redrawThemeMapSoon();
         }
         function onUp() {
           redrawZoneMapsNow();
+          redrawThemeMapNow();
           handle.classList.remove('dragging');
           document.body.style.cursor = '';
           document.body.style.userSelect = '';
@@ -383,7 +456,7 @@
   /**
    * A ticker the V/A cutoffs have dimmed. `closest` matches self-or-ancestor,
    * which covers both shapes in one expression: table tabs put .filtered-out on
-   * the <tr>, the Themes tab puts it on the chip, which is the link itself.
+   * the <tr>, the Themes Tickers tab puts it on the chip, which is the link itself.
    */
   function isDimmed(link) {
     return link.closest('.filtered-out') !== null;
@@ -399,7 +472,8 @@
    */
   function nextVisibleIndex(links, idx, step) {
     for (let i = idx + step; i >= 0 && i < links.length; i += step) {
-      if (!isDimmed(links[i])) return i;
+      // offsetParent is null for a ticker inside a collapsed radar leaf.
+      if (!isDimmed(links[i]) && links[i].offsetParent !== null) return i;
     }
     return -1;
   }
@@ -1419,7 +1493,8 @@
       bands: [{ op: '>', at: 0, out: 'up' }, { op: '<', at: 0, out: 'dn' }],
       otherwise: 'neu', missing: 'neu',
     },
-    // Signed percent columns: EPS%, Sales%, 1W%, Intra%, Daily%, Monthly%.
+    // Signed percent columns: EPS%, Sales%, 1W%, Intra%, Daily%, Monthly%,
+    // and the Themes tab's 5-session returns (rows and map dots).
     pct: {
       bands: [{ op: '>', at: 0, out: 'up' }, { op: '<', at: 0, out: 'dn' }],
       otherwise: 'neu', missing: 'neu',
@@ -1606,15 +1681,16 @@
      Runtime state lives on the entry: `snaps` (newest first), `historyDone`,
      and `shown`, the date last rendered (null for the default session). */
   const TABS = [
+    // A new export, so a code-only deploy has no file until the daily run.
+    { id: 'thememap', label: 'Theme map', currentUrl: THEME_MAP_URL, historyUrl: THEME_MAP_HISTORY_URL,
+      list: 'thememap-list', bars: ['thememap-tt-dates'], render: renderThemeMap,
+      onLoading: themeMapLoading, missing: 'Theme map data arrives with the next daily run.' },
     { id: 'themes', label: 'Theme', currentUrl: THEME_DATA_URL, historyUrl: THEME_HISTORY_URL,
       list: 'themes-container', zone: 'themes', bars: ['time-travel-dates', 'themeviz-tt-dates'],
       render: renderThemes },
     { id: 'momentum', label: 'Momentum', currentUrl: MOMENTUM_DATA_URL, historyUrl: MOMENTUM_HISTORY_URL,
       list: 'momentum-container', zone: 'momentum', bars: ['momentum-tt-dates', 'momentumviz-tt-dates'],
       render: renderMomentum },
-    { id: 'ema20', label: '20EMA', currentUrl: EMA20_DATA_URL, historyUrl: EMA20_HISTORY_URL,
-      list: 'ema20-container', zone: ['ema20short', 'ema20long'],
-      bars: ['ema20-tt-dates', 'ema20viz-tt-dates'], render: renderEma20 },
     { id: 'volume', label: 'Volume', currentUrl: VOLUME_DATA_URL, historyUrl: VOLUME_HISTORY_URL,
       list: 'volume-container', zone: 'volume', bars: ['volume-tt-dates', 'volumeviz-tt-dates'],
       render: renderVolume },
@@ -1689,8 +1765,8 @@
       .catch(err => {
         console.warn(`${cfg.label} data not available:`, err);
         cfg.historyDone = true;
-        const long = `${cfg.label} data not available.<br>Run the daily workflow to generate data.`;
-        const short = `${cfg.label} data not available.`;
+        const long = cfg.missing || `${cfg.label} data not available.<br>Run the daily workflow to generate data.`;
+        const short = cfg.missing || `${cfg.label} data not available.`;
         showTabMessage(cfg, 'no-data', cfg.cols ? short : long, cfg.list ? short : long);
       });
   }
@@ -1731,6 +1807,7 @@
     const snap = cfg.snaps.find(h => h.report_date === date);
     if (!snap && !cfg.historyDone) {
       cfg.shown = undefined;
+      if (cfg.onLoading) cfg.onLoading(date);
       showTabMessage(cfg, 'loading', `Loading ${escHtml(date)}…`);
       return;
     }
@@ -1859,7 +1936,7 @@
     onSelect(date);
   }
 
-  // ── ZONE MAP — the six Viz tabs ────────────────────────────────────
+  // ── ZONE MAP — the five Viz tabs ────────────────────────────────────
   // Each ticker sits at (close vs the daily EMA20, close vs the weekly
   // EMA20), both in daily ATR14. The server decides every zone and state
   // (export_dashboard_data.build_zone_map); this code only draws. It paints
@@ -1872,12 +1949,10 @@
     momentum: { containerId: 'momentumviz-zone', tabId: 'momentumviz', metric: 'rs' },
     volume: { containerId: 'volumeviz-zone', tabId: 'volumeviz', metric: 'vars' },
     etf: { containerId: 'etfviz-zone', tabId: 'etfviz', metric: 'vars' },
-    // 20EMA Viz draws one map per side; `key` names the snapshot block.
-    ema20short: { containerId: 'ema20viz-short-zone', tabId: 'ema20viz', metric: 'vars', key: 'zone_map_short' },
-    ema20long: { containerId: 'ema20viz-long-zone', tabId: 'ema20viz', metric: 'vars', key: 'zone_map_long' },
+    // A mode may name its snapshot block with `key` (default `zone_map`).
   };
 
-  /** Every zone map container on one tab: two on 20EMA Viz, one elsewhere. */
+  /** Every zone map container on one tab. */
   function zoneMapsOf(tabId) {
     return Object.values(ZONE_MODES).filter(m => m.tabId === tabId)
       .map(m => document.getElementById(m.containerId)).filter(Boolean);
@@ -2458,6 +2533,288 @@
   }
   // ── END ZONE MAP ───────────────────────────────────────────────────
 
+  // ── THEME MAP (the Themes tab) ─────────────────────────────────────
+  // Each theme sits at (21-session volatility, 5-session return), the shape
+  // of Marios's theme map; src/themes/theme_map.py builds the data. The list
+  // beside it toggles L1s ("Themes") and leaves ("Sub-themes"), filters by
+  // name and sorts by one of four keys; a row opens its stocks.
+  const THEME_MAP_SORTS = {
+    r5: { key: 'r5', ascending: false },
+    short: { key: 'short', ascending: false },
+    vars: { key: 'vars', ascending: false },
+    // A lower tightness ratio is a tighter range.
+    tightness: { key: 'tightness', ascending: true },
+  };
+  const THEME_MAP_LABELS = 10;
+  const TM_PAD = { l: 46, r: 18, t: 16, b: 34 };
+  // Dot area grows with the theme's stock count, on a fixed pixel scale.
+  // Measured on the external map the tab follows (session 2026-11-30): 4
+  // stocks drew at 1.8 px, 11-12 at 2.6-2.8 px, 22 at 3.4 px. The floor keeps
+  // a 3-stock theme clickable.
+  const TM_R_BASE = 0.6;
+  const TM_R_PER_ROOT = 0.6;
+  const TM_R_FLOOR = 2;
+  const themeMapState = {
+    snap: null, date: null, loading: false, level: 'l1s', query: '', sort: 'r5',
+    open: null, selected: null,
+  };
+
+  function renderThemeMap(snap, date) {
+    themeMapState.snap = snap || null;
+    themeMapState.date = date || null;
+    themeMapState.loading = false;
+    renderThemeMapList();
+    redrawThemeMapNow();
+  }
+
+  /** A picked session whose history has not landed: drop the shown snapshot,
+   *  so a search or sort cannot redraw the newest session under another date. */
+  function themeMapLoading(date) {
+    themeMapState.snap = null;
+    themeMapState.date = date;
+    themeMapState.loading = true;
+    redrawThemeMapNow();
+  }
+
+  function themeMapStock(snap, ticker) {
+    const row = snap.stocks.rows[ticker];
+    if (!row) return null;
+    const out = { ticker };
+    snap.stocks.fields.forEach((field, i) => { out[field] = row[i]; });
+    return out;
+  }
+
+  function themeMapLabel(theme) {
+    return theme.l1 && theme.name.startsWith(theme.l1 + ' / ')
+      ? theme.name.slice(theme.l1.length + 3) : theme.name;
+  }
+
+  /** The listed themes: the active level, filtered by the search, sorted. */
+  function themeMapRows() {
+    const snap = themeMapState.snap;
+    if (!snap) return [];
+    const sort = THEME_MAP_SORTS[themeMapState.sort];
+    const q = themeMapState.query.trim().toLowerCase();
+    const rows = (snap[themeMapState.level] || []).filter(t => !q || t.name.toLowerCase().includes(q));
+    return rows.slice().sort((a, b) => {
+      const av = a[sort.key];
+      const bv = b[sort.key];
+      // A missing value (no short interest on a back-dated session) sorts
+      // last whatever the direction.
+      if (av == null || bv == null) return (av == null) - (bv == null) || a.name.localeCompare(b.name);
+      return (sort.ascending ? av - bv : bv - av) || a.name.localeCompare(b.name);
+    });
+  }
+
+  function themeMapSortValue(theme) {
+    switch (themeMapState.sort) {
+      case 'short': return theme.short == null ? '—' : `${theme.short.toFixed(1)}% · ${theme.n_short}/${theme.n}`;
+      case 'vars': return theme.vars == null ? '—' : `VARS ${theme.vars.toFixed(2)}`;
+      case 'tightness': return theme.tightness == null ? '—' : `tight ${theme.tightness.toFixed(2)}`;
+      default: return '';
+    }
+  }
+
+  function themeMapMembers(theme) {
+    const snap = themeMapState.snap;
+    const rows = theme.members.map(t => themeMapStock(snap, t)).filter(Boolean).map(s => `
+      <tr>
+        <td><span class="tm-tkr${s.tight ? ' tight-range' : ''}">${escHtml(s.ticker)}</span></td>
+        <td class="${pctClass(s.r5 * 100)}">${fmtPct(s.r5 * 100)}</td>
+        <td>${s.vol21 == null ? '—' : Math.round(s.vol21 * 100) + '%'}</td>
+        <td>${s.vars == null ? '—' : s.vars.toFixed(2)}</td>
+        <td>${s.short == null ? '—' : s.short.toFixed(1)}</td>
+        <td>${s.tightness == null ? '—' : s.tightness.toFixed(2)}</td>
+      </tr>`).join('');
+    return `<table class="tm-members">
+      <thead><tr><th>Ticker</th><th>5D</th><th>Vol</th><th>VARS</th><th>Short%</th><th>Tight</th></tr></thead>
+      <tbody>${rows}</tbody></table>`;
+  }
+
+  function renderThemeMapList() {
+    const list = document.getElementById('thememap-list');
+    if (!list) return;
+    const snap = themeMapState.snap;
+    if (!snap) {
+      const date = themeMapState.date;
+      list.innerHTML = themeMapState.loading
+        ? `<div class="loading">Loading ${escHtml(date)}…</div>`
+        : `<div class="no-data">${date ? `No theme map for ${escHtml(date)}.` : 'No theme map for this date.'}</div>`;
+      return;
+    }
+    const rows = themeMapRows();
+    if (!rows.length) {
+      list.innerHTML = `<div class="no-data">No theme matches “${escHtml(themeMapState.query.trim())}”.</div>`;
+      return;
+    }
+    list.innerHTML = rows.map(theme => {
+      const open = themeMapState.open === theme.name;
+      const sel = themeMapState.selected === theme.name;
+      const sub = theme.l1 ? `<span class="tm-sub">${escHtml(theme.l1)}</span>` : '';
+      return `<div class="tm-row${open ? ' open' : ''}${sel ? ' selected' : ''}" data-name="${escAttr(theme.name)}">
+        <div class="tm-row-hdr">
+          <span class="tm-caret" aria-hidden="true">${open ? '▾' : '▸'}</span>
+          <span class="tm-name">${escHtml(themeMapLabel(theme))}${sub}</span>
+          <span class="tm-n">${plural(theme.n, 'stock')}</span>
+          <span class="tm-extra">${escHtml(themeMapSortValue(theme))}</span>
+          <span class="tm-r5 ${pctClass(theme.r5 * 100)}">${fmtPct(theme.r5 * 100)}</span>
+        </div>
+        ${open ? themeMapMembers(theme) : ''}
+      </div>`;
+    }).join('');
+    applyTickerFilters();
+  }
+
+  function themeMapNiceStep(span, target) {
+    const raw = span / target;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const unit = [1, 2, 5, 10].find(u => u * mag >= raw) || 10;
+    return unit * mag;
+  }
+
+  function drawThemeMap() {
+    const box = document.getElementById('thememap-map');
+    const svg = document.getElementById('thememap-svg');
+    if (!box || !svg) return;
+    const w = box.clientWidth;
+    const h = box.clientHeight;
+    if (!w || !h) return;   // hidden tab: the tab-switch hook redraws
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const snap = themeMapState.snap;
+    const themes = snap ? (snap[themeMapState.level] || []) : [];
+    if (!themes.length) {
+      const msg = snap ? 'No theme qualifies on this session.'
+        : themeMapState.loading ? `Loading ${themeMapState.date}…`
+          : (themeMapState.date ? `No theme map for ${themeMapState.date}.` : 'No theme map yet.');
+      svg.innerHTML = `<text class="tm-axis" x="${w / 2}" y="${h / 2}" text-anchor="middle">${escHtml(msg)}</text>`;
+      return;
+    }
+    const bench = snap.benchmark || {};
+    const xsAll = themes.map(t => t.vol21).concat(bench.vol21 ?? []).filter(v => v != null);
+    const ysAll = themes.map(t => t.r5).concat(bench.r5 ?? []).filter(v => v != null);
+    const xMax = Math.max(...xsAll) * 1.06 || 1;
+    let yMin = Math.min(0, ...ysAll);
+    let yMax = Math.max(0, ...ysAll);
+    const yPad = (yMax - yMin) * 0.08 || 0.01;
+    yMin -= yPad; yMax += yPad;
+    const X = v => TM_PAD.l + (v / xMax) * (w - TM_PAD.l - TM_PAD.r);
+    const Y = v => TM_PAD.t + (yMax - v) / (yMax - yMin) * (h - TM_PAD.t - TM_PAD.b);
+
+    let out = '';
+    const xStep = themeMapNiceStep(xMax, 6);
+    for (let v = 0; v <= xMax + 1e-9; v += xStep) {
+      out += `<line class="tm-grid" x1="${X(v)}" y1="${TM_PAD.t}" x2="${X(v)}" y2="${h - TM_PAD.b}"/>`;
+      out += `<text class="tm-axis" x="${X(v)}" y="${h - TM_PAD.b + 14}" text-anchor="middle">${Math.round(v * 100)}%</text>`;
+    }
+    const yStep = themeMapNiceStep(yMax - yMin, 6);
+    for (let v = Math.ceil(yMin / yStep) * yStep; v <= yMax + 1e-9; v += yStep) {
+      out += `<line class="tm-grid${Math.abs(v) < 1e-9 ? ' tm-zero' : ''}" x1="${TM_PAD.l}" y1="${Y(v)}" x2="${w - TM_PAD.r}" y2="${Y(v)}"/>`;
+      out += `<text class="tm-axis" x="${TM_PAD.l - 6}" y="${Y(v) + 3}" text-anchor="end">${v > 0 ? '+' : ''}${Math.round(v * 100)}%</text>`;
+    }
+    out += `<text class="tm-axis" x="${w - TM_PAD.r}" y="${h - 6}" text-anchor="end">21-session volatility →</text>`;
+    out += `<text class="tm-axis" x="${TM_PAD.l + 4}" y="${TM_PAD.t + 10}">↑ 5-session return</text>`;
+
+    if (bench.vol21 != null && bench.r5 != null) {
+      const bx = X(bench.vol21);
+      const by = Y(bench.r5);
+      out += `<line class="tm-bench-line" x1="${bx}" y1="${TM_PAD.t}" x2="${bx}" y2="${h - TM_PAD.b}"/>`;
+      out += `<line class="tm-bench-line" x1="${TM_PAD.l}" y1="${by}" x2="${w - TM_PAD.r}" y2="${by}"/>`;
+      out += `<path class="tm-bench" d="M${bx} ${by - 6}L${bx + 6} ${by}L${bx} ${by + 6}L${bx - 6} ${by}Z"><title>${escHtml(bench.label || bench.ticker)}: 5D ${fmtPct(bench.r5 * 100)}, vol ${Math.round(bench.vol21 * 100)}%</title></path>`;
+      out += `<text class="tm-bench-label" x="${bx + 9}" y="${by + 4}">${escHtml(bench.label || bench.ticker)}</text>`;
+    }
+
+    const q = themeMapState.query.trim().toLowerCase();
+    const radius = t => Math.max(TM_R_FLOOR, TM_R_BASE + TM_R_PER_ROOT * Math.sqrt(t.n));
+    const labelled = new Set(themes.filter(t => t.r5 != null && (!q || t.name.toLowerCase().includes(q)))
+      .sort((a, b) => b.r5 - a.r5).slice(0, THEME_MAP_LABELS).map(t => t.name));
+    if (themeMapState.selected) labelled.add(themeMapState.selected);
+    // Big bubbles first, so a small theme on top of a large one stays clickable.
+    themes.slice().sort((a, b) => b.n - a.n).forEach(t => {
+      if (t.vol21 == null || t.r5 == null) return;
+      const cx = X(t.vol21);
+      const cy = Y(t.r5);
+      const r = radius(t);
+      const miss = q && !t.name.toLowerCase().includes(q);
+      const cls = ['tm-dot', pctClass(t.r5 * 100)];
+      if (themeMapState.selected === t.name) cls.push('sel');
+      if (miss) cls.push('dim');
+      out += `<circle class="${cls.join(' ')}" data-name="${escAttr(t.name)}" cx="${cx}" cy="${cy}" r="${r}">`
+        + `<title>${escHtml(t.name)} · ${plural(t.n, 'stock')} · 5D ${fmtPct(t.r5 * 100)} · vol ${Math.round(t.vol21 * 100)}%</title></circle>`;
+    });
+    themes.forEach(t => {
+      if (!labelled.has(t.name) || t.vol21 == null || t.r5 == null) return;
+      const r = radius(t);
+      // On the right fifth of the map a label would run off the edge, so it
+      // sits to the left of its dot there.
+      const left = X(t.vol21) > w * 0.8;
+      const lx = left ? X(t.vol21) - r - 3 : X(t.vol21) + r + 3;
+      out += `<text class="tm-label" x="${lx}" y="${Y(t.r5) + 3}"${left ? ' text-anchor="end"' : ''}>${escHtml(themeMapLabel(t))}</text>`;
+    });
+    svg.innerHTML = out;
+  }
+
+  let tmRedrawTimer = 0;
+  function redrawThemeMapNow() {
+    clearTimeout(tmRedrawTimer);
+    drawThemeMap();
+  }
+  function redrawThemeMapSoon() {
+    clearTimeout(tmRedrawTimer);
+    tmRedrawTimer = setTimeout(drawThemeMap, 60);
+  }
+
+  function selectThemeMapRow(name, scroll) {
+    themeMapState.selected = name;
+    themeMapState.open = name;
+    renderThemeMapList();
+    redrawThemeMapNow();
+    if (scroll) {
+      const row = document.querySelector(`#thememap-list .tm-row[data-name="${CSS.escape(name)}"]`);
+      if (row) row.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+  }
+
+  function initThemeMap() {
+    const list = document.getElementById('thememap-list');
+    const svg = document.getElementById('thememap-svg');
+    const search = document.getElementById('thememap-search');
+    const sort = document.getElementById('thememap-sort');
+    const level = document.getElementById('thememap-level');
+    if (!list || !svg) return;
+    list.addEventListener('click', (e) => {
+      const hdr = e.target.closest('.tm-row-hdr');
+      if (!hdr) return;
+      const name = hdr.closest('.tm-row').dataset.name;
+      themeMapState.open = themeMapState.open === name ? null : name;
+      themeMapState.selected = name;
+      renderThemeMapList();
+      redrawThemeMapNow();
+    });
+    svg.addEventListener('click', (e) => {
+      const dot = e.target.closest('.tm-dot');
+      if (dot) selectThemeMapRow(dot.dataset.name, true);
+    });
+    if (search) search.addEventListener('input', () => {
+      themeMapState.query = search.value;
+      renderThemeMapList();
+      redrawThemeMapNow();
+    });
+    if (sort) sort.addEventListener('change', () => {
+      themeMapState.sort = sort.value;
+      renderThemeMapList();
+    });
+    if (level) level.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tm-level-btn');
+      if (!btn || btn.dataset.level === themeMapState.level) return;
+      level.querySelectorAll('.tm-level-btn').forEach(b => b.classList.toggle('active', b === btn));
+      themeMapState.level = btn.dataset.level;
+      themeMapState.selected = null;
+      renderThemeMapList();
+      redrawThemeMapNow();
+    });
+    window.addEventListener('resize', redrawThemeMapSoon);
+  }
+
   // ── THEMES TAB (L1 Radar) ─────────────────────────
   // Screener-independent lens: every tagged liquid ticker scores, leaves roll
   // up into their taxonomy L1, and co-firing L1s carry a boost. Layout
@@ -2618,8 +2975,9 @@
           return `<span class="${cls.join(' ')}"${filterAttrs(t)} data-sym="${escAttr(t.ticker)}" data-nm="${escAttr(grp.name + ' · ' + t.ticker)}" title="${escAttr(tip)}">${escHtml(t.ticker)}</span>`;
         }).join('');
         html += `
-            <div class="radar-leaf">
+            <div class="radar-leaf${radarOpenLeaves.has(leaf.name) ? ' open' : ''}" data-leaf="${escAttr(leaf.name)}">
               <div class="radar-leaf-hdr">
+                <span class="radar-caret" aria-hidden="true">${radarOpenLeaves.has(leaf.name) ? '▾' : '▸'}</span>
                 <span class="radar-rank">#${leaf.global_rank}</span>
                 <span class="radar-leaf-name">${escHtml(label)}</span>
                 <span class="radar-n">N=${leaf.n}</span>
@@ -2664,6 +3022,55 @@
     applyTickerFilters();
     observeRadarClamps(container);
     syncRadarClamps(container);
+    syncExpandButton(container);
+  }
+
+  // ── RADAR LEAF FOLDING ────────────────────────────────
+  // Leaves load collapsed so the ranking reads at a glance; a click on a
+  // leaf's header opens its chips. The open set is kept by leaf name, so a
+  // session change or a re-sort keeps what the reader opened.
+  const radarOpenLeaves = new Set();
+
+  function setRadarLeaf(leafEl, open) {
+    leafEl.classList.toggle('open', open);
+    const caret = leafEl.querySelector('.radar-caret');
+    if (caret) caret.textContent = open ? '▾' : '▸';
+    if (open) radarOpenLeaves.add(leafEl.dataset.leaf);
+    else radarOpenLeaves.delete(leafEl.dataset.leaf);
+  }
+
+  function setAllRadarLeaves(container, open) {
+    container.querySelectorAll('.radar-leaf').forEach(el => setRadarLeaf(el, open));
+    // A collapsed leaf has no box, so its "+N more" count is measured only
+    // once it opens.
+    syncRadarClamps(container);
+    syncExpandButton(container);
+  }
+
+  function syncExpandButton(container) {
+    const btn = document.getElementById('themes-expand-btn');
+    if (!btn) return;
+    const leaves = container.querySelectorAll('.radar-leaf');
+    const allOpen = leaves.length > 0 && Array.prototype.every.call(leaves, el => el.classList.contains('open'));
+    btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    btn.setAttribute('aria-pressed', String(allOpen));
+  }
+
+  function initRadarLeafFolding() {
+    const container = document.getElementById('themes-container');
+    const btn = document.getElementById('themes-expand-btn');
+    if (!container) return;
+    container.addEventListener('click', (e) => {
+      const hdr = e.target.closest('.radar-leaf-hdr');
+      if (!hdr) return;
+      const leafEl = hdr.closest('.radar-leaf');
+      setRadarLeaf(leafEl, !leafEl.classList.contains('open'));
+      syncRadarClamps(container);
+      syncExpandButton(container);
+    });
+    if (btn) btn.addEventListener('click', () => {
+      setAllRadarLeaves(container, btn.getAttribute('aria-pressed') !== 'true');
+    });
   }
 
   // ── RADAR CHIP CLAMPING ───────────────────────────────
@@ -2795,16 +3202,6 @@
     // Trending tab: rank by 1-week return across the whole side.
     rank: { th: '#', td: t => cell(null, t.rank ?? '—') },
     perf1w: { th: '1W%', td: t => cell(pctClass(t.perf_1w), fmtPct(t.perf_1w)) },
-    // 20EMA tab.
-    lead: { th: 'Lead', title: 'Sessions in the top 10% of 3-month returns over the 6 months before it lost EMA20',
-      td: t => cell(null, t.lead ?? '—') },
-    gap: { th: 'Hi-EMA20', title: "Today's high minus EMA20, in ATR",
-      td: t => cell(null, (typeof t.gap === 'number') ? t.gap.toFixed(2) : '—') },
-    themeSize: { th: 'Theme', title: 'Companies in its L2 theme with a long setup no older than 20 sessions',
-      td: t => cell(null, t.theme_size ?? '—') },
-    rs20: { th: 'RS20', title: 'Percentile of the 20-session return', td: t => cell(null, t.rs20 ?? '—') },
-    offHigh: { th: 'OffHi%', title: 'Below the 6-month high', td: t => cell('dn', fmt1(t.off_high)) },
-    days: { th: 'Days', title: 'Sessions since the close crossed EMA20', td: t => cell(null, t.days ?? '—') },
     // Parabolic tab: distance from the 50-day SMA in ATR units.
     atrMul: {
       th: 'ATRMul',
@@ -2995,7 +3392,7 @@
     { key: 'up', title: 'Up Trending', empty: 'No up-trending stocks for this date.' },
   ];
 
-  /** The Trending and 20EMA tabs: one titled block per side, each holding
+  /** The Trending tab: one titled block per side, each holding
    *  L1 sections of leaf tables. `spec(side)` is renderSections' spec. */
   function renderSidedSections(prefix, sides, data, date, noun, spec) {
     const container = document.getElementById(`${prefix}-container`);
@@ -3031,36 +3428,6 @@
       leafHeaders: 'multi',
       columns: [COLUMNS.rank, COLUMNS.perf1w, COLUMNS.streak, COLUMNS.vars, COLUMNS.rs,
         COLUMNS.float, COLUMNS.short],
-    }));
-  }
-
-  /**
-   * Render the 20EMA tab: a Short and a Long block (src/screening/ema20_setups.py).
-   * Every name is listed the session before it can trigger. Shorts are former
-   * leaders that lost EMA20 and came back up to it, ranked by how long they
-   * led; longs pulled back to EMA10 in a theme where several names set up at
-   * once, ranked by that count.
-   */
-  const EMA20_SIDES = [
-    { key: 'short', title: 'Short', empty: 'No short setups for this date.',
-      columns: [COLUMNS.rank, COLUMNS.lead, COLUMNS.offHigh, COLUMNS.gap, COLUMNS.days,
-        COLUMNS.price, COLUMNS.float, COLUMNS.short] },
-    { key: 'long', title: 'Long', empty: 'No long setups for this date.',
-      columns: [COLUMNS.rank, COLUMNS.themeSize, COLUMNS.rs20, COLUMNS.offHigh, COLUMNS.days,
-        COLUMNS.price, COLUMNS.float, COLUMNS.short] },
-  ];
-
-  function renderEma20(data, date) {
-    renderSidedSections('ema20', EMA20_SIDES, data, date, '20EMA', side => ({
-      section: grp => ({
-        name: grp.name,
-        hot: false,
-        meta: `best #${grp.best_rank} · ${plural(grp.n, 'ticker')}`,
-        leaves: grp.leaves,
-      }),
-      leafMeta: leaf => `best #${leaf.tickers[0].rank}`,
-      leafHeaders: 'multi',
-      columns: side.columns,
     }));
   }
 

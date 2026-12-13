@@ -104,31 +104,6 @@ trending_screener:
   min_vol_sma50: 800000         # 50-day avg share volume
   min_streak: 6                 # sessions in a row, each low above (or high below) the one before
 
-# 20EMA tab (src/screening/ema20_setups.py, workflow step 5b). A setup starts
-# when a close crosses EMA20 and lives while EMA10 stays crossed the same way.
-# Lengths are in sessions, distances in ATR14, fractions as decimals. Chosen on
-# one year of data (2025-10 to 2026-10); see the module docstring.
-ema20_tab:
-  min_avg_dollar_vol: 100000000 # liquid: 20-day avg dollar volume, OR
-  min_avg_volume: 2000000       # 20-day avg share volume
-  min_adr_pct: 0.04             # 20-day ADR%
-  min_price: 5.0
-  prior_sessions: 10            # the cross needs prior_min of these closes on the other side
-  prior_min: 6
-  overshoot_atr: 0.5            # a close this far back through EMA20 ends the setup
-  pre_cross_sessions: 15        # ends a setup whose EMAs have not crossed by then
-  pullback_atr: 0.25            # long: low within this of EMA10
-  short_zone_atr: 0.25          # short: high within this of EMA20
-  short_min_drawdown: 0.25      # short: at least this far below the lead_window high
-  short_min_lead_sessions: 40   # short: sessions in the top decile before the cross
-  lead_window: 126              # sessions: the leadership count and the high
-  lead_return_sessions: 63      # leadership reads this return
-  lead_pct: 0.9                 # top decile
-  long_max_drawdown: 0.15       # long: within this of the lead_window high
-  long_min_rs20: 0.7            # long: 20-session return percentile
-  long_fresh_sessions: 20       # long: theme members count while their setup is this young
-  long_min_theme_names: 3       # long: companies of one L2 theme setting up
-
 # Zone map — the four Viz tabs (Theme, VARS, Momentum, Volume). Each ticker is
 # plotted by (close - daily EMA20) / ATR14 across and (close - weekly EMA20) /
 # ATR14 up. The server assigns every zone and state; docs/app.js ZONE_RULES
@@ -267,11 +242,20 @@ tight_range:
 # and sibling-confirmation boost (see src/themes/l1_score.py docstring
 # for the full R1-R6 formula). Scores ALL tagged tickers above the liquidity
 # floor, not just the day's screened union.
+theme_map:
+  # docs/data/theme_map.json and theme_map_history.json for the Themes tab
+  # (src/themes/theme_map.py). Floors are per session; no price floor.
+  min_dollar_vol: 5000000   # 20-session average dollar volume
+  min_members: 3            # liquid stocks a theme needs to be listed
+  move_window: 5            # up axis: 5-session return
+  vol_window: 21            # across axis: 21-session volatility, annualised
+  benchmark: "^GSPC"
+
 tag_health:
   # data/tag_health.json, read by the weekday tag audit (src/themes/tag_health.py).
   corr_window: 63               # sessions of market-removed daily returns
   min_returns: 40               # a member needs this many valid returns to be scored
-  liquid_dollar_vol: 2000000    # n_liquid floor (20-day dollar volume)
+  liquid_dollar_vol: 5000000    # n_liquid floor (20-day dollar volume), the theme map's floor
   coverage_dollar_vol: 10000000 # candidate and untagged-liquid floor
   # Calibrated 2026-12-10 (tools/calibrate_tag_health.py): p95 and p50 of the
   # rank correlation between a member and a random other leaf. They overlap the
@@ -282,7 +266,7 @@ tag_health:
   untagged_limit: 50
   move_window: 5                # sessions in the leaf move (r5_median)
   vol_window: 21                # sessions of volatility before the move window
-  max_leaf_members: 30          # audit [SIZE] cap (judgment, not measured)
+  max_leaf_members: 40          # audit [SIZE] cap (judgment, not measured)
   dead_sessions: 20             # audit [DEAD]: sessions since the last bar
 
 radar:

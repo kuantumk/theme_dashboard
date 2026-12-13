@@ -75,12 +75,13 @@ class RadarZoneMapTests(unittest.TestCase):
         self.assertEqual({t['ticker'] for t in top['tickers']},
                          {t['ticker'] for t in snap['zone_map']['tickers']})
 
-    def test_a_dual_tagged_member_is_one_dot_with_both_leaves(self):
+    def test_theme_viz_clusters_a_stock_under_its_first_path(self):
+        # The radar scores O1 in both leaves; the zone map's cluster lists
+        # read only its first path, like every other table tab.
         snap = self._snap(cap=None)
         o1 = [t for t in snap['zone_map']['tickers'] if t['ticker'] == 'O1']
         self.assertEqual(1, len(o1))
-        self.assertEqual({'AI / Data Center / Optics', 'Cybersecurity / Network'},
-                         set(o1[0]['leaves']))
+        self.assertEqual(['AI / Data Center / Optics'], o1[0]['leaves'])
 
     def test_every_history_entry_carries_the_map(self):
         out = self.root / 'out'

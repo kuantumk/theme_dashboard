@@ -34,39 +34,66 @@ themes:
     description: "Generative-AI capex cycle and AI-application revenue"
     children:
       Data Center:
-        children: ["Optics", "Memory", "Chips & Processors", "Power & Cooling",
-                   "Networking & Connectivity", "Cloud & Hyperscalers", "Components"]
+        children: ["Optics", "Memory", "Chips & Processors", "Edge AI Chips",
+                   "Power & Cooling", "Cooling & Thermal", "Power Semiconductors",
+                   "Networking & Connectivity", "Interconnect", "Cloud & Hyperscalers",
+                   "Neoclouds", "Data Center REITs & Developers", "Servers & Storage",
+                   "Components"]
       Software & Analytics: {}
+      Applications: {}
+      Customer Experience AI: {}
       Drug Discovery: {}
       Hardware:
-        children: ["AR Glasses", "Avatars"]
+        children: ["AR Glasses", "Avatars", "PCs & Devices"]
       Semiconductor Equipment: {}
       Robotics: {}
       Security: {}
 
   Semiconductors:
     description: "Chip cycle independent of the AI narrative"
-    children: ["Manufacturing & Equipment", "IP Licensing", "Display Drivers",
+    children: ["Manufacturing & Equipment", "Analog & Mixed-Signal", "IP Licensing", "Display Drivers",
                "Specialty Foundry", "Materials", "RF & Connectivity",
                "Memory (Non-AI)", "Power & Discrete"]
 
   Software & Internet:
-    children: ["SaaS & Vertical", "DevOps & Data", "E-commerce", "Streaming",
-               "Ads & Marketing Tech", "Social & Communication", "iGaming",
-               "Gaming", "EdTech", "PropTech", "Dating", "BPO & IT Services",
-               "Travel Tech", "Data & Analytics"]
+    children: ["Enterprise Platforms", "SaaS & Vertical", "Financial Software",
+               "Commerce & POS Software", "HR & Payroll Software",
+               "Design & Engineering Software", "Collaboration & Communications",
+               "DevOps & Data", "Data & Analytics", "Information Services",
+               "E-commerce", "Streaming", "Media & Entertainment",
+               "Ads & Marketing Tech", "Marketing Software", "Agencies & Digital Media",
+               "Social & Communication", "iGaming", "Gaming", "EdTech", "PropTech",
+               "Dating", "BPO & IT Services", "IT Distribution", "Travel Tech"]
 
   Cybersecurity:
     # "Generalist" is kept for legacy_aliases and market_history; holds no tickers.
-    children: ["Network", "Identity", "Endpoint", "Data Security",
-               "Surveillance & IoT", "Exposure Management",
-               "Managed Security Services", "Generalist"]
+    children: ["Network", "Edge Security & Zero Trust", "Identity", "Endpoint",
+               "Data Security", "Security Operations & SIEM", "Exposure Management",
+               "OT & Industrial Security", "Hardware Security",
+               "Managed Security Services", "Surveillance & IoT", "Public Safety Tech",
+               "Generalist"]
 
   Fintech & Crypto:
     children:
       Payments: {}
+      Cross-Border & Remittance: {}
+      B2B & Spend Management: {}
+      Bank & Lending Tech: {}
+      Neobanks & Digital Lending: {}
       Consumer Finance: {}
+      Credit Bureaus & Ratings: {}
+      Money-Center Banks: {}
+      Regional Banks: {}
+      International Banks: {}
       Wealth & Asset Management: {}
+      Brokerage & Trading Platforms: {}
+      Exchanges & Market Structure: {}
+      Alternative Asset Managers: {}
+      P&C Insurance: {}
+      Life & Retirement: {}
+      Insurance Brokers: {}
+      Insurtech: {}
+      Mortgage REITs: {}
       Insurance & Insurtech: {}
       Investment Banking: {}
       Mortgage Lending: {}
@@ -78,19 +105,32 @@ themes:
       Crypto:
         # "Generalist" is kept for legacy_aliases, market_history and
         # config/etf_themes.yaml (ETHU); holds no tickers.
-        children: ["Bitcoin Proxy", "Mining", "Infrastructure",
+        children: ["Bitcoin Proxy", "Mining", "Infrastructure", "Stablecoins",
                    "Exchanges & Brokers", "Digital Asset Treasury", "Generalist"]
 
   Biotech:
     description: "Drug discovery and therapeutics R&D"
     children:
+      Large-Cap Pharma: {}
+      Large-Cap Biotech: {}
       Oncology:
-        children: ["Immuno-Oncology", "Precision", "Antibodies", "RAS Inhibitors",
-                   "Oncolytic Viruses", "General"]
+        children: ["Immuno-Oncology", "Precision", "Antibodies", "Bispecifics", "ADCs",
+                   "Radiopharmaceuticals", "RAS Inhibitors", "Oncolytic Viruses", "General"]
       Rare Disease: {}
+      Neuromuscular: {}
+      Endocrinology: {}
       Immunology: {}
+      B-Cell & Autoantibody: {}
+      IBD: {}
       Neuroscience: {}
+      Alzheimer's: {}
+      Neurodegeneration: {}
+      Psychiatry: {}
+      Sleep Disorders: {}
+      Epilepsy: {}
       Metabolic & Obesity: {}
+      MASH: {}
+      Cell Therapy: {}
       Cell & Gene Therapy: {}
       Gene Editing: {}
       RNAi & Antisense: {}
@@ -113,14 +153,16 @@ themes:
 
   Healthcare:
     description: "Services, payers, providers — NOT drug R&D"
-    children: ["Managed Care", "Diagnostics & Labs", "CRO & Clinical Services",
+    children: ["Managed Care", "Diagnostics & Labs", "Life Science Tools",
+               "Cancer & Genetic Testing", "Telehealth & Digital Health",
+               "Drug Distributors", "CRO & Clinical Services",
                "Hospitals & Facilities", "Home & Behavioral Health",
                "Pharmacy & E-commerce", "Staffing", "Data & Analytics",
                "Skilled Nursing", "Women's Health", "Animal Health", "Imaging",
                "Specialty Pharmaceuticals"]
 
   MedTech:
-    children: ["Surgical & Devices", "Cardiovascular", "Diagnostics",
+    children: ["Large-Cap MedTech", "Surgical & Devices", "Eye Care", "Cardiovascular", "Diagnostics",
                "Diabetes", "Aesthetics", "Spinal & Orthopedic", "Respiratory",
                "Oncology Devices", "Wearables", "Dermatology Devices",
                "Surgical Robotics"]
@@ -139,7 +181,11 @@ themes:
   Oil & Gas:
     description: "Fossil fuel value chain"
     children:
+      Integrated Majors: {}
       E&P: {}
+      Natural Gas Producers: {}
+      International & Offshore E&P: {}
+      Mineral & Royalty: {}
       Oilfield Services:
         children: ["Pressure Pumping", "Drilling", "Proppants", "Completion Fluids"]
       Refining: {}
@@ -154,12 +200,14 @@ themes:
 
   Power & Utilities:
     description: "Generation, transmission, grid — fuel-agnostic"
-    children: ["Power Generation", "Transmission & Grid", "Renewable Utilities",
-               "Diversified Utilities"]
+    children: ["Power Generation", "Independent Power Producers",
+               "Regulated Electric Utilities", "Transmission & Grid",
+               "Renewable Utilities", "Diversified Utilities"]
 
   Metals & Mining:
     children:
       Gold: {}
+      Gold Juniors & Developers: {}
       Silver: {}
       Copper: {}
       Lithium:
@@ -179,7 +227,9 @@ themes:
   Defense & Aerospace:
     children:
       Defense Primes: {}
+      Government Services: {}
       Defense Components: {}
+      Aerospace Metals & Materials: {}
       Electronic Warfare: {}
       Ammunition: {}
       Drones: {}
@@ -206,6 +256,10 @@ themes:
         children: ["Athletic", "Specialty", "Premium & Luxury", "Children's"]
       Cosmetics & Personal Care: {}
       Food & Beverage: {}
+      Beverages: {}
+      Alcohol & Tobacco: {}
+      Food Distribution: {}
+      Fitness: {}
       Health & Wellness: {}
       Home Goods & Furnishings: {}
       Outdoor & Recreation: {}
@@ -216,7 +270,8 @@ themes:
 
   Retail (Multi-Category):
     description: "Department stores, big-box, multi-category retailers"
-    children: ["Off-Price", "Big-Box", "Discount Grocery", "Specialty Apparel",
+    children: ["Off-Price", "Big-Box", "Mass Merchants & Clubs", "Department Stores",
+               "Discount Grocery", "Specialty Apparel",
                "Sporting Goods", "Home Goods", "Children's Apparel",
                "Footwear Retail", "Discount Specialty",
                "E-commerce Marketplace", "Auto Marketplace",
@@ -224,16 +279,20 @@ themes:
                "Southeast Asia"]
 
   Real Estate:
-    children: ["Diversified REIT", "Residential REIT", "Office & Commercial REIT",
-               "Tech-Enabled Brokerage", "iBuying & PropTech",
-               "Home Services Marketplace"]
+    children: ["Diversified REIT", "Residential REIT", "Homebuilders",
+               "Office & Commercial REIT", "Healthcare REIT", "Net Lease REIT",
+               "Retail REIT", "Industrial & Logistics REIT", "Self-Storage REIT",
+               "Hotel REIT", "Real Estate Services", "Tech-Enabled Brokerage",
+               "iBuying & PropTech", "Home Services Marketplace"]
 
   Corrections & Detention:
     description: "Private-prison and ICE immigration-detention capacity (government-contract driven)"
     children: ["Private Prisons"]
 
   Industrials:
-    children: ["Heavy Machinery & Components", "Building Materials",
+    children: ["Heavy Machinery & Components", "Ag & Construction Machinery",
+               "Trucks, Engines & Rail", "Equipment Rental", "Water Technology",
+               "Waste Management", "Building Materials",
                "Engineering & Construction", "Additive Manufacturing",
                "Testing & Certification", "Workplace Services & Uniforms",
                "Modular Space", "Distribution Technology",
@@ -241,8 +300,9 @@ themes:
                "Packaging & Containers"]
 
   Logistics:
-    children: ["Maritime Shipping", "Freight Brokerage & Trucking",
-               "Container Leasing", "Air Cargo", "Rail", "Supply Chain Tech"]
+    children: ["Maritime Shipping", "Tankers", "Freight Brokerage & Trucking",
+               "LTL Carriers", "Parcel & Express", "Container Leasing", "Air Cargo",
+               "Rail", "Supply Chain Tech"]
 
   Travel & Leisure:
     children:
@@ -256,15 +316,17 @@ themes:
       Car Rental: {}
       Live Events: {}
       Hotels: {}
+      Casinos: {}
 
   Telecom:
-    children: ["5G Infrastructure", "Fiber", "Satellite Services",
+    children: ["5G Infrastructure", "Towers", "Fiber", "Satellite Services",
                "Wireless Carriers", "Argentina", "Latin America",
                "High-Speed Video & Data", "RF Filters"]
 
   Quantum Computing:
-    children: ["Processing Hardware", "Software & Cloud",
-               "Post-Quantum Cryptography"]
+    children: ["Processing Hardware", "Components & Materials",
+               "Software & Algorithms", "Quantum-as-a-Service",
+               "Post-Quantum Cryptography", "Sensing & Networking"]
 
   Robotics:
     children: ["Industrial Automation", "Surgical Robotics", "Service Robots",
@@ -278,8 +340,8 @@ themes:
     children: ["Cultivation", "Multi-State Operators & Brands"]
 
   Specialty Chemicals:
-    children: ["Specialty Materials", "Chlor-Alkali", "Titanium Dioxide",
-               "Recycling & Sustainability"]
+    children: ["Specialty Materials", "Commodity Chemicals", "Paints & Coatings",
+               "Chlor-Alkali", "Titanium Dioxide", "Recycling & Sustainability"]
 
   Education:
     children: ["Higher Education", "EdTech & Online Learning"]

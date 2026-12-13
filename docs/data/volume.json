@@ -28,7 +28,7 @@
       "l3": null
     },
     {
-      "name": "Fintech & Crypto / Insurance & Insurtech",
+      "name": "Fintech & Crypto / Insurtech",
       "avg_vars": 14.16,
       "tickers": [
         {
@@ -50,11 +50,11 @@
         }
       ],
       "l1": "Fintech & Crypto",
-      "l2": "Insurance & Insurtech",
+      "l2": "Insurtech",
       "l3": null
     },
     {
-      "name": "Software & Internet / BPO & IT Services",
+      "name": "Software & Internet / IT Distribution",
       "avg_vars": 13.22,
       "tickers": [
         {
@@ -76,7 +76,7 @@
         }
       ],
       "l1": "Software & Internet",
-      "l2": "BPO & IT Services",
+      "l2": "IT Distribution",
       "l3": null
     },
     {
@@ -147,6 +147,33 @@
       ],
       "l1": "Software & Internet",
       "l2": "SaaS & Vertical",
+      "l3": null
+    },
+    {
+      "name": "Fintech & Crypto / Neobanks & Digital Lending",
+      "avg_vars": 12.88,
+      "tickers": [
+        {
+          "ticker": "CHYM",
+          "scan": "volspike",
+          "days_since_hv": 24,
+          "vars": 12.88,
+          "vars_20ema": 11.92,
+          "rs": 80.8,
+          "price": 33.84,
+          "dollar_vol": 322095068,
+          "adr_pct": 0.0411,
+          "float": "183.4",
+          "eps": "175",
+          "sales": "24",
+          "inst": "+12.5",
+          "short": 11.0,
+          "highlight": "ma_up",
+          "ticker_color": "green"
+        }
+      ],
+      "l1": "Fintech & Crypto",
+      "l2": "Neobanks & Digital Lending",
       "l3": null
     },
     {
@@ -243,50 +270,6 @@
       ],
       "l1": "Healthcare",
       "l2": "Home & Behavioral Health",
-      "l3": null
-    },
-    {
-      "name": "Fintech & Crypto / Payments",
-      "avg_vars": 9.89,
-      "tickers": [
-        {
-          "ticker": "CHYM",
-          "scan": "volspike",
-          "days_since_hv": 24,
-          "vars": 12.88,
-          "vars_20ema": 11.92,
-          "rs": 80.8,
-          "price": 33.84,
-          "dollar_vol": 322095068,
-          "adr_pct": 0.0411,
-          "float": "183.4",
-          "eps": "175",
-          "sales": "24",
-          "inst": "+12.5",
-          "short": 11.0,
-          "highlight": "ma_up",
-          "ticker_color": "green"
-        },
-        {
-          "ticker": "RKT",
-          "scan": "volspike",
-          "days_since_hv": 8,
-          "vars": 6.91,
-          "vars_20ema": 2.79,
-          "rs": 100.0,
-          "price": 15.54,
-          "dollar_vol": 765881617,
-          "adr_pct": 0.044,
-          "float": "1880.0",
-          "eps": "524",
-          "sales": "34",
-          "inst": "+16.2",
-          "short": 8.9,
-          "highlight": "tight"
-        }
-      ],
-      "l1": "Fintech & Crypto",
-      "l2": "Payments",
       "l3": null
     },
     {
@@ -403,7 +386,7 @@
       "l3": null
     },
     {
-      "name": "Biotech / Oncology / Antibodies",
+      "name": "Biotech / Oncology / Bispecifics",
       "avg_vars": 8.3,
       "tickers": [
         {
@@ -443,7 +426,7 @@
       ],
       "l1": "Biotech",
       "l2": "Oncology",
-      "l3": "Antibodies"
+      "l3": "Bispecifics"
     },
     {
       "name": "Fintech & Crypto / Wealth & Asset Management",
@@ -542,33 +525,33 @@
       "l3": null
     },
     {
-      "name": "AI / Data Center / Cloud & Hyperscalers",
-      "avg_vars": 5.7,
+      "name": "Fintech & Crypto / Mortgage Lending",
+      "avg_vars": 6.91,
       "tickers": [
         {
-          "ticker": "NET",
+          "ticker": "RKT",
           "scan": "volspike",
-          "days_since_hv": 0,
-          "vars": 5.7,
-          "vars_20ema": 5.32,
-          "rs": 65.4,
-          "price": 309.43,
-          "dollar_vol": 1733815879,
-          "adr_pct": 0.0704,
-          "float": "319.6",
-          "eps": "-2478",
-          "sales": "39",
-          "inst": "-0.2",
-          "short": 2.8,
-          "highlight": "ma_up"
+          "days_since_hv": 8,
+          "vars": 6.91,
+          "vars_20ema": 2.79,
+          "rs": 100.0,
+          "price": 15.54,
+          "dollar_vol": 765881617,
+          "adr_pct": 0.044,
+          "float": "1880.0",
+          "eps": "524",
+          "sales": "34",
+          "inst": "+16.2",
+          "short": 8.9,
+          "highlight": "tight"
         }
       ],
-      "l1": "AI",
-      "l2": "Data Center",
-      "l3": "Cloud & Hyperscalers"
+      "l1": "Fintech & Crypto",
+      "l2": "Mortgage Lending",
+      "l3": null
     },
     {
-      "name": "Cybersecurity / Network",
+      "name": "Cybersecurity / Edge Security & Zero Trust",
       "avg_vars": 5.7,
       "tickers": [
         {
@@ -590,7 +573,33 @@
         }
       ],
       "l1": "Cybersecurity",
-      "l2": "Network",
+      "l2": "Edge Security & Zero Trust",
+      "l3": null
+    },
+    {
+      "name": "AI / Software & Analytics",
+      "avg_vars": 5.58,
+      "tickers": [
+        {
+          "ticker": "ANT",
+          "scan": "volspike",
+          "days_since_hv": 22,
+          "vars": 5.58,
+          "vars_20ema": 3.75,
+          "rs": 0.0,
+          "price": 121.64,
+          "dollar_vol": 24041621894,
+          "adr_pct": 0.1103,
+          "float": null,
+          "eps": "-92",
+          "sales": "1127",
+          "inst": "+11.2",
+          "short": null,
+          "highlight": null
+        }
+      ],
+      "l1": "AI",
+      "l2": "Software & Analytics",
       "l3": null
     },
     {
@@ -704,8 +713,8 @@
           "dollar_vol": null,
           "adr_pct": null,
           "float": null,
-          "eps": null,
-          "sales": null,
+          "eps": "-78",
+          "sales": "-1",
           "inst": null,
           "short": null,
           "highlight": null
@@ -713,32 +722,6 @@
       ],
       "l1": "Industrials",
       "l2": "Packaging & Containers",
-      "l3": null
-    },
-    {
-      "name": "Retail (Multi-Category) / Specialty Apparel",
-      "avg_vars": 3.68,
-      "tickers": [
-        {
-          "ticker": "VSXY",
-          "scan": "volspike",
-          "days_since_hv": 8,
-          "vars": 3.68,
-          "vars_20ema": 4.96,
-          "rs": 11.5,
-          "price": 77.53,
-          "dollar_vol": 208453363,
-          "adr_pct": 0.0685,
-          "float": "71.5",
-          "eps": "86",
-          "sales": "11",
-          "inst": "+2.0",
-          "short": 12.7,
-          "highlight": "tight"
-        }
-      ],
-      "l1": "Retail (Multi-Category)",
-      "l2": "Specialty Apparel",
       "l3": null
     },
     {
@@ -795,7 +778,7 @@
       "l3": null
     },
     {
-      "name": "AI / Data Center / Chips & Processors",
+      "name": "AI / Data Center / Edge AI Chips",
       "avg_vars": 3.02,
       "tickers": [
         {
@@ -818,53 +801,10 @@
       ],
       "l1": "AI",
       "l2": "Data Center",
-      "l3": "Chips & Processors"
+      "l3": "Edge AI Chips"
     },
     {
-      "name": "AI / Software & Analytics",
-      "avg_vars": 2.79,
-      "tickers": [
-        {
-          "ticker": "ANT",
-          "scan": "volspike",
-          "days_since_hv": 22,
-          "vars": 5.58,
-          "vars_20ema": 3.75,
-          "rs": 0.0,
-          "price": 121.64,
-          "dollar_vol": 24041621894,
-          "adr_pct": 0.1103,
-          "float": null,
-          "eps": "-92",
-          "sales": "1127",
-          "inst": "+11.2",
-          "short": null,
-          "highlight": null
-        },
-        {
-          "ticker": "SFIX",
-          "scan": "both",
-          "days_since_hv": 0,
-          "vars": 0.01,
-          "vars_20ema": -5.16,
-          "rs": 100.0,
-          "price": 3.45,
-          "dollar_vol": 10031698,
-          "adr_pct": 0.0793,
-          "float": "103.5",
-          "eps": "33",
-          "sales": "-4",
-          "inst": "-2.3",
-          "short": 14.9,
-          "highlight": null
-        }
-      ],
-      "l1": "AI",
-      "l2": "Software & Analytics",
-      "l3": null
-    },
-    {
-      "name": "AI / Data Center / Power & Cooling",
+      "name": "AI / Data Center / Cooling & Thermal",
       "avg_vars": 1.43,
       "tickers": [
         {
@@ -887,33 +827,7 @@
       ],
       "l1": "AI",
       "l2": "Data Center",
-      "l3": "Power & Cooling"
-    },
-    {
-      "name": "Automotive (Legacy) / Aftermarket & MRO",
-      "avg_vars": 1.43,
-      "tickers": [
-        {
-          "ticker": "MOD",
-          "scan": "both",
-          "days_since_hv": 2,
-          "vars": 1.43,
-          "vars_20ema": -4.8,
-          "rs": 96.2,
-          "price": 253.0,
-          "dollar_vol": 994871428,
-          "adr_pct": 0.0647,
-          "float": "52.0",
-          "eps": "-33",
-          "sales": "35",
-          "inst": "-0.9",
-          "short": 6.4,
-          "highlight": "tight"
-        }
-      ],
-      "l1": "Automotive (Legacy)",
-      "l2": "Aftermarket & MRO",
-      "l3": null
+      "l3": "Cooling & Thermal"
     },
     {
       "name": "Quantum Computing / Post-Quantum Cryptography",
@@ -942,7 +856,7 @@
       "l3": null
     },
     {
-      "name": "Retail (Multi-Category) / Personal Styling",
+      "name": "Retail (Multi-Category) / Specialty Apparel",
       "avg_vars": 0.01,
       "tickers": [
         {
@@ -964,7 +878,7 @@
         }
       ],
       "l1": "Retail (Multi-Category)",
-      "l2": "Personal Styling",
+      "l2": "Specialty Apparel",
       "l3": null
     },
     {
@@ -1082,7 +996,7 @@
         "highlight": "ma_up",
         "ticker_color": "green",
         "leaves": [
-          "Fintech & Crypto / Payments"
+          "Fintech & Crypto / Neobanks & Digital Lending"
         ]
       },
       {
@@ -1167,7 +1081,7 @@
         "highlight": "tight",
         "ticker_color": null,
         "leaves": [
-          "AI / Data Center / Chips & Processors"
+          "AI / Data Center / Edge AI Chips"
         ]
       },
       {
@@ -1184,8 +1098,7 @@
         "highlight": "tight",
         "ticker_color": null,
         "leaves": [
-          "AI / Data Center / Power & Cooling",
-          "Automotive (Legacy) / Aftermarket & MRO"
+          "AI / Data Center / Cooling & Thermal"
         ]
       },
       {
@@ -1202,8 +1115,7 @@
         "highlight": "ma_up",
         "ticker_color": null,
         "leaves": [
-          "Cybersecurity / Network",
-          "AI / Data Center / Cloud & Hyperscalers"
+          "Cybersecurity / Edge Security & Zero Trust"
         ]
       },
       {
@@ -1220,7 +1132,7 @@
         "highlight": "ma_split",
         "ticker_color": null,
         "leaves": [
-          "Software & Internet / BPO & IT Services"
+          "Software & Internet / IT Distribution"
         ]
       },
       {
@@ -1237,7 +1149,7 @@
         "highlight": "tight",
         "ticker_color": null,
         "leaves": [
-          "Fintech & Crypto / Payments"
+          "Fintech & Crypto / Mortgage Lending"
         ]
       },
       {
@@ -1322,7 +1234,7 @@
         "highlight": "tight",
         "ticker_color": null,
         "leaves": [
-          "Biotech / Oncology / Antibodies"
+          "Biotech / Oncology / Bispecifics"
         ]
       },
       {
@@ -1373,8 +1285,7 @@
         "highlight": "tight",
         "ticker_color": null,
         "leaves": [
-          "Consumer / Apparel & Footwear / Specialty",
-          "Retail (Multi-Category) / Specialty Apparel"
+          "Consumer / Apparel & Footwear / Specialty"
         ]
       }
     ]

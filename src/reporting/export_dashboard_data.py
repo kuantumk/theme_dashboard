@@ -2255,7 +2255,6 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
     `_highlight_from_row` for why an older session must not.
     """
     from src.themes.l1_score import compute_radar
-    from src.themes.theme_registry import load_ticker_themes, primary_paths
 
     master_df = su.load_df_from_parquet(master_file)
     if master_df.empty:
@@ -2301,9 +2300,11 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
     zone_cfg = zone_map_config()
     top_leaves = int(zone_cfg['top_leaves'])
     zone_rows = []
-    # The radar scores a stock in every leaf it holds; the zone map's cluster
-    # lists name only its first path, like the other table tabs.
-    leaves_by_ticker = primary_paths(load_ticker_themes())
+    # Theme Viz is a theme view, like Themes and Themes Tickers: a cross-listed
+    # stock is one dot, counted in the cluster row of every top leaf it holds.
+    # Counting it under its first path only left a leaf such as
+    # Quantum-as-a-Service with no row although its members put the dots there.
+    leaves_by_ticker = {}
 
     l1s = []
     for l1_entry in body['l1s']:
@@ -2331,6 +2332,8 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
                 enrich_with_ticker_color(members, day_flags)
             if leaf['global_rank'] <= top_leaves:
                 zone_rows.extend(members)
+                for td in members:
+                    leaves_by_ticker.setdefault(str(td['ticker']).upper(), []).append(leaf['theme'])
             ticker_dicts = members[:tickers_per_leaf]
             leaves.append({
                 'global_rank': leaf['global_rank'],

@@ -1,9 +1,9 @@
 """Table tabs read only a stock's first theme path.
 
 A stock's first path is its main narrative; the rest are cross-listings that
-only the Themes and Themes Tickers tabs read. On VARS, Momentum, Volume, SI,
-Trending, the zone-map clusters and the daily report a cross-listed stock
-must appear once, under its first path.
+only the Themes, Themes Tickers and Theme Viz tabs read. On VARS, Momentum,
+Volume, SI, Trending, the other zone-map clusters and the daily report a
+cross-listed stock must appear once, under its first path.
 """
 
 import json

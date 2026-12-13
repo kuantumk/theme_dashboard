@@ -24,7 +24,7 @@ Triggers:
 |---|---|---|
 | 1 | L1 is the **trading narrative**, L2 is the application, L3 is the specialty. Sibling L1s are first-class (`Clean Energy` and `Oil & Gas` are separate; never `Energy / Clean` and `Energy / Fossil`). | `theme_taxonomy.yaml` |
 | 2 | **Bare-L1 paths** are valid ONLY for L1s with empty `children:` (currently `Singleton` only). Every other L1 requires at least L2. | `tools/audit_theme_tags.py` — `validate_path` does NOT catch this |
-| 3 | **1–6 paths per ticker. The first is the main narrative.** The table tabs (VARS, Momentum, Volume, SI, Trending, the zone-map clusters) and the daily report read only the first path. The Themes and Themes Tickers tabs read every path. | `tools/audit_theme_tags.py` reports more than 6 |
+| 3 | **1–6 paths per ticker. The first is the main narrative.** The table tabs (VARS, Momentum, Volume, SI, Trending, and the clusters on the VARS, Momentum, Volume and ETF Viz maps) and the daily report read only the first path. The Themes, Themes Tickers and Theme Viz tabs read every path. | `tools/audit_theme_tags.py` reports more than 6 |
 | 4 | **`Singleton` is the escape hatch** for tickers with no peer group. Don't shoehorn a Singleton into a generic L1 just to avoid the label. | Human/AI judgment |
 | 5 | **The `retag` CLI is the only write path** — for corrections AND for first-time classification. The daily workflow reads tags and never writes them. | `src/themes/retag.py` |
 

@@ -75,13 +75,22 @@ class RadarZoneMapTests(unittest.TestCase):
         self.assertEqual({t['ticker'] for t in top['tickers']},
                          {t['ticker'] for t in snap['zone_map']['tickers']})
 
-    def test_theme_viz_clusters_a_stock_under_its_first_path(self):
-        # The radar scores O1 in both leaves; the zone map's cluster lists
-        # read only its first path, like every other table tab.
+    def test_theme_viz_counts_a_stock_in_every_top_sub_theme(self):
+        # Theme Viz is a theme view: a cross-listed stock is one dot, counted
+        # in the cluster row of every top sub-theme it belongs to.
         snap = self._snap(cap=None)
         o1 = [t for t in snap['zone_map']['tickers'] if t['ticker'] == 'O1']
         self.assertEqual(1, len(o1))
-        self.assertEqual(['AI / Data Center / Optics'], o1[0]['leaves'])
+        self.assertEqual({'AI / Data Center / Optics', 'Cybersecurity / Network'},
+                         set(o1[0]['leaves']))
+
+    def test_theme_viz_leaves_out_sub_themes_below_the_top(self):
+        cfg = dict(ex.CONFIG.get('zone_map') or {}, top_leaves=1)
+        with patch.dict(ex.CONFIG, {'zone_map': cfg}):
+            snap = self._snap(cap=None)
+        top = next(lf['name'] for l1 in snap['l1s'] for lf in l1['leaves'] if lf['global_rank'] == 1)
+        for t in snap['zone_map']['tickers']:
+            self.assertEqual([top], t['leaves'], t['ticker'])
 
     def test_every_history_entry_carries_the_map(self):
         out = self.root / 'out'

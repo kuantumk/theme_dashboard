@@ -348,12 +348,14 @@ Ranked by VARS, implemented in `src/themes/analyze_theme_strength.py` (the earli
 - Checked 2026-12-11 on Yahoo data: on 2026-11-30 SPX plots at 31% volatility and +6.3%, where the external map placed its SPX marker.
 - **After the retag (2026-12-12), compared with `tools/compare_theme_map.py --session 2026-11-30`** on Yahoo prices at the $5M floor:
 
-  | | Ours | External |
-  |---|---|---|
-  | Sub-themes listed | 316 | about 500 |
-  | Stocks per sub-theme p10/p50/p90 | 3/7/15 | 4.5/16.5/46 |
-  | 21-session volatility p10/p50/p90 | 25/44/92% | 17/43/96% |
-  | 5-session return p10/p50/p90 | 2/7/15% | 3/10/17% |
+  | | Retag | + cleanup and wide pass | External |
+  |---|---|---|---|
+  | Sub-themes listed | 316 | 322 | about 500 |
+  | Stocks per sub-theme p10/p50/p90 | 3/7/15 | 4/7/15 | 4.5/16.5/46 |
+  | 21-session volatility p10/p50/p90 | 25/44/92% | 25/43/85% | 17/43/96% |
+  | 5-session return p10/p50/p90 | 2/7/15% | 2/7/15% | 3/10/17% |
+
+  The second pass (same day) removed 113 tickers that no longer trade, merged twelve one-to-three-stock sub-themes into siblings, fixed ten links that named the wrong business, and cross-listed large companies into every sub-theme where they sell a product line (MSFT, CSCO and GOOGL in Security Operations & SIEM, GILD, BMY and JNJ in Cell Therapy, and so on). It moved Post-Quantum Cryptography to 5 listed stocks at +26.7%, closer to the external 12 at +33.8%, but the large caps also pulled Quantum Software & Algorithms down to +18.4%. **The 6-path cap stops large caps before they can double the median basket**: 12 tickers sit at 6 paths.
 
   Post-Quantum Cryptography now leads both maps (ours +48.9% on 3 listed stocks, theirs +33.8% on 12), and our Quantum-as-a-Service (+24.5%), Software & Algorithms (+24.5%) and Processing Hardware (+24.4%) sit in our top 6. **⛔ The gap that is left is basket size, and splitting cannot close it**: the retag split coarse leaves and re-filed misfiled stocks, so the sub-theme count rose while the median basket stayed at 7. The external map's median of 16.5 needs about twice our 3,538 links; it lists large caps beside the pure plays (its Alzheimer's basket holds 22 stocks). Our cyber sub-themes hold large caps and did not reach our top 11. Floor study on that session, each floor against no floor: $5M keeps 80% of stocks and 99.9% of dollar volume, rank correlation 0.945, top-20 overlap 0.75; $10M drops the overlap to 0.60.
 
@@ -425,7 +427,7 @@ Theme Viz, VARS Viz, Momentum Viz, Volume Viz and ETF Viz each plot their tab's 
 
 `config/theme_taxonomy.yaml` is the canonical taxonomy — a 3-level hierarchy (`L1 / L2 / L3`) where L1 is the trading narrative (e.g. `AI`, `Clean Energy`, `Oil & Gas`). Each ticker in `data/ticker_themes.json` stores one or more slash-delimited paths like `"AI / Data Center / Memory"` or `"Space / Launch"`. L2 must be a child of L1; L3 a child of L2.
 
-**Membership and the first path.** A stock joins every sub-theme the market trades it on, and each link carries a one-line reason: a material product line, a disclosed strategic stake, or the core narrative. The retag CLI stores the reasons per link in `data/theme_review_state.json` (`link_reasons`). The first path is the main narrative. VARS, Momentum, Volume, SI, Trending, the zone-map clusters (`theme_registry.primary_paths`) and the daily report read only that path, so a cross-listed stock is one row there. The Themes tab, the Themes Tickers radar, tag health and the tape-pressure app read every path. Six paths is a soft cap: the CLI accepts more and the audit reports them. A sub-theme is a narrative traders buy and sell together, sized at 5–40 stocks that trade $5M a day; the audit's `[SIZE]` check flags the rest. Set 2026-12-12, to be re-checked against the external map (see Themes Tab).
+**Membership and the first path.** A stock joins every sub-theme the market trades it on, and each link carries a one-line reason: a material product line, a disclosed strategic stake, or the core narrative. The retag CLI stores the reasons per link in `data/theme_review_state.json` (`link_reasons`). The first path is the main narrative. VARS, Momentum, Volume, SI, Trending, the clusters on the VARS, Momentum, Volume and ETF Viz maps (`theme_registry.primary_paths`) and the daily report read only that path, so a cross-listed stock is one row there. The Themes tab, the Themes Tickers radar, Theme Viz, tag health and the tape-pressure app read every path: on Theme Viz a cross-listed stock is one dot, counted in the cluster row of every top-20 leaf it holds. Six paths is a soft cap: the CLI accepts more and the audit reports them. A sub-theme is a narrative traders buy and sell together, sized at 5–40 stocks that trade $5M a day; the audit's `[SIZE]` check flags the rest. Set 2026-12-12, to be re-checked against the external map (see Themes Tab).
 
 **Vocabulary — one concept, one name.** **L1** = top hierarchy level (trading narrative, e.g. `AI`); **L2** = sub-segment (`Data Center`); **L3** = specialty (`Memory`); a **leaf** = a full slash path as stored in `ticker_themes.json` (the scoring unit). The radar's per-L1 aggregate is the **L1 score**. The retired synonyms "ecosystem" (radar layer, inherited from the competitor implementation the radar was decoded from) and "family" (VARS-tab layer) must not be reintroduced in code, config, UI, or docs. Persisted-schema note: `radar.json`/`radar_history.json` carry the L1 list under the `l1s` key. Entries written before the 2026-07 consolidation used `ecosystems`; the published files no longer hold any (checked 2026-10-27), so `docs/app.js` reads `l1s` only. `tools/validate_radar.py` keeps its one-line shim because it can read back-dated files.
 

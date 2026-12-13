@@ -348,12 +348,14 @@ Ranked by VARS, implemented in `src/themes/analyze_theme_strength.py` (the earli
 - Checked 2026-12-11 on Yahoo data: on 2026-11-30 SPX plots at 31% volatility and +6.3%, where the external map placed its SPX marker.
 - **After the retag (2026-12-12), compared with `tools/compare_theme_map.py --session 2026-11-30`** on Yahoo prices at the $5M floor:
 
-  | | Ours | External |
-  |---|---|---|
-  | Sub-themes listed | 316 | about 500 |
-  | Stocks per sub-theme p10/p50/p90 | 3/7/15 | 4.5/16.5/46 |
-  | 21-session volatility p10/p50/p90 | 25/44/92% | 17/43/96% |
-  | 5-session return p10/p50/p90 | 2/7/15% | 3/10/17% |
+  | | Retag | + cleanup and wide pass | External |
+  |---|---|---|---|
+  | Sub-themes listed | 316 | 322 | about 500 |
+  | Stocks per sub-theme p10/p50/p90 | 3/7/15 | 4/7/15 | 4.5/16.5/46 |
+  | 21-session volatility p10/p50/p90 | 25/44/92% | 25/43/85% | 17/43/96% |
+  | 5-session return p10/p50/p90 | 2/7/15% | 2/7/15% | 3/10/17% |
+
+  The second pass (same day) removed 113 tickers that no longer trade, merged twelve one-to-three-stock sub-themes into siblings, fixed ten links that named the wrong business, and cross-listed large companies into every sub-theme where they sell a product line (MSFT, CSCO and GOOGL in Security Operations & SIEM, GILD, BMY and JNJ in Cell Therapy, and so on). It moved Post-Quantum Cryptography to 5 listed stocks at +26.7%, closer to the external 12 at +33.8%, but the large caps also pulled Quantum Software & Algorithms down to +18.4%. **The 6-path cap stops large caps before they can double the median basket**: 12 tickers sit at 6 paths.
 
   Post-Quantum Cryptography now leads both maps (ours +48.9% on 3 listed stocks, theirs +33.8% on 12), and our Quantum-as-a-Service (+24.5%), Software & Algorithms (+24.5%) and Processing Hardware (+24.4%) sit in our top 6. **⛔ The gap that is left is basket size, and splitting cannot close it**: the retag split coarse leaves and re-filed misfiled stocks, so the sub-theme count rose while the median basket stayed at 7. The external map's median of 16.5 needs about twice our 3,538 links; it lists large caps beside the pure plays (its Alzheimer's basket holds 22 stocks). Our cyber sub-themes hold large caps and did not reach our top 11. Floor study on that session, each floor against no floor: $5M keeps 80% of stocks and 99.9% of dollar volume, rank correlation 0.945, top-20 overlap 0.75; $10M drops the overlap to 0.60.
 

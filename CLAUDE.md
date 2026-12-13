@@ -438,10 +438,10 @@ Theme Viz, VARS Viz, Momentum Viz, Volume Viz and ETF Viz each plot their tab's 
 | `config/theme_taxonomy.yaml` | Tree of `L1 → L2 → L3` | **Schema** — `validate_path` rejects anything not here |
 | `data/ticker_themes.json` | `{ticker: ["L1 / L2 / L3"]}` slash-delimited | **Ground truth** for tags |
 
-**The retag CLI is the only write path for tags**, for corrections and first-time classification alike, used by humans and by the tag-audit routine. `--paths` is required: the caller supplies the judgment.
+**The retag CLI is the only write path for tags**, for corrections and first-time classification alike, used by humans and by the tag-audit routine. `--paths` is required: the caller supplies the judgment. Each path new to the ticker needs a reason in `--reasons`, in the same order; an empty string keeps a path the ticker already holds.
    ```bash
    uv run python -m src.themes.retag --ticker NVDA --reason "Announced AI infra pivot" \
-     --paths "AI / Data Center / Cloud & Hyperscalers"
+     --paths "AI / Data Center / Cloud & Hyperscalers" --reasons "Sells AI cloud capacity"
    ```
 
 **The Google Sheet's theme tab is not a source.** Step 8 read it until 2026-12, under a lock that let it write only tickers with no canonical tag. On 2026-12-02 all 241 of its tickers already had canonical tags in the repo, and no daily run had changed a tag since 2026-07-02, so the read was removed. Its labels are the old coarse ones (70 of 241 disagreed with the repo). Do not bring the read back: in May 2026 it silently re-introduced 114 legacy labels. The same spreadsheet's Lev ETF and Industry tabs still feed the dashboard, which is why `GOOGLE_SHEET_ID` stays.

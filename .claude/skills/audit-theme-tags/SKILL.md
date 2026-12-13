@@ -70,7 +70,7 @@ Apply each fix with the `retag` CLI — every retag is logged to `data/theme_rev
 ```bash
 uv run python -m src.themes.retag --ticker RKLB \
   --reason "Bare-L1 audit: RKLB is launch services (Electron rocket)" \
-  --paths "Space / Launch"
+  --paths "Space / Launch" --reasons "Electron launch services are its core business"
 ```
 
 ### Phase 3 — Narrative-shift detection (AI judgment)
@@ -93,7 +93,7 @@ Apply pivots with explicit reasons:
 ```bash
 uv run python -m src.themes.retag --ticker AKAN \
   --reason "Pivoted to LatAm telecom after divesting US assets" \
-  --paths "Telecom / Latin America"
+  --paths "Telecom / Latin America" --reasons "LatAm telecom is now its whole business"
 ```
 
 ### Phase 4 — Classify untagged tickers + Singleton rescue (AI judgment)

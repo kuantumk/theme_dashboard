@@ -91,6 +91,18 @@ class MainExitCodeTests(unittest.TestCase):
         self.assertIn("[UNTAGGED] Screened tickers awaiting classification: 1", output)
         self.assertIn("NEW", output)
 
+    def test_every_printed_retag_command_that_sets_paths_carries_reasons(self) -> None:
+        # The CLI rejects a new path without a reason, so a template
+        # without --reasons fails the first time the routine copies it.
+        _, output = self._run_main(
+            {"BARE": ["Space"], "GEN": ["Cybersecurity / Generalist"], "CAN": ["Space / Launch"]},
+            ["NEW", "CAN"],
+        )
+        commands = [line for line in output.splitlines() if "src.themes.retag" in line and "--paths" in line]
+        self.assertEqual(len(commands), 3)
+        for line in commands:
+            self.assertIn("--reasons", line)
+
     def test_bug_still_exits_one(self) -> None:
         # Bare-L1 path for an L1 with children (Space) is a [BUG].
         code, output = self._run_main(

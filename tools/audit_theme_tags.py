@@ -258,7 +258,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"    Fix: pick an L2 per ticker, then run")
             print(
                 f"      python -m src.themes.retag --ticker <T> "
-                f'--reason "..." --paths "{l1} / <L2>"'
+                f'--reason "..." --paths "{l1} / <L2>" --reasons "<why this L2>"'
             )
 
     # BUG: invalid paths
@@ -316,7 +316,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             print("  Fix: classify each via the audit-theme-tags skill, writing with")
             print(
                 '    python -m src.themes.retag --ticker <T> '
-                '--reason "New ticker classification: ..." --paths "<L1 / L2 [/ L3]>"'
+                '--reason "New ticker classification: ..." --paths "<L1 / L2 [/ L3]>" '
+                '--reasons "<why this path>"'
             )
 
     # GENERALIST: needs no price data, so it always runs.
@@ -326,7 +327,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         for ticker, path in generalist[:20]:
             print(f"  {ticker}: {path!r} (all paths: {themes[ticker]})")
         print("  Fix: move each to a specific leaf (or Singleton) with")
-        print('    python -m src.themes.retag --ticker <T> --reason "Generalist leaf emptied: ..." --paths ...')
+        print('    python -m src.themes.retag --ticker <T> --reason "Generalist leaf emptied: ..." --paths ... --reasons ...')
 
     health = load_tag_health(args.health_file)
     skip = None

@@ -1,15 +1,88 @@
 {
-  "report_date": "2026-12-16",
+  "report_date": "2026-12-17",
   "themes": [
+    {
+      "name": "Quantum Computing / Processing Hardware",
+      "tickers": [
+        {
+          "ticker": "INFQ",
+          "rs": 100.0,
+          "price": 9.95,
+          "dollar_vol": 84632487,
+          "adr_pct": 0.0957,
+          "float": "189.7",
+          "eps": "86",
+          "sales": null,
+          "inst": "+10.1",
+          "short": 16.4,
+          "highlight": "tight"
+        },
+        {
+          "ticker": "QNT",
+          "rs": 100.0,
+          "price": 58.24,
+          "dollar_vol": 187240209,
+          "adr_pct": 0.1269,
+          "float": "41.6",
+          "eps": "75",
+          "sales": "329",
+          "inst": "-0.0",
+          "short": 12.4,
+          "highlight": "tight"
+        },
+        {
+          "ticker": "XNDU",
+          "rs": 100.0,
+          "price": 3.36,
+          "dollar_vol": 22060936,
+          "adr_pct": 0.1218,
+          "float": "11.0",
+          "eps": "71",
+          "sales": "32",
+          "inst": "+6.5",
+          "short": 89.0,
+          "highlight": "short"
+        },
+        {
+          "ticker": "IONQ",
+          "rs": 92.3,
+          "price": 33.05,
+          "dollar_vol": 906010036,
+          "adr_pct": 0.0982,
+          "float": "455.9",
+          "eps": "138",
+          "sales": "336",
+          "inst": "-2.4",
+          "short": 13.0,
+          "highlight": "tight"
+        },
+        {
+          "ticker": "RGTI",
+          "rs": 92.3,
+          "price": 11.25,
+          "dollar_vol": 233386225,
+          "adr_pct": 0.0995,
+          "float": "335.8",
+          "eps": "86",
+          "sales": "-28",
+          "inst": "-2.7",
+          "short": 21.1,
+          "highlight": "tight"
+        }
+      ],
+      "l1": "Quantum Computing",
+      "l2": "Processing Hardware",
+      "l3": null
+    },
     {
       "name": "Cybersecurity / Network",
       "tickers": [
         {
           "ticker": "ATEN",
-          "rs": 100.0,
-          "price": 39.71,
-          "dollar_vol": 64063545,
-          "adr_pct": 0.0634,
+          "rs": 96.2,
+          "price": 40.51,
+          "dollar_vol": 66758341,
+          "adr_pct": 0.06,
           "float": "68.8",
           "eps": "36",
           "sales": "23",
@@ -19,41 +92,41 @@
         },
         {
           "ticker": "FFIV",
-          "rs": 100.0,
-          "price": 436.95,
-          "dollar_vol": 482452120,
-          "adr_pct": 0.056,
+          "rs": 96.2,
+          "price": 441.85,
+          "dollar_vol": 502163449,
+          "adr_pct": 0.0545,
           "float": "56.6",
           "eps": "-1",
           "sales": "13",
           "inst": "-4.2",
           "short": 2.5,
-          "highlight": "ma_split"
-        },
-        {
-          "ticker": "PANW",
-          "rs": 100.0,
-          "price": 455.27,
-          "dollar_vol": 3954191449,
-          "adr_pct": 0.06,
-          "float": "813.2",
-          "eps": "22",
-          "sales": "39",
-          "inst": "-1.1",
-          "short": 2.9,
-          "highlight": "tight"
+          "highlight": "ma_up"
         },
         {
           "ticker": "FTNT",
-          "rs": 96.2,
-          "price": 174.13,
-          "dollar_vol": 984705350,
-          "adr_pct": 0.0581,
+          "rs": 92.3,
+          "price": 179.48,
+          "dollar_vol": 989856284,
+          "adr_pct": 0.0567,
           "float": "608.3",
           "eps": "37",
           "sales": "20",
           "inst": "+0.1",
           "short": 2.1,
+          "highlight": "tight"
+        },
+        {
+          "ticker": "PANW",
+          "rs": 92.3,
+          "price": 465.99,
+          "dollar_vol": 3799352321,
+          "adr_pct": 0.0567,
+          "float": "813.2",
+          "eps": "22",
+          "sales": "39",
+          "inst": "-1.1",
+          "short": 2.9,
           "highlight": "tight"
         }
       ],
@@ -65,29 +138,42 @@
       "name": "AI / Data Center / Chips & Processors",
       "tickers": [
         {
-          "ticker": "BZAI",
+          "ticker": "CBRS",
           "rs": 100.0,
-          "price": 0.3,
-          "dollar_vol": 15077651,
-          "adr_pct": 0.2293,
+          "price": 141.5,
+          "dollar_vol": 1268611220,
+          "adr_pct": 0.0995,
+          "float": "141.1",
+          "eps": "-542",
+          "sales": "55",
+          "inst": "+6.2",
+          "short": 18.3,
+          "highlight": "ma_split"
+        },
+        {
+          "ticker": "SITM",
+          "rs": 100.0,
+          "price": 176.8,
+          "dollar_vol": 264713827,
+          "adr_pct": 0.0815,
+          "float": "68.0",
+          "eps": "145",
+          "sales": "257",
+          "inst": null,
+          "short": 8.0,
+          "highlight": "ma_split"
+        },
+        {
+          "ticker": "BZAI",
+          "rs": 96.2,
+          "price": 0.28,
+          "dollar_vol": 15826204,
+          "adr_pct": 0.2277,
           "float": "129.7",
           "eps": "24",
           "sales": "505",
           "inst": "-4.4",
           "short": 12.1,
-          "highlight": "ma_split"
-        },
-        {
-          "ticker": "CBRS",
-          "rs": 100.0,
-          "price": 127.61,
-          "dollar_vol": 1220345444,
-          "adr_pct": 0.1003,
-          "float": "141.1",
-          "eps": "-542",
-          "sales": "55",
-          "inst": "+6.2",
-          "short": 17.4,
           "highlight": "ma_split"
         }
       ],
@@ -96,324 +182,27 @@
       "l3": "Chips & Processors"
     },
     {
-      "name": "AI / Data Center / Neoclouds",
-      "tickers": [
-        {
-          "ticker": "SHAZ",
-          "rs": 100.0,
-          "price": 27.97,
-          "dollar_vol": 77192560,
-          "adr_pct": 0.1532,
-          "float": "33.4",
-          "eps": "-1296",
-          "sales": null,
-          "inst": "+23.4",
-          "short": 22.9,
-          "highlight": "short"
-        },
-        {
-          "ticker": "NUAI",
-          "rs": 65.4,
-          "price": 4.67,
-          "dollar_vol": 59700410,
-          "adr_pct": 0.1444,
-          "float": "112.6",
-          "eps": "21",
-          "sales": "-7",
-          "inst": "+0.2",
-          "short": 35.8,
-          "highlight": "tight"
-        }
-      ],
-      "l1": "AI",
-      "l2": "Data Center",
-      "l3": "Neoclouds"
-    },
-    {
-      "name": "AI / Drug Discovery",
-      "tickers": [
-        {
-          "ticker": "RLAY",
-          "rs": 100.0,
-          "price": 23.56,
-          "dollar_vol": 76984320,
-          "adr_pct": 0.059,
-          "float": "173.1",
-          "eps": "13",
-          "sales": null,
-          "inst": "+6.7",
-          "short": 27.1,
-          "highlight": "short"
-        },
-        {
-          "ticker": "ABCL",
-          "rs": 61.5,
-          "price": 10.94,
-          "dollar_vol": 26844318,
-          "adr_pct": 0.0594,
-          "float": "255.6",
-          "eps": "33",
-          "sales": "19",
-          "inst": "+8.8",
-          "short": 10.1,
-          "highlight": null,
-          "ticker_color": "green"
-        }
-      ],
-      "l1": "AI",
-      "l2": "Drug Discovery",
-      "l3": null
-    },
-    {
-      "name": "Biotech / Genomics & Diagnostics Platforms",
-      "tickers": [
-        {
-          "ticker": "CDNA",
-          "rs": 100.0,
-          "price": 87.45,
-          "dollar_vol": 97598383,
-          "adr_pct": 0.0573,
-          "float": "47.8",
-          "eps": "1025",
-          "sales": "39",
-          "inst": "-2.2",
-          "short": 14.0,
-          "highlight": "ma_up"
-        },
-        {
-          "ticker": "TXG",
-          "rs": 100.0,
-          "price": 71.67,
-          "dollar_vol": 135182899,
-          "adr_pct": 0.0801,
-          "float": "117.3",
-          "eps": "32",
-          "sales": "1",
-          "inst": "+2.7",
-          "short": 11.3,
-          "highlight": "ma_split"
-        }
-      ],
-      "l1": "Biotech",
-      "l2": "Genomics & Diagnostics Platforms",
-      "l3": null
-    },
-    {
-      "name": "Biotech / Metabolic & Obesity",
-      "tickers": [
-        {
-          "ticker": "MBX",
-          "rs": 96.2,
-          "price": 83.49,
-          "dollar_vol": 88894949,
-          "adr_pct": 0.0885,
-          "float": "31.4",
-          "eps": "-103",
-          "sales": null,
-          "inst": "-2.3",
-          "short": 12.8,
-          "highlight": "tight"
-        },
-        {
-          "ticker": "VKTX",
-          "rs": 88.5,
-          "price": 39.15,
-          "dollar_vol": 173359176,
-          "adr_pct": 0.0743,
-          "float": "123.8",
-          "eps": "-92",
-          "sales": null,
-          "inst": "+4.9",
-          "short": 19.1,
-          "highlight": "tight"
-        }
-      ],
-      "l1": "Biotech",
-      "l2": "Metabolic & Obesity",
-      "l3": null
-    },
-    {
-      "name": "Biotech / Oncology / Bispecifics",
-      "tickers": [
-        {
-          "ticker": "XNCR",
-          "rs": 73.1,
-          "price": 38.54,
-          "dollar_vol": 50857148,
-          "adr_pct": 0.0527,
-          "float": "70.6",
-          "eps": "721",
-          "sales": "455",
-          "inst": "+6.0",
-          "short": 16.2,
-          "highlight": "tight",
-          "ticker_color": "green"
-        },
-        {
-          "ticker": "SMMT",
-          "rs": 61.5,
-          "price": 22.61,
-          "dollar_vol": 255856838,
-          "adr_pct": 0.0936,
-          "float": "152.6",
-          "eps": "16",
-          "sales": null,
-          "inst": "+0.3",
-          "short": 27.3,
-          "highlight": "tight"
-        }
-      ],
-      "l1": "Biotech",
-      "l2": "Oncology",
-      "l3": "Bispecifics"
-    },
-    {
-      "name": "Biotech / Oncology / Immuno-Oncology",
-      "tickers": [
-        {
-          "ticker": "REPL",
-          "rs": 53.8,
-          "price": 22.94,
-          "dollar_vol": 58830663,
-          "adr_pct": 0.0559,
-          "float": "89.2",
-          "eps": "40",
-          "sales": null,
-          "inst": "+14.4",
-          "short": 25.1,
-          "highlight": "short"
-        },
-        {
-          "ticker": "SLS",
-          "rs": 23.1,
-          "price": 10.72,
-          "dollar_vol": 202988048,
-          "adr_pct": 0.1216,
-          "float": "201.6",
-          "eps": "20",
-          "sales": null,
-          "inst": "-1.1",
-          "short": 18.7,
-          "highlight": "ma_up"
-        }
-      ],
-      "l1": "Biotech",
-      "l2": "Oncology",
-      "l3": "Immuno-Oncology"
-    },
-    {
-      "name": "Biotech / Ophthalmology",
-      "tickers": [
-        {
-          "ticker": "KOD",
-          "rs": 100.0,
-          "price": 132.74,
-          "dollar_vol": 116053635,
-          "adr_pct": 0.0633,
-          "float": "59.8",
-          "eps": "10",
-          "sales": null,
-          "inst": "-6.2",
-          "short": 13.1,
-          "highlight": "ma_up"
-        },
-        {
-          "ticker": "VRDN",
-          "rs": 96.2,
-          "price": 39.96,
-          "dollar_vol": 90341531,
-          "adr_pct": 0.0513,
-          "float": "106.6",
-          "eps": "-111",
-          "sales": "-64",
-          "inst": "-0.5",
-          "short": 12.9,
-          "highlight": "tight"
-        }
-      ],
-      "l1": "Biotech",
-      "l2": "Ophthalmology",
-      "l3": null
-    },
-    {
-      "name": "Consumer / Health & Wellness",
-      "tickers": [
-        {
-          "ticker": "BYND",
-          "rs": 92.3,
-          "price": 8.15,
-          "dollar_vol": 19335593,
-          "adr_pct": 0.1888,
-          "float": "16.9",
-          "eps": "90",
-          "sales": "-8",
-          "inst": "+1.3",
-          "short": 39.8,
-          "highlight": "short",
-          "ticker_color": "green"
-        },
-        {
-          "ticker": "HLF",
-          "rs": 84.6,
-          "price": 17.92,
-          "dollar_vol": 32924779,
-          "adr_pct": 0.0445,
-          "float": "101.9",
-          "eps": "32",
-          "sales": "6",
-          "inst": "-2.8",
-          "short": 7.7,
-          "highlight": "tight",
-          "ticker_color": "green"
-        }
-      ],
-      "l1": "Consumer",
-      "l2": "Health & Wellness",
-      "l3": null
-    },
-    {
-      "name": "Cybersecurity / Data Security",
-      "tickers": [
-        {
-          "ticker": "BB",
-          "rs": 100.0,
-          "price": 11.44,
-          "dollar_vol": 131069609,
-          "adr_pct": 0.0603,
-          "float": "585.3",
-          "eps": "146",
-          "sales": "26",
-          "inst": "-1.3",
-          "short": 5.3,
-          "highlight": "tight"
-        },
-        {
-          "ticker": "AUID",
-          "rs": 69.2,
-          "price": 0.3,
-          "dollar_vol": 29804923,
-          "adr_pct": 0.3999,
-          "float": "15.0",
-          "eps": "37",
-          "sales": "348",
-          "inst": "-2.2",
-          "short": 8.2,
-          "highlight": "ma_up"
-        }
-      ],
-      "l1": "Cybersecurity",
-      "l2": "Data Security",
-      "l3": null
-    },
-    {
       "name": "Cybersecurity / Edge Security & Zero Trust",
       "tickers": [
         {
+          "ticker": "NET",
+          "rs": 92.3,
+          "price": 366.05,
+          "dollar_vol": 2017530697,
+          "adr_pct": 0.0707,
+          "float": "319.6",
+          "eps": "-2478",
+          "sales": "39",
+          "inst": "-0.2",
+          "short": 2.8,
+          "highlight": "ma_up"
+        },
+        {
           "ticker": "NTSK",
-          "rs": 96.2,
-          "price": 35.68,
-          "dollar_vol": 377738242,
-          "adr_pct": 0.0839,
+          "rs": 88.5,
+          "price": 36.04,
+          "dollar_vol": 394427190,
+          "adr_pct": 0.0823,
           "float": "269.3",
           "eps": "68",
           "sales": "27",
@@ -423,10 +212,10 @@
         },
         {
           "ticker": "ZS",
-          "rs": 80.8,
-          "price": 262.15,
-          "dollar_vol": 996300173,
-          "adr_pct": 0.0681,
+          "rs": 73.1,
+          "price": 268.91,
+          "dollar_vol": 994214370,
+          "adr_pct": 0.065,
           "float": "106.9",
           "eps": "-130",
           "sales": "20",
@@ -445,30 +234,44 @@
       "tickers": [
         {
           "ticker": "RPD",
-          "rs": 88.5,
-          "price": 18.47,
-          "dollar_vol": 30054880,
-          "adr_pct": 0.0883,
+          "rs": 84.6,
+          "price": 18.94,
+          "dollar_vol": 30586259,
+          "adr_pct": 0.0843,
           "float": "65.4",
           "eps": "-67",
           "sales": "-3",
           "inst": "+6.5",
           "short": 10.5,
+          "highlight": "tight"
+        },
+        {
+          "ticker": "QLYS",
+          "rs": 61.5,
+          "price": 225.8,
+          "dollar_vol": 170274560,
+          "adr_pct": 0.0666,
+          "float": "34.5",
+          "eps": "17",
+          "sales": "11",
+          "inst": "-1.0",
+          "short": 9.3,
           "highlight": "tight",
           "ticker_color": "green"
         },
         {
           "ticker": "TENB",
-          "rs": 69.2,
-          "price": 52.13,
-          "dollar_vol": 168127440,
-          "adr_pct": 0.0693,
+          "rs": 61.5,
+          "price": 53.03,
+          "dollar_vol": 166096714,
+          "adr_pct": 0.064,
           "float": "102.9",
           "eps": "426",
           "sales": "9",
           "inst": "+10.9",
           "short": 14.5,
-          "highlight": "tight"
+          "highlight": "tight",
+          "ticker_color": "green"
         }
       ],
       "l1": "Cybersecurity",
@@ -476,102 +279,512 @@
       "l3": null
     },
     {
-      "name": "Fintech & Crypto / Neobanks & Digital Lending",
+      "name": "AI / Data Center / Memory",
       "tickers": [
         {
-          "ticker": "QFIN",
-          "rs": 96.2,
-          "price": 6.57,
-          "dollar_vol": 20804386,
-          "adr_pct": 0.0766,
-          "float": "111.0",
-          "eps": "-69",
-          "sales": "-37",
-          "inst": "+1.7",
-          "short": 3.5,
+          "ticker": "STX",
+          "rs": 100.0,
+          "price": 630.78,
+          "dollar_vol": 2167949007,
+          "adr_pct": 0.0676,
+          "float": "228.7",
+          "eps": "212",
+          "sales": "61",
+          "inst": "+1.9",
+          "short": 3.4,
+          "highlight": "ma_split"
+        },
+        {
+          "ticker": "WDC",
+          "rs": 100.0,
+          "price": 380.03,
+          "dollar_vol": 2158619168,
+          "adr_pct": 0.0674,
+          "float": "372.6",
+          "eps": "51",
+          "sales": "55",
+          "inst": "-0.1",
+          "short": 3.2,
+          "highlight": "ma_split"
+        }
+      ],
+      "l1": "AI",
+      "l2": "Data Center",
+      "l3": "Memory"
+    },
+    {
+      "name": "AI / Data Center / Neoclouds",
+      "tickers": [
+        {
+          "ticker": "SHAZ",
+          "rs": 100.0,
+          "price": 31.3,
+          "dollar_vol": 81402768,
+          "adr_pct": 0.1516,
+          "float": "33.4",
+          "eps": "-1296",
+          "sales": null,
+          "inst": "+23.4",
+          "short": 22.9,
+          "highlight": "short"
+        },
+        {
+          "ticker": "NUAI",
+          "rs": 80.8,
+          "price": 5.07,
+          "dollar_vol": 57035460,
+          "adr_pct": 0.1374,
+          "float": "112.6",
+          "eps": "21",
+          "sales": "-7",
+          "inst": "+0.2",
+          "short": 35.8,
+          "highlight": "tight"
+        }
+      ],
+      "l1": "AI",
+      "l2": "Data Center",
+      "l3": "Neoclouds"
+    },
+    {
+      "name": "AI / Data Center / Networking & Connectivity",
+      "tickers": [
+        {
+          "ticker": "CSCO",
+          "rs": 100.0,
+          "price": 125.22,
+          "dollar_vol": 2956156968,
+          "adr_pct": 0.0411,
+          "float": "3930.0",
+          "eps": "60",
+          "sales": "24",
+          "inst": "-1.6",
+          "short": 1.8,
           "highlight": "ma_up"
         },
         {
-          "ticker": "CHYM",
+          "ticker": "JBL",
+          "rs": 100.0,
+          "price": 308.0,
+          "dollar_vol": 378687015,
+          "adr_pct": 0.0462,
+          "float": "100.7",
+          "eps": "188",
+          "sales": "51",
+          "inst": "-0.3",
+          "short": 3.4,
+          "highlight": "ma_split"
+        }
+      ],
+      "l1": "AI",
+      "l2": "Data Center",
+      "l3": "Networking & Connectivity"
+    },
+    {
+      "name": "AI / Drug Discovery",
+      "tickers": [
+        {
+          "ticker": "RLAY",
+          "rs": 100.0,
+          "price": 24.5,
+          "dollar_vol": 82436680,
+          "adr_pct": 0.0587,
+          "float": "173.1",
+          "eps": "13",
+          "sales": null,
+          "inst": "+6.7",
+          "short": 27.1,
+          "highlight": "short"
+        },
+        {
+          "ticker": "ABCL",
+          "rs": 84.6,
+          "price": 11.76,
+          "dollar_vol": 27099733,
+          "adr_pct": 0.0594,
+          "float": "255.6",
+          "eps": "33",
+          "sales": "19",
+          "inst": "+8.8",
+          "short": 10.1,
+          "highlight": null
+        }
+      ],
+      "l1": "AI",
+      "l2": "Drug Discovery",
+      "l3": null
+    },
+    {
+      "name": "Biotech / Genomics & Diagnostics Platforms",
+      "tickers": [
+        {
+          "ticker": "CDNA",
+          "rs": 96.2,
+          "price": 89.52,
+          "dollar_vol": 106939808,
+          "adr_pct": 0.0574,
+          "float": "47.8",
+          "eps": "1025",
+          "sales": "39",
+          "inst": "-2.2",
+          "short": 14.0,
+          "highlight": "ma_up"
+        },
+        {
+          "ticker": "TXG",
+          "rs": 96.2,
+          "price": 70.14,
+          "dollar_vol": 144933002,
+          "adr_pct": 0.0835,
+          "float": "117.3",
+          "eps": "32",
+          "sales": "1",
+          "inst": "+2.7",
+          "short": 11.3,
+          "highlight": "ma_split"
+        }
+      ],
+      "l1": "Biotech",
+      "l2": "Genomics & Diagnostics Platforms",
+      "l3": null
+    },
+    {
+      "name": "Biotech / Metabolic & Obesity",
+      "tickers": [
+        {
+          "ticker": "MBX",
+          "rs": 84.6,
+          "price": 80.82,
+          "dollar_vol": 91316626,
+          "adr_pct": 0.0882,
+          "float": "31.4",
+          "eps": "-103",
+          "sales": null,
+          "inst": "-2.2",
+          "short": 11.3,
+          "highlight": "tight"
+        },
+        {
+          "ticker": "VKTX",
+          "rs": 84.6,
+          "price": 39.84,
+          "dollar_vol": 176663070,
+          "adr_pct": 0.0736,
+          "float": "123.8",
+          "eps": "-92",
+          "sales": null,
+          "inst": "+4.9",
+          "short": 19.1,
+          "highlight": "tight"
+        }
+      ],
+      "l1": "Biotech",
+      "l2": "Metabolic & Obesity",
+      "l3": null
+    },
+    {
+      "name": "Biotech / Neuroscience",
+      "tickers": [
+        {
+          "ticker": "CMPS",
+          "rs": 100.0,
+          "price": 11.21,
+          "dollar_vol": 29339475,
+          "adr_pct": 0.0761,
+          "float": "139.4",
+          "eps": "78",
+          "sales": null,
+          "inst": "+7.3",
+          "short": 12.3,
+          "highlight": "ma_split"
+        },
+        {
+          "ticker": "AMLX",
+          "rs": 92.3,
+          "price": 34.07,
+          "dollar_vol": 42277892,
+          "adr_pct": 0.0528,
+          "float": "108.9",
+          "eps": "-4",
+          "sales": null,
+          "inst": "+14.2",
+          "short": 11.3,
+          "highlight": "tight"
+        }
+      ],
+      "l1": "Biotech",
+      "l2": "Neuroscience",
+      "l3": null
+    },
+    {
+      "name": "Biotech / Oncology / Bispecifics",
+      "tickers": [
+        {
+          "ticker": "XNCR",
           "rs": 88.5,
-          "price": 33.84,
-          "dollar_vol": 242707565,
-          "adr_pct": 0.0412,
-          "float": "183.4",
-          "eps": "175",
-          "sales": "24",
-          "inst": "+12.5",
-          "short": 11.0,
+          "price": 40.08,
+          "dollar_vol": 52107142,
+          "adr_pct": 0.0526,
+          "float": "70.6",
+          "eps": "721",
+          "sales": "455",
+          "inst": "+6.0",
+          "short": 16.2,
+          "highlight": "tight"
+        },
+        {
+          "ticker": "SMMT",
+          "rs": 61.5,
+          "price": 23.44,
+          "dollar_vol": 257265813,
+          "adr_pct": 0.0907,
+          "float": "152.6",
+          "eps": "16",
+          "sales": null,
+          "inst": "+0.3",
+          "short": 27.3,
           "highlight": "tight",
           "ticker_color": "green"
         }
       ],
-      "l1": "Fintech & Crypto",
-      "l2": "Neobanks & Digital Lending",
-      "l3": null
+      "l1": "Biotech",
+      "l2": "Oncology",
+      "l3": "Bispecifics"
     },
     {
-      "name": "Quantum Computing / Processing Hardware",
+      "name": "Biotech / Oncology / General",
       "tickers": [
         {
-          "ticker": "XNDU",
+          "ticker": "PPCB",
           "rs": 100.0,
-          "price": 3.12,
-          "dollar_vol": 20593269,
-          "adr_pct": 0.1211,
-          "float": "11.0",
-          "eps": "71",
-          "sales": "32",
-          "inst": "+6.5",
-          "short": 89.0,
-          "highlight": "short"
+          "price": 4.38,
+          "dollar_vol": 17012115,
+          "adr_pct": 0.17,
+          "float": null,
+          "eps": "88",
+          "sales": null,
+          "inst": "+11.3",
+          "short": null,
+          "highlight": "ma_up"
         },
         {
-          "ticker": "QNT",
+          "ticker": "PBLS",
+          "rs": 76.9,
+          "price": 35.54,
+          "dollar_vol": 47954338,
+          "adr_pct": 0.0797,
+          "float": "78.6",
+          "eps": "1",
+          "sales": null,
+          "inst": "+9.6",
+          "short": 13.0,
+          "highlight": "tight",
+          "ticker_color": "green"
+        }
+      ],
+      "l1": "Biotech",
+      "l2": "Oncology",
+      "l3": "General"
+    },
+    {
+      "name": "Biotech / Oncology / RAS Inhibitors",
+      "tickers": [
+        {
+          "ticker": "ERAS",
           "rs": 96.2,
-          "price": 54.01,
-          "dollar_vol": 182366137,
-          "adr_pct": 0.1273,
-          "float": "41.6",
-          "eps": "75",
-          "sales": "329",
-          "inst": "-0.0",
-          "short": 12.4,
+          "price": 19.21,
+          "dollar_vol": 123550928,
+          "adr_pct": 0.0691,
+          "float": "248.0",
+          "eps": "-38",
+          "sales": null,
+          "inst": "+12.5",
+          "short": 15.5,
+          "highlight": "tight"
+        },
+        {
+          "ticker": "VSTM",
+          "rs": 80.8,
+          "price": 8.58,
+          "dollar_vol": 25712147,
+          "adr_pct": 0.0789,
+          "float": "114.1",
+          "eps": "45",
+          "sales": "114",
+          "inst": "-5.1",
+          "short": 20.3,
+          "highlight": "short"
+        }
+      ],
+      "l1": "Biotech",
+      "l2": "Oncology",
+      "l3": "RAS Inhibitors"
+    },
+    {
+      "name": "Biotech / Ophthalmology",
+      "tickers": [
+        {
+          "ticker": "KOD",
+          "rs": 96.2,
+          "price": 134.4,
+          "dollar_vol": 135132657,
+          "adr_pct": 0.0667,
+          "float": "59.8",
+          "eps": "10",
+          "sales": null,
+          "inst": "-6.2",
+          "short": 13.1,
+          "highlight": "ma_up"
+        },
+        {
+          "ticker": "VRDN",
+          "rs": 88.5,
+          "price": 40.6,
+          "dollar_vol": 93099005,
+          "adr_pct": 0.0521,
+          "float": "106.6",
+          "eps": "-111",
+          "sales": "-64",
+          "inst": "-0.5",
+          "short": 12.9,
           "highlight": "tight"
         }
       ],
+      "l1": "Biotech",
+      "l2": "Ophthalmology",
+      "l3": null
+    },
+    {
+      "name": "Cybersecurity / Data Security",
+      "tickers": [
+        {
+          "ticker": "BB",
+          "rs": 96.2,
+          "price": 11.71,
+          "dollar_vol": 134481917,
+          "adr_pct": 0.0586,
+          "float": "585.3",
+          "eps": "146",
+          "sales": "26",
+          "inst": "-1.3",
+          "short": 5.3,
+          "highlight": "ma_up"
+        },
+        {
+          "ticker": "AUID",
+          "rs": 76.9,
+          "price": 0.39,
+          "dollar_vol": 30065301,
+          "adr_pct": 0.4213,
+          "float": "15.0",
+          "eps": "37",
+          "sales": "348",
+          "inst": "-2.2",
+          "short": 8.2,
+          "highlight": "tight"
+        }
+      ],
+      "l1": "Cybersecurity",
+      "l2": "Data Security",
+      "l3": null
+    },
+    {
+      "name": "Defense & Aerospace / Drones",
+      "tickers": [
+        {
+          "ticker": "AVEX",
+          "rs": 92.3,
+          "price": 17.49,
+          "dollar_vol": 19339500,
+          "adr_pct": 0.0859,
+          "float": "32.4",
+          "eps": null,
+          "sales": "56",
+          "inst": "-0.8",
+          "short": 10.8,
+          "highlight": "tight"
+        },
+        {
+          "ticker": "AVAV",
+          "rs": 84.6,
+          "price": 133.92,
+          "dollar_vol": 217152484,
+          "adr_pct": 0.0742,
+          "float": "38.1",
+          "eps": "173",
+          "sales": "16",
+          "inst": "+3.8",
+          "short": 15.0,
+          "highlight": "ma_up"
+        }
+      ],
+      "l1": "Defense & Aerospace",
+      "l2": "Drones",
+      "l3": null
+    },
+    {
+      "name": "Quantum Computing / Post-Quantum Cryptography",
+      "tickers": [
+        {
+          "ticker": "ARQQ",
+          "rs": 73.1,
+          "price": 16.87,
+          "dollar_vol": 31797389,
+          "adr_pct": 0.1992,
+          "float": "6.2",
+          "eps": null,
+          "sales": null,
+          "inst": "-1.6",
+          "short": 32.8,
+          "highlight": "short"
+        },
+        {
+          "ticker": "LAES",
+          "rs": 57.7,
+          "price": 2.9,
+          "dollar_vol": 164428346,
+          "adr_pct": 0.2073,
+          "float": "217.0",
+          "eps": "26",
+          "sales": "131",
+          "inst": "+1.0",
+          "short": 4.7,
+          "highlight": "tight",
+          "ticker_color": "green"
+        }
+      ],
       "l1": "Quantum Computing",
-      "l2": "Processing Hardware",
+      "l2": "Post-Quantum Cryptography",
       "l3": null
     },
     {
       "name": "Software & Internet / Ads & Marketing Tech",
       "tickers": [
         {
-          "ticker": "CRTO",
+          "ticker": "LFTO",
           "rs": 100.0,
-          "price": 26.52,
-          "dollar_vol": 56257547,
-          "adr_pct": 0.0667,
+          "price": 31.04,
+          "dollar_vol": 68268918,
+          "adr_pct": 0.0707,
+          "float": "31.1",
+          "eps": "1458",
+          "sales": "32",
+          "inst": "+1.4",
+          "short": 12.1,
+          "highlight": "ma_up"
+        },
+        {
+          "ticker": "CRTO",
+          "rs": 96.2,
+          "price": 26.47,
+          "dollar_vol": 58447833,
+          "adr_pct": 0.0632,
           "float": "54.6",
           "eps": "-84",
           "sales": "-11",
           "inst": "-2.4",
           "short": 2.2,
           "highlight": "ma_up"
-        },
-        {
-          "ticker": "LFTO",
-          "rs": 96.2,
-          "price": 28.98,
-          "dollar_vol": 66575623,
-          "adr_pct": 0.0693,
-          "float": "31.1",
-          "eps": "1458",
-          "sales": "32",
-          "inst": "+1.4",
-          "short": 12.1,
-          "highlight": "tight"
         }
       ],
       "l1": "Software & Internet",
@@ -579,14 +792,48 @@
       "l3": null
     },
     {
+      "name": "Software & Internet / E-commerce",
+      "tickers": [
+        {
+          "ticker": "CPNG",
+          "rs": 80.8,
+          "price": 17.52,
+          "dollar_vol": 255828900,
+          "adr_pct": 0.0432,
+          "float": "1270.0",
+          "eps": "-647",
+          "sales": "8",
+          "inst": "-0.0",
+          "short": 6.2,
+          "highlight": "tight"
+        },
+        {
+          "ticker": "CHWY",
+          "rs": 76.9,
+          "price": 25.69,
+          "dollar_vol": 276900879,
+          "adr_pct": 0.0493,
+          "float": "212.9",
+          "eps": "38",
+          "sales": "8",
+          "inst": "+1.7",
+          "short": 12.2,
+          "highlight": "tight"
+        }
+      ],
+      "l1": "Software & Internet",
+      "l2": "E-commerce",
+      "l3": null
+    },
+    {
       "name": "Software & Internet / SaaS & Vertical",
       "tickers": [
         {
           "ticker": "RSKD",
-          "rs": 96.2,
-          "price": 10.3,
-          "dollar_vol": 22926986,
-          "adr_pct": 0.0481,
+          "rs": 73.1,
+          "price": 10.36,
+          "dollar_vol": 21924001,
+          "adr_pct": 0.0473,
           "float": "82.7",
           "eps": "80",
           "sales": "41",
@@ -598,9 +845,9 @@
         {
           "ticker": "VIA",
           "rs": 0.0,
-          "price": 38.31,
-          "dollar_vol": 41161727,
-          "adr_pct": 0.06,
+          "price": 39.22,
+          "dollar_vol": 41832872,
+          "adr_pct": 0.0592,
           "float": "32.6",
           "eps": "50",
           "sales": "31",
@@ -618,17 +865,16 @@
       "tickers": [
         {
           "ticker": "BNAI",
-          "rs": 76.9,
-          "price": 14.49,
-          "dollar_vol": 57105902,
-          "adr_pct": 0.3672,
+          "rs": 88.5,
+          "price": 16.11,
+          "dollar_vol": 58563094,
+          "adr_pct": 0.3714,
           "float": "5.2",
           "eps": "72",
           "sales": "3167",
-          "inst": "+7.8",
+          "inst": "+7.9",
           "short": 27.9,
-          "highlight": "tight",
-          "ticker_color": "green"
+          "highlight": "tight"
         }
       ],
       "l1": "AI",
@@ -640,10 +886,10 @@
       "tickers": [
         {
           "ticker": "AKAM",
-          "rs": 100.0,
-          "price": 110.35,
-          "dollar_vol": 625088092,
-          "adr_pct": 0.0524,
+          "rs": 84.6,
+          "price": 112.42,
+          "dollar_vol": 613240617,
+          "adr_pct": 0.0492,
           "float": "141.0",
           "eps": "-20",
           "sales": "6",
@@ -661,10 +907,10 @@
       "tickers": [
         {
           "ticker": "MOD",
-          "rs": 96.2,
-          "price": 253.09,
-          "dollar_vol": 1037298709,
-          "adr_pct": 0.0535,
+          "rs": 80.8,
+          "price": 253.21,
+          "dollar_vol": 1038282743,
+          "adr_pct": 0.0475,
           "float": "52.0",
           "eps": "-33",
           "sales": "35",
@@ -683,9 +929,9 @@
         {
           "ticker": "LSCC",
           "rs": 100.0,
-          "price": 170.5,
-          "dollar_vol": 619676539,
-          "adr_pct": 0.0791,
+          "price": 181.36,
+          "dollar_vol": 666118575,
+          "adr_pct": 0.0805,
           "float": "141.0",
           "eps": "286",
           "sales": "118",
@@ -699,41 +945,20 @@
       "l3": "Edge AI Chips"
     },
     {
-      "name": "AI / Data Center / Networking & Connectivity",
-      "tickers": [
-        {
-          "ticker": "CSCO",
-          "rs": 100.0,
-          "price": 120.15,
-          "dollar_vol": 2793404750,
-          "adr_pct": 0.0406,
-          "float": "3930.0",
-          "eps": "60",
-          "sales": "24",
-          "inst": "-1.6",
-          "short": 1.8,
-          "highlight": "tight"
-        }
-      ],
-      "l1": "AI",
-      "l2": "Data Center",
-      "l3": "Networking & Connectivity"
-    },
-    {
       "name": "AI / Data Center / Optics",
       "tickers": [
         {
           "ticker": "COHR",
           "rs": 100.0,
-          "price": 258.98,
-          "dollar_vol": 1936312987,
-          "adr_pct": 0.0916,
+          "price": 287.37,
+          "dollar_vol": 1974094947,
+          "adr_pct": 0.0921,
           "float": "188.2",
           "eps": "60",
           "sales": "50",
           "inst": "-0.3",
           "short": 6.2,
-          "highlight": "tight"
+          "highlight": "ma_up"
         }
       ],
       "l1": "AI",
@@ -741,14 +966,56 @@
       "l3": "Optics"
     },
     {
+      "name": "AI / Data Center / Power Semiconductors",
+      "tickers": [
+        {
+          "ticker": "WOLF",
+          "rs": 100.0,
+          "price": 29.58,
+          "dollar_vol": 71688640,
+          "adr_pct": 0.099,
+          "float": "35.3",
+          "eps": "37",
+          "sales": "-21",
+          "inst": "-2.7",
+          "short": 86.4,
+          "highlight": "short"
+        }
+      ],
+      "l1": "AI",
+      "l2": "Data Center",
+      "l3": "Power Semiconductors"
+    },
+    {
+      "name": "AI / Data Center / Servers & Storage",
+      "tickers": [
+        {
+          "ticker": "QMCO",
+          "rs": 100.0,
+          "price": 18.71,
+          "dollar_vol": 26348811,
+          "adr_pct": 0.1061,
+          "float": "24.5",
+          "eps": "67",
+          "sales": "43",
+          "inst": "+17.1",
+          "short": 24.3,
+          "highlight": "short"
+        }
+      ],
+      "l1": "AI",
+      "l2": "Data Center",
+      "l3": "Servers & Storage"
+    },
+    {
       "name": "AI / Software & Analytics",
       "tickers": [
         {
           "ticker": "APPN",
-          "rs": 96.2,
-          "price": 55.46,
-          "dollar_vol": 44616560,
-          "adr_pct": 0.0547,
+          "rs": 84.6,
+          "price": 56.49,
+          "dollar_vol": 45675880,
+          "adr_pct": 0.0549,
           "float": "36.4",
           "eps": "62",
           "sales": "25",
@@ -766,15 +1033,15 @@
       "tickers": [
         {
           "ticker": "FAMI",
-          "rs": 84.6,
-          "price": 0.26,
-          "dollar_vol": 48789795,
-          "adr_pct": 0.7804,
+          "rs": 92.3,
+          "price": 0.3,
+          "dollar_vol": 48856674,
+          "adr_pct": 0.7916,
           "float": "32.6",
           "eps": "-7877",
           "sales": "-60",
           "inst": "-17.0",
-          "short": 5.0,
+          "short": 3.5,
           "highlight": "tight",
           "ticker_color": "green"
         }
@@ -784,20 +1051,85 @@
       "l3": null
     },
     {
+      "name": "Biotech / B-Cell & Autoantibody",
+      "tickers": [
+        {
+          "ticker": "VOR",
+          "rs": 80.8,
+          "price": 23.0,
+          "dollar_vol": 34441912,
+          "adr_pct": 0.0729,
+          "float": "33.7",
+          "eps": "99",
+          "sales": null,
+          "inst": "+9.5",
+          "short": 22.2,
+          "highlight": "short",
+          "ticker_color": "green"
+        }
+      ],
+      "l1": "Biotech",
+      "l2": "B-Cell & Autoantibody",
+      "l3": null
+    },
+    {
+      "name": "Biotech / Dermatology",
+      "tickers": [
+        {
+          "ticker": "MLTX",
+          "rs": 76.9,
+          "price": 14.41,
+          "dollar_vol": 21140422,
+          "adr_pct": 0.0701,
+          "float": "75.1",
+          "eps": "15",
+          "sales": null,
+          "inst": "-2.1",
+          "short": 9.8,
+          "highlight": "tight",
+          "ticker_color": "green"
+        }
+      ],
+      "l1": "Biotech",
+      "l2": "Dermatology",
+      "l3": null
+    },
+    {
+      "name": "Biotech / GI Disorders",
+      "tickers": [
+        {
+          "ticker": "IRWD",
+          "rs": 96.2,
+          "price": 6.2,
+          "dollar_vol": 21562313,
+          "adr_pct": 0.0543,
+          "float": "159.4",
+          "eps": "55",
+          "sales": "9",
+          "inst": "-4.6",
+          "short": 10.7,
+          "highlight": "ma_up"
+        }
+      ],
+      "l1": "Biotech",
+      "l2": "GI Disorders",
+      "l3": null
+    },
+    {
       "name": "Biotech / Gene Editing",
       "tickers": [
         {
           "ticker": "BEAM",
-          "rs": 80.8,
-          "price": 26.93,
-          "dollar_vol": 55300775,
-          "adr_pct": 0.0613,
+          "rs": 92.3,
+          "price": 28.62,
+          "dollar_vol": 53408288,
+          "adr_pct": 0.0601,
           "float": "95.4",
           "eps": "-17",
           "sales": "-97",
           "inst": "+2.3",
           "short": 25.0,
-          "highlight": "tight"
+          "highlight": "short"
         }
       ],
       "l1": "Biotech",
@@ -809,16 +1141,16 @@
       "tickers": [
         {
           "ticker": "TRAX",
-          "rs": 96.2,
-          "price": 48.84,
-          "dollar_vol": 32745124,
-          "adr_pct": 0.067,
+          "rs": 100.0,
+          "price": 51.44,
+          "dollar_vol": 34040744,
+          "adr_pct": 0.0667,
           "float": "35.9",
           "eps": "27",
           "sales": null,
           "inst": "+20.5",
           "short": 8.1,
-          "highlight": "tight"
+          "highlight": "ma_up"
         }
       ],
       "l1": "Biotech",
@@ -830,16 +1162,16 @@
       "tickers": [
         {
           "ticker": "MRNA",
-          "rs": 42.3,
-          "price": 220.83,
-          "dollar_vol": 2012240439,
-          "adr_pct": 0.0697,
+          "rs": 76.9,
+          "price": 242.05,
+          "dollar_vol": 2400551180,
+          "adr_pct": 0.0756,
           "float": "370.1",
           "eps": "174",
           "sales": "29",
           "inst": "-1.7",
           "short": 8.1,
-          "highlight": null
+          "highlight": "ma_up"
         }
       ],
       "l1": "Biotech",
@@ -851,10 +1183,10 @@
       "tickers": [
         {
           "ticker": "DNLI",
-          "rs": 96.2,
-          "price": 23.43,
-          "dollar_vol": 39100927,
-          "adr_pct": 0.0445,
+          "rs": 88.5,
+          "price": 23.22,
+          "dollar_vol": 39147513,
+          "adr_pct": 0.0448,
           "float": "150.1",
           "eps": "150",
           "sales": null,
@@ -868,42 +1200,42 @@
       "l3": null
     },
     {
-      "name": "Biotech / Neuroscience",
+      "name": "Biotech / Oncology / Immuno-Oncology",
       "tickers": [
         {
-          "ticker": "AMLX",
-          "rs": 100.0,
-          "price": 34.24,
-          "dollar_vol": 42468423,
-          "adr_pct": 0.0548,
-          "float": "108.9",
-          "eps": "-4",
+          "ticker": "REPL",
+          "rs": 50.0,
+          "price": 23.61,
+          "dollar_vol": 59353641,
+          "adr_pct": 0.0564,
+          "float": "89.2",
+          "eps": "40",
           "sales": null,
-          "inst": "+14.2",
-          "short": 11.3,
-          "highlight": "ma_up"
+          "inst": "+14.4",
+          "short": 25.1,
+          "highlight": "short",
+          "ticker_color": "green"
         }
       ],
       "l1": "Biotech",
-      "l2": "Neuroscience",
-      "l3": null
+      "l2": "Oncology",
+      "l3": "Immuno-Oncology"
     },
     {
       "name": "Biotech / Oncology / Precision",
       "tickers": [
         {
           "ticker": "NUVB",
-          "rs": 92.3,
-          "price": 5.38,
-          "dollar_vol": 31090140,
-          "adr_pct": 0.0644,
+          "rs": 80.8,
+          "price": 5.45,
+          "dollar_vol": 31697150,
+          "adr_pct": 0.0647,
           "float": "253.3",
           "eps": "27",
           "sales": "243",
           "inst": "+5.8",
           "short": 22.4,
-          "highlight": "tight",
-          "ticker_color": "green"
+          "highlight": "tight"
         }
       ],
       "l1": "Biotech",
@@ -915,16 +1247,17 @@
       "tickers": [
         {
           "ticker": "VNDA",
-          "rs": 84.6,
-          "price": 5.13,
-          "dollar_vol": 16991294,
-          "adr_pct": 0.0749,
+          "rs": 80.8,
+          "price": 5.07,
+          "dollar_vol": 17401240,
+          "adr_pct": 0.0745,
           "float": "57.2",
           "eps": "2",
           "sales": "24",
           "inst": "-3.9",
           "short": 14.8,
-          "highlight": "tight"
+          "highlight": "tight",
+          "ticker_color": "green"
         }
       ],
       "l1": "Biotech",
@@ -936,17 +1269,16 @@
       "tickers": [
         {
           "ticker": "STOK",
-          "rs": 76.9,
-          "price": 35.04,
-          "dollar_vol": 37071724,
-          "adr_pct": 0.0588,
+          "rs": 46.2,
+          "price": 34.6,
+          "dollar_vol": 37700665,
+          "adr_pct": 0.0578,
           "float": "54.2",
           "eps": "-65",
           "sales": "6",
           "inst": "-5.2",
           "short": 22.2,
-          "highlight": "tight",
-          "ticker_color": "green"
+          "highlight": "tight"
         }
       ],
       "l1": "Biotech",
@@ -958,10 +1290,10 @@
       "tickers": [
         {
           "ticker": "ALKS",
-          "rs": 100.0,
-          "price": 67.91,
-          "dollar_vol": 128663227,
-          "adr_pct": 0.0462,
+          "rs": 96.2,
+          "price": 69.01,
+          "dollar_vol": 137788096,
+          "adr_pct": 0.0457,
           "float": "163.0",
           "eps": "-81",
           "sales": "22",
@@ -975,14 +1307,35 @@
       "l3": null
     },
     {
+      "name": "Biotech / Targeted Protein Degradation",
+      "tickers": [
+        {
+          "ticker": "KYMR",
+          "rs": 46.2,
+          "price": 159.0,
+          "dollar_vol": 443229997,
+          "adr_pct": 0.0611,
+          "float": "76.7",
+          "eps": "-40",
+          "sales": "-100",
+          "inst": "+8.9",
+          "short": 9.6,
+          "highlight": "tight"
+        }
+      ],
+      "l1": "Biotech",
+      "l2": "Targeted Protein Degradation",
+      "l3": null
+    },
+    {
       "name": "Cannabis / Multi-State Operators & Brands",
       "tickers": [
         {
           "ticker": "GNLN",
-          "rs": 96.2,
-          "price": 1.91,
-          "dollar_vol": 17857095,
-          "adr_pct": 0.2527,
+          "rs": 88.5,
+          "price": 1.74,
+          "dollar_vol": 17930116,
+          "adr_pct": 0.2691,
           "float": "1.0",
           "eps": "102",
           "sales": "-91",
@@ -1000,10 +1353,10 @@
       "tickers": [
         {
           "ticker": "FLNC",
-          "rs": 100.0,
-          "price": 6.26,
-          "dollar_vol": 52508037,
-          "adr_pct": 0.1082,
+          "rs": 96.2,
+          "price": 6.23,
+          "dollar_vol": 54917371,
+          "adr_pct": 0.1079,
           "float": "110.8",
           "eps": "-868",
           "sales": "-29",
@@ -1021,16 +1374,16 @@
       "tickers": [
         {
           "ticker": "VGAS",
-          "rs": 73.1,
-          "price": 1.51,
-          "dollar_vol": 19213750,
-          "adr_pct": 0.1203,
+          "rs": 69.2,
+          "price": 1.53,
+          "dollar_vol": 19219474,
+          "adr_pct": 0.1216,
           "float": "1.9",
           "eps": "29",
           "sales": null,
           "inst": "-0.3",
-          "short": 2.6,
-          "highlight": "ma_up",
+          "short": 2.5,
+          "highlight": "tight",
           "ticker_color": "green"
         }
       ],
@@ -1043,10 +1396,10 @@
       "tickers": [
         {
           "ticker": "FIGS",
-          "rs": 100.0,
-          "price": 22.51,
-          "dollar_vol": 65954316,
-          "adr_pct": 0.0493,
+          "rs": 76.9,
+          "price": 22.16,
+          "dollar_vol": 66653994,
+          "adr_pct": 0.0496,
           "float": "150.3",
           "eps": "107",
           "sales": "26",
@@ -1060,20 +1413,42 @@
       "l3": "Athletic"
     },
     {
+      "name": "Consumer / Health & Wellness",
+      "tickers": [
+        {
+          "ticker": "BYND",
+          "rs": 76.9,
+          "price": 7.95,
+          "dollar_vol": 20104200,
+          "adr_pct": 0.1923,
+          "float": "16.9",
+          "eps": "90",
+          "sales": "-8",
+          "inst": "+1.3",
+          "short": 39.8,
+          "highlight": "short"
+        }
+      ],
+      "l1": "Consumer",
+      "l2": "Health & Wellness",
+      "l3": null
+    },
+    {
       "name": "Consumer / Protein & Nutrition",
       "tickers": [
         {
           "ticker": "BRBR",
-          "rs": 96.2,
-          "price": 17.78,
-          "dollar_vol": 77697040,
-          "adr_pct": 0.0667,
+          "rs": 88.5,
+          "price": 17.47,
+          "dollar_vol": 71004672,
+          "adr_pct": 0.0643,
           "float": "114.2",
           "eps": "-36",
           "sales": "7",
           "inst": "-4.1",
           "short": 9.6,
-          "highlight": "tight"
+          "highlight": "tight",
+          "ticker_color": "green"
         }
       ],
       "l1": "Consumer",
@@ -1085,16 +1460,17 @@
       "tickers": [
         {
           "ticker": "SG",
-          "rs": 57.7,
-          "price": 12.5,
-          "dollar_vol": 60832389,
-          "adr_pct": 0.0639,
+          "rs": 42.3,
+          "price": 12.35,
+          "dollar_vol": 59930746,
+          "adr_pct": 0.0623,
           "float": "100.5",
           "eps": "16",
           "sales": "2",
           "inst": "-0.6",
           "short": 20.4,
-          "highlight": "short"
+          "highlight": "short",
+          "ticker_color": "green"
         }
       ],
       "l1": "Consumer",
@@ -1106,10 +1482,10 @@
       "tickers": [
         {
           "ticker": "S",
-          "rs": 92.3,
-          "price": 31.85,
-          "dollar_vol": 410274067,
-          "adr_pct": 0.0582,
+          "rs": 80.8,
+          "price": 32.06,
+          "dollar_vol": 412689560,
+          "adr_pct": 0.0547,
           "float": "324.0",
           "eps": "35",
           "sales": "22",
@@ -1123,21 +1499,41 @@
       "l3": null
     },
     {
+      "name": "Cybersecurity / Identity",
+      "tickers": [
+        {
+          "ticker": "SAIL",
+          "rs": 88.5,
+          "price": 25.68,
+          "dollar_vol": 204785355,
+          "adr_pct": 0.0736,
+          "float": "75.3",
+          "eps": "-36",
+          "sales": "17",
+          "inst": "+1.8",
+          "short": 29.6,
+          "highlight": "tight"
+        }
+      ],
+      "l1": "Cybersecurity",
+      "l2": "Identity",
+      "l3": null
+    },
+    {
       "name": "Cybersecurity / Public Safety Tech",
       "tickers": [
         {
           "ticker": "AXON",
-          "rs": 88.5,
-          "price": 391.28,
-          "dollar_vol": 532532045,
-          "adr_pct": 0.0594,
+          "rs": 100.0,
+          "price": 414.61,
+          "dollar_vol": 550364150,
+          "adr_pct": 0.0621,
           "float": "76.5",
           "eps": "2542",
           "sales": "28",
           "inst": "-3.4",
           "short": 7.2,
-          "highlight": "tight",
-          "ticker_color": "green"
+          "highlight": "tight"
         }
       ],
       "l1": "Cybersecurity",
@@ -1149,15 +1545,15 @@
       "tickers": [
         {
           "ticker": "EZGO",
-          "rs": 65.4,
-          "price": 4.91,
-          "dollar_vol": 32861830,
-          "adr_pct": 0.2413,
-          "float": null,
+          "rs": 57.7,
+          "price": 4.54,
+          "dollar_vol": 32864912,
+          "adr_pct": 0.2396,
+          "float": "2.3",
           "eps": null,
           "sales": null,
           "inst": "+0.0",
-          "short": null,
+          "short": 0.4,
           "highlight": "tight",
           "ticker_color": "green"
         }
@@ -1171,20 +1567,41 @@
       "tickers": [
         {
           "ticker": "LIFE",
-          "rs": 96.2,
-          "price": 40.91,
-          "dollar_vol": 68171879,
-          "adr_pct": 0.0701,
+          "rs": 92.3,
+          "price": 42.19,
+          "dollar_vol": 72277722,
+          "adr_pct": 0.0707,
           "float": "16.8",
           "eps": "-72",
           "sales": "151",
           "inst": "+53.3",
           "short": 19.0,
-          "highlight": "ma_split"
+          "highlight": "tight"
         }
       ],
       "l1": "Fintech & Crypto",
       "l2": "Insurtech",
+      "l3": null
+    },
+    {
+      "name": "Fintech & Crypto / Neobanks & Digital Lending",
+      "tickers": [
+        {
+          "ticker": "QFIN",
+          "rs": 92.3,
+          "price": 6.74,
+          "dollar_vol": 21269563,
+          "adr_pct": 0.0771,
+          "float": "111.0",
+          "eps": "-69",
+          "sales": "-37",
+          "inst": "+1.7",
+          "short": 3.5,
+          "highlight": "tight"
+        }
+      ],
+      "l1": "Fintech & Crypto",
+      "l2": "Neobanks & Digital Lending",
       "l3": null
     },
     {
@@ -1193,15 +1610,15 @@
         {
           "ticker": "UPBD",
           "rs": 100.0,
-          "price": 31.37,
-          "dollar_vol": 42112527,
-          "adr_pct": 0.0477,
+          "price": 33.72,
+          "dollar_vol": 43318946,
+          "adr_pct": 0.0491,
           "float": "55.8",
           "eps": "160",
           "sales": "-2",
           "inst": "+3.9",
           "short": 14.7,
-          "highlight": "tight"
+          "highlight": "ma_up"
         }
       ],
       "l1": "Fintech & Crypto",
@@ -1213,10 +1630,10 @@
       "tickers": [
         {
           "ticker": "AZTA",
-          "rs": 100.0,
-          "price": 48.87,
-          "dollar_vol": 35269910,
-          "adr_pct": 0.05,
+          "rs": 96.2,
+          "price": 49.95,
+          "dollar_vol": 35700224,
+          "adr_pct": 0.0478,
           "float": "41.3",
           "eps": "-106",
           "sales": "5",
@@ -1234,16 +1651,16 @@
       "tickers": [
         {
           "ticker": "VCYT",
-          "rs": 96.2,
-          "price": 33.02,
-          "dollar_vol": 60245032,
-          "adr_pct": 0.0528,
+          "rs": 92.3,
+          "price": 33.65,
+          "dollar_vol": 59551219,
+          "adr_pct": 0.0508,
           "float": "79.2",
           "eps": "58",
           "sales": "15",
           "inst": "-0.3",
           "short": 9.1,
-          "highlight": "ma_split"
+          "highlight": "tight"
         }
       ],
       "l1": "Healthcare",
@@ -1255,16 +1672,16 @@
       "tickers": [
         {
           "ticker": "ARDT",
-          "rs": 96.2,
-          "price": 17.49,
-          "dollar_vol": 22635941,
-          "adr_pct": 0.0431,
+          "rs": 92.3,
+          "price": 17.96,
+          "dollar_vol": 18349124,
+          "adr_pct": 0.0418,
           "float": "22.0",
           "eps": "289",
           "sales": "3",
           "inst": "+0.2",
           "short": 8.0,
-          "highlight": "tight"
+          "highlight": "ma_up"
         }
       ],
       "l1": "Healthcare",
@@ -1276,17 +1693,16 @@
       "tickers": [
         {
           "ticker": "MEDS",
-          "rs": 42.3,
-          "price": 1.03,
-          "dollar_vol": 17483682,
-          "adr_pct": 0.2448,
+          "rs": 34.6,
+          "price": 1.01,
+          "dollar_vol": 17400937,
+          "adr_pct": 0.2284,
           "float": "2.9",
           "eps": "114",
           "sales": "-11",
           "inst": "+4.9",
           "short": 48.8,
-          "highlight": "short",
-          "ticker_color": "green"
+          "highlight": "short"
         }
       ],
       "l1": "Healthcare",
@@ -1298,17 +1714,16 @@
       "tickers": [
         {
           "ticker": "BHC",
-          "rs": 80.8,
-          "price": 8.62,
-          "dollar_vol": 31634008,
-          "adr_pct": 0.0462,
+          "rs": 34.6,
+          "price": 8.54,
+          "dollar_vol": 30256318,
+          "adr_pct": 0.0456,
           "float": "331.6",
           "eps": "140",
           "sales": "10",
           "inst": "-1.9",
           "short": 2.2,
-          "highlight": "tight",
-          "ticker_color": "green"
+          "highlight": "ma_up"
         }
       ],
       "l1": "Healthcare",
@@ -1320,17 +1735,16 @@
       "tickers": [
         {
           "ticker": "CIRC",
-          "rs": 53.8,
-          "price": 0.24,
-          "dollar_vol": 15114490,
-          "adr_pct": 0.3549,
+          "rs": 57.7,
+          "price": 0.26,
+          "dollar_vol": 15128483,
+          "adr_pct": 0.3603,
           "float": "62.5",
           "eps": "-367",
           "sales": "192",
           "inst": "-3.9",
           "short": 0.3,
-          "highlight": "tight",
-          "ticker_color": "green"
+          "highlight": "tight"
         }
       ],
       "l1": "Healthcare",
@@ -1338,25 +1752,45 @@
       "l3": null
     },
     {
-      "name": "Industrials / Wood Products",
+      "name": "Industrials / Distribution Technology",
       "tickers": [
         {
-          "ticker": "NWGL",
-          "rs": 96.2,
-          "price": 3.26,
-          "dollar_vol": 16957956,
-          "adr_pct": 0.3512,
-          "float": null,
-          "eps": "-3153",
-          "sales": "-64",
-          "inst": "-16.6",
-          "short": null,
-          "highlight": null,
-          "ticker_color": "green"
+          "ticker": "GPGI",
+          "rs": 92.3,
+          "price": 16.94,
+          "dollar_vol": 24868929,
+          "adr_pct": 0.0501,
+          "float": "180.6",
+          "eps": "116",
+          "sales": null,
+          "inst": "-2.0",
+          "short": 12.5,
+          "highlight": "ma_up"
         }
       ],
       "l1": "Industrials",
-      "l2": "Wood Products",
+      "l2": "Distribution Technology",
+      "l3": null
+    },
+    {
+      "name": "Industrials / Workplace Services & Uniforms",
+      "tickers": [
+        {
+          "ticker": "VSTS",
+          "rs": 92.3,
+          "price": 17.05,
+          "dollar_vol": 31962395,
+          "adr_pct": 0.0459,
+          "float": "129.2",
+          "eps": "222",
+          "sales": "-7",
+          "inst": "+4.6",
+          "short": 6.8,
+          "highlight": "ma_up"
+        }
+      ],
+      "l1": "Industrials",
+      "l2": "Workplace Services & Uniforms",
       "l3": null
     },
     {
@@ -1364,10 +1798,10 @@
       "tickers": [
         {
           "ticker": "IRTC",
-          "rs": 100.0,
-          "price": 116.0,
-          "dollar_vol": 79224729,
-          "adr_pct": 0.0462,
+          "rs": 84.6,
+          "price": 114.43,
+          "dollar_vol": 76993144,
+          "adr_pct": 0.043,
           "float": "32.9",
           "eps": "-457",
           "sales": "15",
@@ -1386,15 +1820,15 @@
         {
           "ticker": "BBNX",
           "rs": 96.2,
-          "price": 23.47,
-          "dollar_vol": 25939829,
-          "adr_pct": 0.0996,
+          "price": 24.68,
+          "dollar_vol": 27153359,
+          "adr_pct": 0.0982,
           "float": "46.8",
           "eps": "-61",
           "sales": "30",
           "inst": "+18.2",
           "short": 11.7,
-          "highlight": "ma_up"
+          "highlight": "tight"
         }
       ],
       "l1": "MedTech",
@@ -1406,10 +1840,10 @@
       "tickers": [
         {
           "ticker": "GKOS",
-          "rs": 100.0,
-          "price": 267.82,
-          "dollar_vol": 343498808,
-          "adr_pct": 0.0433,
+          "rs": 76.9,
+          "price": 262.2,
+          "dollar_vol": 348309550,
+          "adr_pct": 0.043,
           "float": "56.9",
           "eps": "112",
           "sales": "58",
@@ -1428,9 +1862,9 @@
         {
           "ticker": "VIVS",
           "rs": 30.8,
-          "price": 3.21,
-          "dollar_vol": 15552163,
-          "adr_pct": 0.2162,
+          "price": 3.36,
+          "dollar_vol": 15556335,
+          "adr_pct": 0.2153,
           "float": "0.8",
           "eps": "97",
           "sales": "82",
@@ -1448,16 +1882,17 @@
       "tickers": [
         {
           "ticker": "ENOV",
-          "rs": 100.0,
-          "price": 28.28,
-          "dollar_vol": 26757627,
-          "adr_pct": 0.0484,
+          "rs": 57.7,
+          "price": 27.61,
+          "dollar_vol": 27508788,
+          "adr_pct": 0.0483,
           "float": "56.3",
           "eps": "101",
           "sales": "2",
           "inst": "-2.1",
           "short": 15.7,
-          "highlight": "ma_up"
+          "highlight": "ma_up",
+          "ticker_color": "green"
         }
       ],
       "l1": "MedTech",
@@ -1469,16 +1904,17 @@
       "tickers": [
         {
           "ticker": "ASPI",
-          "rs": 84.6,
-          "price": 2.67,
-          "dollar_vol": 15173059,
-          "adr_pct": 0.1971,
+          "rs": 73.1,
+          "price": 2.66,
+          "dollar_vol": 15218803,
+          "adr_pct": 0.1918,
           "float": "139.1",
           "eps": "-46",
           "sales": "5",
           "inst": "+0.8",
           "short": 22.7,
-          "highlight": "tight"
+          "highlight": "tight",
+          "ticker_color": "green"
         }
       ],
       "l1": "Nuclear",
@@ -1490,10 +1926,10 @@
       "tickers": [
         {
           "ticker": "BORR",
-          "rs": 100.0,
-          "price": 4.57,
-          "dollar_vol": 43584590,
-          "adr_pct": 0.0647,
+          "rs": 92.3,
+          "price": 4.65,
+          "dollar_vol": 43207532,
+          "adr_pct": 0.0615,
           "float": "255.3",
           "eps": "-227",
           "sales": "-5",
@@ -1512,9 +1948,9 @@
         {
           "ticker": "FRVO",
           "rs": 100.0,
-          "price": 16.55,
-          "dollar_vol": 99843357,
-          "adr_pct": 0.1028,
+          "price": 18.08,
+          "dollar_vol": 114046807,
+          "adr_pct": 0.104,
           "float": "182.7",
           "eps": "-79",
           "sales": null,
@@ -1528,58 +1964,14 @@
       "l3": null
     },
     {
-      "name": "Quantum Computing / Post-Quantum Cryptography",
-      "tickers": [
-        {
-          "ticker": "LAES",
-          "rs": 73.1,
-          "price": 3.0,
-          "dollar_vol": 158926895,
-          "adr_pct": 0.2077,
-          "float": "217.0",
-          "eps": "26",
-          "sales": "131",
-          "inst": "+1.0",
-          "short": 4.7,
-          "highlight": "tight",
-          "ticker_color": "green"
-        }
-      ],
-      "l1": "Quantum Computing",
-      "l2": "Post-Quantum Cryptography",
-      "l3": null
-    },
-    {
-      "name": "Real Estate / Healthcare REIT",
-      "tickers": [
-        {
-          "ticker": "MPT",
-          "rs": 80.8,
-          "price": 1.89,
-          "dollar_vol": 43163291,
-          "adr_pct": 0.0896,
-          "float": "483.3",
-          "eps": "360",
-          "sales": "5",
-          "inst": "+0.1",
-          "short": 27.5,
-          "highlight": "short",
-          "ticker_color": "green"
-        }
-      ],
-      "l1": "Real Estate",
-      "l2": "Healthcare REIT",
-      "l3": null
-    },
-    {
       "name": "Retail (Multi-Category) / Specialty Apparel",
       "tickers": [
         {
           "ticker": "ANF",
-          "rs": 96.2,
-          "price": 181.77,
-          "dollar_vol": 255600779,
-          "adr_pct": 0.0555,
+          "rs": 80.8,
+          "price": 182.29,
+          "dollar_vol": 254730580,
+          "adr_pct": 0.0539,
           "float": "40.8",
           "eps": "62",
           "sales": "11",
@@ -1598,16 +1990,16 @@
       "tickers": [
         {
           "ticker": "AGLT",
-          "rs": 88.5,
-          "price": 10.28,
-          "dollar_vol": 29354525,
-          "adr_pct": 0.1497,
+          "rs": 100.0,
+          "price": 12.73,
+          "dollar_vol": 33770788,
+          "adr_pct": 0.1558,
           "float": "38.9",
           "eps": "327450",
           "sales": null,
-          "inst": "+2.7",
-          "short": 10.0,
-          "highlight": "tight"
+          "inst": "+3.8",
+          "short": 9.8,
+          "highlight": "ma_up"
         }
       ],
       "l1": "Robotics",
@@ -1619,10 +2011,10 @@
       "tickers": [
         {
           "ticker": "GDYN",
-          "rs": 80.8,
-          "price": 14.33,
-          "dollar_vol": 21826798,
-          "adr_pct": 0.0445,
+          "rs": 88.5,
+          "price": 14.84,
+          "dollar_vol": 21318580,
+          "adr_pct": 0.044,
           "float": "61.6",
           "eps": "450",
           "sales": "10",
@@ -1640,16 +2032,16 @@
       "tickers": [
         {
           "ticker": "AMPL",
-          "rs": 73.1,
-          "price": 18.32,
-          "dollar_vol": 38523948,
-          "adr_pct": 0.0552,
+          "rs": 84.6,
+          "price": 19.22,
+          "dollar_vol": 38433059,
+          "adr_pct": 0.056,
           "float": "86.1",
           "eps": "-8",
           "sales": "25",
           "inst": "+4.0",
           "short": 9.5,
-          "highlight": "ma_up"
+          "highlight": "tight"
         }
       ],
       "l1": "Software & Internet",
@@ -1657,35 +2049,14 @@
       "l3": null
     },
     {
-      "name": "Software & Internet / Dating",
-      "tickers": [
-        {
-          "ticker": "GRND",
-          "rs": 96.2,
-          "price": 17.58,
-          "dollar_vol": 26440031,
-          "adr_pct": 0.0498,
-          "float": "26.9",
-          "eps": "-124",
-          "sales": "22",
-          "inst": "-5.1",
-          "short": 29.3,
-          "highlight": "tight"
-        }
-      ],
-      "l1": "Software & Internet",
-      "l2": "Dating",
-      "l3": null
-    },
-    {
       "name": "Software & Internet / Gaming",
       "tickers": [
         {
           "ticker": "RBLX",
-          "rs": 88.5,
-          "price": 69.46,
-          "dollar_vol": 705640135,
-          "adr_pct": 0.061,
+          "rs": 84.6,
+          "price": 71.48,
+          "dollar_vol": 718126059,
+          "adr_pct": 0.0584,
           "float": "634.9",
           "eps": "14",
           "sales": "16",
@@ -1699,14 +2070,35 @@
       "l3": null
     },
     {
+      "name": "Software & Internet / Travel Tech",
+      "tickers": [
+        {
+          "ticker": "NAVN",
+          "rs": 76.9,
+          "price": 31.69,
+          "dollar_vol": 133001185,
+          "adr_pct": 0.056,
+          "float": "126.1",
+          "eps": "96",
+          "sales": "40",
+          "inst": "+6.2",
+          "short": 8.5,
+          "highlight": "tight"
+        }
+      ],
+      "l1": "Software & Internet",
+      "l2": "Travel Tech",
+      "l3": null
+    },
+    {
       "name": "Specialty Chemicals / Specialty Materials",
       "tickers": [
         {
           "ticker": "CNEY",
-          "rs": 100.0,
-          "price": 2.8,
-          "dollar_vol": 43728906,
-          "adr_pct": 0.3583,
+          "rs": 88.5,
+          "price": 2.78,
+          "dollar_vol": 46773419,
+          "adr_pct": 0.3655,
           "float": "7.6",
           "eps": "-173",
           "sales": "8",
@@ -1725,19 +2117,62 @@
         {
           "ticker": "ADTN",
           "rs": 100.0,
-          "price": 6.05,
-          "dollar_vol": 16771456,
-          "adr_pct": 0.0892,
+          "price": 6.63,
+          "dollar_vol": 17805165,
+          "adr_pct": 0.0905,
           "float": "74.8",
           "eps": "17",
           "sales": "1",
           "inst": "-3.2",
           "short": 17.4,
-          "highlight": "tight"
+          "highlight": "ma_split"
         }
       ],
       "l1": "Telecom",
       "l2": "Fiber",
+      "l3": null
+    },
+    {
+      "name": "Telecom / High-Speed Video & Data",
+      "tickers": [
+        {
+          "ticker": "CHTR",
+          "rs": 73.1,
+          "price": 173.14,
+          "dollar_vol": 530070108,
+          "adr_pct": 0.054,
+          "float": "101.3",
+          "eps": "-346",
+          "sales": "9",
+          "inst": "+19.5",
+          "short": 16.0,
+          "highlight": "tight",
+          "ticker_color": "green"
+        }
+      ],
+      "l1": "Telecom",
+      "l2": "High-Speed Video & Data",
+      "l3": null
+    },
+    {
+      "name": "Uncategorized",
+      "tickers": [
+        {
+          "ticker": "WIMI",
+          "rs": 100.0,
+          "price": 2.29,
+          "dollar_vol": 24020077,
+          "adr_pct": 0.2293,
+          "float": "15.3",
+          "eps": null,
+          "sales": null,
+          "inst": "+3.2",
+          "short": 1.7,
+          "highlight": "ma_up"
+        }
+      ],
+      "l1": "Singleton",
+      "l2": null,
       "l3": null
     }
   ],
@@ -1759,22 +2194,22 @@
         8.0
       ]
     },
-    "n_candidates": 89,
-    "n_floor_dropped": 61,
+    "n_candidates": 114,
+    "n_floor_dropped": 70,
     "n_no_weekly": 0,
     "n_no_daily": 0,
     "tickers": [
       {
         "ticker": "AKAM",
-        "d_daily": 1.45,
-        "d_weekly": 1.39,
+        "d_daily": 1.62,
+        "d_weekly": 1.69,
         "zone_daily": "band",
         "zone_weekly": "normal",
         "state": "buy_area",
         "vars": null,
-        "rs": 100.0,
+        "rs": 84.6,
         "tight": true,
-        "tight_len": 9,
+        "tight_len": 10,
         "highlight": "tight",
         "ticker_color": null,
         "leaves": [
@@ -1783,13 +2218,13 @@
       },
       {
         "ticker": "ALKS",
-        "d_daily": 5.28,
-        "d_weekly": 6.54,
+        "d_daily": 5.03,
+        "d_weekly": 6.77,
         "zone_daily": "above",
         "zone_weekly": "extended",
         "state": "extended",
         "vars": null,
-        "rs": 100.0,
+        "rs": 96.2,
         "tight": false,
         "tight_len": null,
         "highlight": "ma_up",
@@ -1800,13 +2235,13 @@
       },
       {
         "ticker": "ANF",
-        "d_daily": 0.95,
-        "d_weekly": 3.85,
+        "d_daily": 0.96,
+        "d_weekly": 4.12,
         "zone_daily": "band",
-        "zone_weekly": "normal",
-        "state": "buy_area",
+        "zone_weekly": "extended",
+        "state": "buy_stretched",
         "vars": null,
-        "rs": 96.2,
+        "rs": 80.8,
         "tight": true,
         "tight_len": 10,
         "highlight": "tight",
@@ -1816,34 +2251,51 @@
         ]
       },
       {
-        "ticker": "AXON",
-        "d_daily": 0.96,
-        "d_weekly": -1.08,
+        "ticker": "AVAV",
+        "d_daily": 1.6,
+        "d_weekly": 0.06,
         "zone_daily": "band",
-        "zone_weekly": "below",
-        "state": "weekly_broken",
+        "zone_weekly": "normal",
+        "state": "buy_area",
         "vars": null,
-        "rs": 88.5,
+        "rs": 84.6,
+        "tight": false,
+        "tight_len": null,
+        "highlight": "ma_up",
+        "ticker_color": null,
+        "leaves": [
+          "Defense & Aerospace / Drones"
+        ]
+      },
+      {
+        "ticker": "AXON",
+        "d_daily": 1.92,
+        "d_weekly": 0.01,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 100.0,
         "tight": true,
-        "tight_len": 7,
+        "tight_len": 8,
         "highlight": "tight",
-        "ticker_color": "green",
+        "ticker_color": null,
         "leaves": [
           "Cybersecurity / Public Safety Tech"
         ]
       },
       {
         "ticker": "BB",
-        "d_daily": 2.01,
-        "d_weekly": 3.81,
+        "d_daily": 2.23,
+        "d_weekly": 4.24,
         "zone_daily": "above",
-        "zone_weekly": "normal",
-        "state": "above",
+        "zone_weekly": "extended",
+        "state": "extended",
         "vars": null,
-        "rs": 100.0,
-        "tight": true,
-        "tight_len": 10,
-        "highlight": "tight",
+        "rs": 96.2,
+        "tight": false,
+        "tight_len": null,
+        "highlight": "ma_up",
         "ticker_color": null,
         "leaves": [
           "Cybersecurity / Data Security"
@@ -1851,9 +2303,9 @@
       },
       {
         "ticker": "CBRS",
-        "d_daily": 1.74,
-        "d_weekly": -1.26,
-        "zone_daily": "band",
+        "d_daily": 2.5,
+        "d_weekly": -0.21,
+        "zone_daily": "above",
         "zone_weekly": "below",
         "state": "weekly_broken",
         "vars": null,
@@ -1867,60 +2319,213 @@
         ]
       },
       {
-        "ticker": "CHYM",
-        "d_daily": 0.06,
-        "d_weekly": 2.7,
+        "ticker": "CDNA",
+        "d_daily": 1.59,
+        "d_weekly": 4.79,
+        "zone_daily": "band",
+        "zone_weekly": "extended",
+        "state": "buy_stretched",
+        "vars": null,
+        "rs": 96.2,
+        "tight": false,
+        "tight_len": null,
+        "highlight": "ma_up",
+        "ticker_color": null,
+        "leaves": [
+          "Biotech / Genomics & Diagnostics Platforms"
+        ]
+      },
+      {
+        "ticker": "CHTR",
+        "d_daily": 1.51,
+        "d_weekly": 3.47,
         "zone_daily": "band",
         "zone_weekly": "normal",
         "state": "buy_area",
         "vars": null,
-        "rs": 88.5,
+        "rs": 73.1,
         "tight": true,
-        "tight_len": 5,
+        "tight_len": 8,
         "highlight": "tight",
         "ticker_color": "green",
         "leaves": [
-          "Fintech & Crypto / Neobanks & Digital Lending"
+          "Telecom / High-Speed Video & Data"
+        ]
+      },
+      {
+        "ticker": "CHWY",
+        "d_daily": 1.5,
+        "d_weekly": 2.32,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 76.9,
+        "tight": true,
+        "tight_len": 3,
+        "highlight": "tight",
+        "ticker_color": null,
+        "leaves": [
+          "Software & Internet / E-commerce"
         ]
       },
       {
         "ticker": "COHR",
-        "d_daily": 0.86,
-        "d_weekly": 0.04,
+        "d_daily": 1.96,
+        "d_weekly": 1.22,
         "zone_daily": "band",
         "zone_weekly": "normal",
         "state": "buy_area",
         "vars": null,
         "rs": 100.0,
-        "tight": true,
-        "tight_len": 10,
-        "highlight": "tight",
+        "tight": false,
+        "tight_len": null,
+        "highlight": "ma_up",
         "ticker_color": null,
         "leaves": [
           "AI / Data Center / Optics"
         ]
       },
       {
+        "ticker": "CPNG",
+        "d_daily": 1.5,
+        "d_weekly": 2.71,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 80.8,
+        "tight": true,
+        "tight_len": 8,
+        "highlight": "tight",
+        "ticker_color": null,
+        "leaves": [
+          "Software & Internet / E-commerce"
+        ]
+      },
+      {
         "ticker": "CSCO",
-        "d_daily": 2.04,
-        "d_weekly": 2.66,
+        "d_daily": 2.66,
+        "d_weekly": 3.44,
         "zone_daily": "above",
         "zone_weekly": "normal",
         "state": "above",
         "vars": null,
         "rs": 100.0,
-        "tight": true,
-        "tight_len": 7,
-        "highlight": "tight",
+        "tight": false,
+        "tight_len": null,
+        "highlight": "ma_up",
         "ticker_color": null,
         "leaves": [
           "AI / Data Center / Networking & Connectivity"
         ]
       },
       {
+        "ticker": "ERAS",
+        "d_daily": 1.45,
+        "d_weekly": 2.66,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 96.2,
+        "tight": true,
+        "tight_len": 3,
+        "highlight": "tight",
+        "ticker_color": null,
+        "leaves": [
+          "Biotech / Oncology / RAS Inhibitors"
+        ]
+      },
+      {
         "ticker": "FFIV",
-        "d_daily": 2.28,
-        "d_weekly": 2.04,
+        "d_daily": 2.22,
+        "d_weekly": 2.19,
+        "zone_daily": "above",
+        "zone_weekly": "normal",
+        "state": "above",
+        "vars": null,
+        "rs": 96.2,
+        "tight": false,
+        "tight_len": null,
+        "highlight": "ma_up",
+        "ticker_color": null,
+        "leaves": [
+          "Cybersecurity / Network"
+        ]
+      },
+      {
+        "ticker": "FRVO",
+        "d_daily": 3.83,
+        "d_weekly": 1.76,
+        "zone_daily": "above",
+        "zone_weekly": "normal",
+        "state": "above",
+        "vars": null,
+        "rs": 100.0,
+        "tight": false,
+        "tight_len": null,
+        "highlight": "ma_up",
+        "ticker_color": null,
+        "leaves": [
+          "Power & Utilities / Renewable Utilities"
+        ]
+      },
+      {
+        "ticker": "FTNT",
+        "d_daily": 1.58,
+        "d_weekly": 2.22,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 92.3,
+        "tight": true,
+        "tight_len": 7,
+        "highlight": "tight",
+        "ticker_color": null,
+        "leaves": [
+          "Cybersecurity / Network"
+        ]
+      },
+      {
+        "ticker": "GKOS",
+        "d_daily": 0.55,
+        "d_weekly": 4.46,
+        "zone_daily": "band",
+        "zone_weekly": "extended",
+        "state": "buy_stretched",
+        "vars": null,
+        "rs": 76.9,
+        "tight": true,
+        "tight_len": 4,
+        "highlight": "tight",
+        "ticker_color": null,
+        "leaves": [
+          "MedTech / Eye Care"
+        ]
+      },
+      {
+        "ticker": "IONQ",
+        "d_daily": 1.17,
+        "d_weekly": -0.41,
+        "zone_daily": "band",
+        "zone_weekly": "below",
+        "state": "weekly_broken",
+        "vars": null,
+        "rs": 92.3,
+        "tight": true,
+        "tight_len": 10,
+        "highlight": "tight",
+        "ticker_color": null,
+        "leaves": [
+          "Quantum Computing / Processing Hardware"
+        ]
+      },
+      {
+        "ticker": "JBL",
+        "d_daily": 3.96,
+        "d_weekly": 2.12,
         "zone_daily": "above",
         "zone_weekly": "normal",
         "state": "above",
@@ -1931,52 +2536,18 @@
         "highlight": "ma_split",
         "ticker_color": null,
         "leaves": [
-          "Cybersecurity / Network"
-        ]
-      },
-      {
-        "ticker": "FTNT",
-        "d_daily": 1.26,
-        "d_weekly": 1.77,
-        "zone_daily": "band",
-        "zone_weekly": "normal",
-        "state": "buy_area",
-        "vars": null,
-        "rs": 96.2,
-        "tight": true,
-        "tight_len": 6,
-        "highlight": "tight",
-        "ticker_color": null,
-        "leaves": [
-          "Cybersecurity / Network"
-        ]
-      },
-      {
-        "ticker": "GKOS",
-        "d_daily": 1.15,
-        "d_weekly": 5.16,
-        "zone_daily": "band",
-        "zone_weekly": "extended",
-        "state": "buy_stretched",
-        "vars": null,
-        "rs": 100.0,
-        "tight": true,
-        "tight_len": 3,
-        "highlight": "tight",
-        "ticker_color": null,
-        "leaves": [
-          "MedTech / Eye Care"
+          "AI / Data Center / Networking & Connectivity"
         ]
       },
       {
         "ticker": "KOD",
-        "d_daily": 2.35,
-        "d_weekly": 6.22,
+        "d_daily": 2.13,
+        "d_weekly": 5.86,
         "zone_daily": "above",
         "zone_weekly": "extended",
         "state": "extended",
         "vars": null,
-        "rs": 100.0,
+        "rs": 96.2,
         "tight": false,
         "tight_len": null,
         "highlight": "ma_up",
@@ -1986,14 +2557,31 @@
         ]
       },
       {
-        "ticker": "LAES",
-        "d_daily": 0.33,
-        "d_weekly": 0.91,
+        "ticker": "KYMR",
+        "d_daily": 0.4,
+        "d_weekly": 3.55,
         "zone_daily": "band",
         "zone_weekly": "normal",
         "state": "buy_area",
         "vars": null,
-        "rs": 73.1,
+        "rs": 46.2,
+        "tight": true,
+        "tight_len": 6,
+        "highlight": "tight",
+        "ticker_color": null,
+        "leaves": [
+          "Biotech / Targeted Protein Degradation"
+        ]
+      },
+      {
+        "ticker": "LAES",
+        "d_daily": 0.18,
+        "d_weekly": 0.8,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 57.7,
         "tight": true,
         "tight_len": 10,
         "highlight": "tight",
@@ -2004,11 +2592,11 @@
       },
       {
         "ticker": "LSCC",
-        "d_daily": 2.94,
-        "d_weekly": 3.9,
+        "d_daily": 3.31,
+        "d_weekly": 4.48,
         "zone_daily": "above",
-        "zone_weekly": "normal",
-        "state": "above",
+        "zone_weekly": "extended",
+        "state": "extended",
         "vars": null,
         "rs": 100.0,
         "tight": false,
@@ -2021,15 +2609,15 @@
       },
       {
         "ticker": "MOD",
-        "d_daily": 4.33,
-        "d_weekly": 5.32,
+        "d_daily": 4.03,
+        "d_weekly": 5.47,
         "zone_daily": "above",
         "zone_weekly": "extended",
         "state": "extended",
         "vars": null,
-        "rs": 96.2,
+        "rs": 80.8,
         "tight": true,
-        "tight_len": 6,
+        "tight_len": 7,
         "highlight": "tight",
         "ticker_color": null,
         "leaves": [
@@ -2038,30 +2626,64 @@
       },
       {
         "ticker": "MRNA",
-        "d_daily": -0.76,
-        "d_weekly": 2.04,
-        "zone_daily": "under",
+        "d_daily": 0.41,
+        "d_weekly": 2.66,
+        "zone_daily": "band",
         "zone_weekly": "normal",
-        "state": "under_daily",
+        "state": "buy_area",
         "vars": null,
-        "rs": 42.3,
+        "rs": 76.9,
         "tight": false,
         "tight_len": null,
-        "highlight": null,
+        "highlight": "ma_up",
         "ticker_color": null,
         "leaves": [
           "Biotech / Infectious Disease & Vaccines"
         ]
       },
       {
+        "ticker": "NAVN",
+        "d_daily": 0.99,
+        "d_weekly": 2.89,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 76.9,
+        "tight": true,
+        "tight_len": 6,
+        "highlight": "tight",
+        "ticker_color": null,
+        "leaves": [
+          "Software & Internet / Travel Tech"
+        ]
+      },
+      {
+        "ticker": "NET",
+        "d_daily": 1.16,
+        "d_weekly": 2.07,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 92.3,
+        "tight": false,
+        "tight_len": null,
+        "highlight": "ma_up",
+        "ticker_color": null,
+        "leaves": [
+          "Cybersecurity / Edge Security & Zero Trust"
+        ]
+      },
+      {
         "ticker": "NTSK",
-        "d_daily": 1.57,
-        "d_weekly": 4.31,
+        "d_daily": 1.49,
+        "d_weekly": 4.29,
         "zone_daily": "band",
         "zone_weekly": "extended",
         "state": "buy_stretched",
         "vars": null,
-        "rs": 96.2,
+        "rs": 88.5,
         "tight": true,
         "tight_len": 10,
         "highlight": "tight",
@@ -2072,13 +2694,13 @@
       },
       {
         "ticker": "PANW",
-        "d_daily": 1.33,
-        "d_weekly": 2.95,
+        "d_daily": 1.59,
+        "d_weekly": 3.4,
         "zone_daily": "band",
         "zone_weekly": "normal",
         "state": "buy_area",
         "vars": null,
-        "rs": 100.0,
+        "rs": 92.3,
         "tight": true,
         "tight_len": 10,
         "highlight": "tight",
@@ -2088,14 +2710,31 @@
         ]
       },
       {
-        "ticker": "QNT",
-        "d_daily": 1.24,
-        "d_weekly": 1.31,
+        "ticker": "QLYS",
+        "d_daily": 0.27,
+        "d_weekly": 2.15,
         "zone_daily": "band",
         "zone_weekly": "normal",
         "state": "buy_area",
         "vars": null,
-        "rs": 96.2,
+        "rs": 61.5,
+        "tight": true,
+        "tight_len": 7,
+        "highlight": "tight",
+        "ticker_color": "green",
+        "leaves": [
+          "Cybersecurity / Exposure Management"
+        ]
+      },
+      {
+        "ticker": "QNT",
+        "d_daily": 1.72,
+        "d_weekly": 1.9,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 100.0,
         "tight": true,
         "tight_len": 10,
         "highlight": "tight",
@@ -2106,15 +2745,15 @@
       },
       {
         "ticker": "RBLX",
-        "d_daily": 1.92,
-        "d_weekly": 4.4,
-        "zone_daily": "band",
+        "d_daily": 2.24,
+        "d_weekly": 4.9,
+        "zone_daily": "above",
         "zone_weekly": "extended",
-        "state": "buy_stretched",
+        "state": "extended",
         "vars": null,
-        "rs": 88.5,
+        "rs": 84.6,
         "tight": true,
-        "tight_len": 7,
+        "tight_len": 8,
         "highlight": "tight",
         "ticker_color": null,
         "leaves": [
@@ -2122,16 +2761,33 @@
         ]
       },
       {
-        "ticker": "S",
-        "d_daily": 1.61,
-        "d_weekly": 3.89,
+        "ticker": "RGTI",
+        "d_daily": 0.87,
+        "d_weekly": -1.4,
         "zone_daily": "band",
-        "zone_weekly": "normal",
-        "state": "buy_area",
+        "zone_weekly": "below",
+        "state": "weekly_broken",
         "vars": null,
         "rs": 92.3,
         "tight": true,
-        "tight_len": 9,
+        "tight_len": 10,
+        "highlight": "tight",
+        "ticker_color": null,
+        "leaves": [
+          "Quantum Computing / Processing Hardware"
+        ]
+      },
+      {
+        "ticker": "S",
+        "d_daily": 1.58,
+        "d_weekly": 4.05,
+        "zone_daily": "band",
+        "zone_weekly": "extended",
+        "state": "buy_stretched",
+        "vars": null,
+        "rs": 80.8,
+        "tight": true,
+        "tight_len": 10,
         "highlight": "tight",
         "ticker_color": null,
         "leaves": [
@@ -2139,60 +2795,26 @@
         ]
       },
       {
-        "ticker": "SLS",
-        "d_daily": -2.18,
-        "d_weekly": -0.76,
-        "zone_daily": "under",
-        "zone_weekly": "below",
-        "state": "under_both",
-        "vars": null,
-        "rs": 23.1,
-        "tight": false,
-        "tight_len": null,
-        "highlight": "ma_up",
-        "ticker_color": null,
-        "leaves": [
-          "Biotech / Oncology / Immuno-Oncology"
-        ]
-      },
-      {
-        "ticker": "SMMT",
-        "d_daily": 0.44,
-        "d_weekly": 1.97,
+        "ticker": "SAIL",
+        "d_daily": 0.92,
+        "d_weekly": 2.23,
         "zone_daily": "band",
         "zone_weekly": "normal",
         "state": "buy_area",
         "vars": null,
-        "rs": 61.5,
-        "tight": true,
-        "tight_len": 7,
-        "highlight": "tight",
-        "ticker_color": null,
-        "leaves": [
-          "Biotech / Oncology / Bispecifics"
-        ]
-      },
-      {
-        "ticker": "TENB",
-        "d_daily": 0.44,
-        "d_weekly": 2.89,
-        "zone_daily": "band",
-        "zone_weekly": "normal",
-        "state": "buy_area",
-        "vars": null,
-        "rs": 69.2,
+        "rs": 88.5,
         "tight": true,
         "tight_len": 10,
         "highlight": "tight",
         "ticker_color": null,
         "leaves": [
-          "Cybersecurity / Exposure Management"
+          "Cybersecurity / Identity"
         ]
       },
       {
-        "ticker": "TXG",
-        "d_daily": 2.13,
-        "d_weekly": 2.22,
+        "ticker": "SITM",
+        "d_daily": 2.46,
+        "d_weekly": 0.62,
         "zone_daily": "above",
         "zone_weekly": "normal",
         "state": "above",
@@ -2203,20 +2825,88 @@
         "highlight": "ma_split",
         "ticker_color": null,
         "leaves": [
+          "AI / Data Center / Chips & Processors"
+        ]
+      },
+      {
+        "ticker": "SMMT",
+        "d_daily": 0.65,
+        "d_weekly": 2.15,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 61.5,
+        "tight": true,
+        "tight_len": 8,
+        "highlight": "tight",
+        "ticker_color": "green",
+        "leaves": [
+          "Biotech / Oncology / Bispecifics"
+        ]
+      },
+      {
+        "ticker": "STX",
+        "d_daily": 2.03,
+        "d_weekly": -0.39,
+        "zone_daily": "above",
+        "zone_weekly": "below",
+        "state": "weekly_broken",
+        "vars": null,
+        "rs": 100.0,
+        "tight": false,
+        "tight_len": null,
+        "highlight": "ma_split",
+        "ticker_color": null,
+        "leaves": [
+          "AI / Data Center / Memory"
+        ]
+      },
+      {
+        "ticker": "TENB",
+        "d_daily": 0.64,
+        "d_weekly": 3.11,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 61.5,
+        "tight": true,
+        "tight_len": 10,
+        "highlight": "tight",
+        "ticker_color": "green",
+        "leaves": [
+          "Cybersecurity / Exposure Management"
+        ]
+      },
+      {
+        "ticker": "TXG",
+        "d_daily": 1.53,
+        "d_weekly": 1.8,
+        "zone_daily": "band",
+        "zone_weekly": "normal",
+        "state": "buy_area",
+        "vars": null,
+        "rs": 96.2,
+        "tight": false,
+        "tight_len": null,
+        "highlight": "ma_split",
+        "ticker_color": null,
+        "leaves": [
           "Biotech / Genomics & Diagnostics Platforms"
         ]
       },
       {
         "ticker": "VKTX",
-        "d_daily": 1.89,
-        "d_weekly": 2.85,
+        "d_daily": 1.94,
+        "d_weekly": 3.06,
         "zone_daily": "band",
         "zone_weekly": "normal",
         "state": "buy_area",
         "vars": null,
-        "rs": 88.5,
+        "rs": 84.6,
         "tight": true,
-        "tight_len": 5,
+        "tight_len": 6,
         "highlight": "tight",
         "ticker_color": null,
         "leaves": [
@@ -2224,16 +2914,33 @@
         ]
       },
       {
+        "ticker": "WDC",
+        "d_daily": 2.54,
+        "d_weekly": 0.54,
+        "zone_daily": "above",
+        "zone_weekly": "normal",
+        "state": "above",
+        "vars": null,
+        "rs": 100.0,
+        "tight": false,
+        "tight_len": null,
+        "highlight": "ma_split",
+        "ticker_color": null,
+        "leaves": [
+          "AI / Data Center / Memory"
+        ]
+      },
+      {
         "ticker": "ZS",
-        "d_daily": 0.46,
-        "d_weekly": 2.48,
+        "d_daily": 0.76,
+        "d_weekly": 2.86,
         "zone_daily": "band",
         "zone_weekly": "normal",
         "state": "buy_area",
         "vars": null,
-        "rs": 80.8,
+        "rs": 73.1,
         "tight": true,
-        "tight_len": 6,
+        "tight_len": 7,
         "highlight": "tight",
         "ticker_color": "green",
         "leaves": [

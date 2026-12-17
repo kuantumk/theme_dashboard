@@ -22782,6 +22782,116 @@
       ],
       "reason": "Basket densification: coverage sweep, untagged liquid name",
       "at": "2026-12-16T00:38:05"
+    },
+    {
+      "ticker": "IMMR",
+      "old_paths": [],
+      "new_paths": [
+        "Singleton"
+      ],
+      "reason": "New ticker classification: Immersion is a haptics patent licensor whose consolidated revenue is mostly its controlling stake in Barnes & Noble Education; no peer group",
+      "at": "2026-12-17T00:36:23"
+    },
+    {
+      "ticker": "LAZR",
+      "old_paths": [
+        "EV & Autonomous / ADAS & LiDAR"
+      ],
+      "new_paths": [],
+      "reason": "Dead tag: Chapter 11 filing Dec 2025, Nasdaq delisted, now OTC (LAZRQ)",
+      "at": "2026-12-17T00:36:53"
+    },
+    {
+      "ticker": "VAL",
+      "old_paths": [
+        "Oil & Gas / Offshore Drilling"
+      ],
+      "new_paths": [],
+      "reason": "Dead tag: acquired by Transocean (RIG), closed 2026-12-01, VAL delisted from NYSE",
+      "at": "2026-12-17T00:36:53"
+    },
+    {
+      "ticker": "LESL",
+      "old_paths": [
+        "Consumer / Home Goods & Furnishings"
+      ],
+      "new_paths": [],
+      "reason": "Dead tag: Chapter 11 Sept 2026, Nasdaq delisted Oct 2026, now OTC (LESLQ)",
+      "at": "2026-12-17T00:36:53"
+    },
+    {
+      "ticker": "NOTE",
+      "old_paths": [
+        "Software & Internet / Data & Analytics",
+        "AI / Applications"
+      ],
+      "new_paths": [],
+      "reason": "Dead tag: NYSE delisting March 2026, now OTC",
+      "at": "2026-12-17T00:36:53"
+    },
+    {
+      "ticker": "CRMT",
+      "old_paths": [
+        "Retail (Multi-Category) / Auto Marketplace"
+      ],
+      "new_paths": [],
+      "reason": "Dead tag: Chapter 11 Nov 2026 with asset sale to Cardinal Holdings, Nasdaq delisted",
+      "at": "2026-12-17T00:36:53"
+    },
+    {
+      "ticker": "WST",
+      "old_paths": [],
+      "new_paths": [
+        "MedTech / Surgical & Devices"
+      ],
+      "reason": "Basket densification: coverage add, West Pharmaceutical Services is a leading injectable drug containment and delivery device maker",
+      "at": "2026-12-17T00:37:46"
+    },
+    {
+      "ticker": "ATO",
+      "old_paths": [],
+      "new_paths": [
+        "Power & Utilities / Diversified Utilities"
+      ],
+      "reason": "Basket densification: coverage add, Atmos Energy is the largest US natural-gas-only distributor",
+      "at": "2026-12-17T00:37:46"
+    },
+    {
+      "ticker": "HUBB",
+      "old_paths": [],
+      "new_paths": [
+        "Clean Energy / Grid Infrastructure",
+        "AI / Data Center / Power & Cooling"
+      ],
+      "reason": "Basket densification: coverage add, Hubbell is an electrical and utility T&D equipment maker, peer of ETN/AYI",
+      "at": "2026-12-17T00:37:46"
+    },
+    {
+      "ticker": "WSO",
+      "old_paths": [],
+      "new_paths": [
+        "Industrials / Distribution Technology"
+      ],
+      "reason": "Basket densification: coverage add, Watsco is the largest HVAC/R distributor in North America",
+      "at": "2026-12-17T00:37:46"
+    },
+    {
+      "ticker": "CASY",
+      "old_paths": [],
+      "new_paths": [
+        "Singleton"
+      ],
+      "reason": "Basket densification: coverage add, Casey's General Stores is a Midwest convenience store and fuel retailer with no peer group in the taxonomy",
+      "at": "2026-12-17T00:37:46"
+    },
+    {
+      "ticker": "NTCT",
+      "old_paths": [],
+      "new_paths": [
+        "Cybersecurity / Network"
+      ],
+      "reason": "Basket densification: roster gap, NetScout cybersecurity segment (Arbor DDoS) is a material line and it co-moves with the Network leaf",
+      "at": "2026-12-17T00:37:46"
     }
   ],
   "link_reasons": {
@@ -26693,12 +26803,6 @@
         "at": "2026-12-12T15:37:36"
       }
     },
-    "NOTE": {
-      "AI / Applications": {
-        "reason": "AI-driven consumer or vertical application",
-        "at": "2026-12-12T15:37:36"
-      }
-    },
     "HPQ": {
       "AI / Hardware / PCs & Devices": {
         "reason": "AI PCs and printers; bare L2 fixed",
@@ -29383,6 +29487,52 @@
       "Industrials / Building Materials": {
         "reason": "Lennox makes residential and commercial HVAC equipment; core business",
         "at": "2026-12-16T00:38:05"
+      }
+    },
+    "IMMR": {
+      "Singleton": {
+        "reason": "Haptics IP licensing plus a holding-company stake in a textbook retailer has no peer leaf",
+        "at": "2026-12-17T00:36:23"
+      }
+    },
+    "WST": {
+      "MedTech / Surgical & Devices": {
+        "reason": "Makes injectable drug containment and delivery components (elastomer stoppers, syringes, autoinjectors) for biologics; med-device components peer of BDX/BAX",
+        "at": "2026-12-17T00:37:46"
+      }
+    },
+    "ATO": {
+      "Power & Utilities / Diversified Utilities": {
+        "reason": "Regulated natural gas distribution utility, peer of UGI/WEC",
+        "at": "2026-12-17T00:37:46"
+      }
+    },
+    "HUBB": {
+      "Clean Energy / Grid Infrastructure": {
+        "reason": "Utility Solutions segment sells transmission and distribution components to utilities, its largest segment",
+        "at": "2026-12-17T00:37:46"
+      },
+      "AI / Data Center / Power & Cooling": {
+        "reason": "Electrical Solutions sells connectors, enclosures and power products into data-center buildouts",
+        "at": "2026-12-17T00:37:46"
+      }
+    },
+    "WSO": {
+      "Industrials / Distribution Technology": {
+        "reason": "Largest US distributor of HVAC/R equipment, parts and supplies; wholesale distributor peer of POOL/SITE",
+        "at": "2026-12-17T00:37:46"
+      }
+    },
+    "CASY": {
+      "Singleton": {
+        "reason": "Convenience-store chain with fuel, prepared food and grocery; no peer leaf in the taxonomy",
+        "at": "2026-12-17T00:37:46"
+      }
+    },
+    "NTCT": {
+      "Cybersecurity / Network": {
+        "reason": "Arbor DDoS protection and Arbor Cloud make its Cybersecurity segment, about a third of revenue, alongside network observability",
+        "at": "2026-12-17T00:37:46"
       }
     }
   }

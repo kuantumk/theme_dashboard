@@ -1588,7 +1588,7 @@
     // HOT badges.
     varsHotRs: 70,            // vars_tab.hot_rs_threshold
     varsHotMinMembers: 3,     // export_dashboard_data._build_vars_snapshot
-    siHotRadarRank: 10,       // si_tab.hot_radar_rank
+    siHotThemeRank: 10,       // si_tab.hot_theme_rank
     // COT tab tags (config/workflow_config.yaml `cot:`).
     cotExtremePct: 10,        // cot.extreme_pct
     cotWindowWeeks: 156,      // cot.window_weeks
@@ -2815,11 +2815,14 @@
     window.addEventListener('resize', redrawThemeMapSoon);
   }
 
-  // ── THEMES TAB (L1 Radar) ─────────────────────────
-  // Screener-independent lens: every tagged liquid ticker scores, leaves roll
-  // up into their taxonomy L1, and co-firing L1s carry a boost. Layout
-  // mirrors the ranked L1 table: one block per L1, one row per
-  // sub-theme with its global rank, N, ticker chips, raw and boosted scores.
+  // ── THEMES TICKERS TAB (L1 Radar payload) ─────────
+  // One flat list of sub-themes in the Themes tab's Sub-themes order: by
+  // 5-session return, best first, so rank N here is row N there. The rank and
+  // return come from the theme map (`r5_rank`, `r5` on each leaf); the radar
+  // supplies the chips. A leaf the map does not list (fewer than its minimum
+  // of liquid stocks) follows the ranked ones in radar order. The radar's own
+  // raw/boosted scores stay in the payload for market_history and
+  // winner_research and are not shown here.
 
   // Tight sort state. Off by default and reset on reload, like tickerFilters —
   // the repo uses no browser storage. It re-orders only: no score changes, no
@@ -2828,8 +2831,8 @@
   let lastThemeSnapshot = null;
   let lastThemeDate = null;
 
-  // Tight signal for ordering. SHARE, not raw count: L1 member counts run from
-  // 2 to 214 on live data, so a raw count ranks by roster size and buries
+  // Tight signal for ordering. SHARE, not raw count: theme member counts run
+  // from 2 to over 200 on live data, so a raw count ranks by roster size and buries
   // exactly the small, dense theme this control exists to surface.
   // The repo has learned this twice — the tape-pressure board where group score
   // summed member margins and no single-name group ever reached the screen, and
@@ -2876,6 +2879,17 @@
     return parts.join(' · ');
   }
 
+  /** Every leaf of a radar payload, ranked leaves first by `r5_rank`, then
+   *  the leaves the theme map does not list, in radar order. */
+  function radarLeavesByMove(l1s) {
+    const leaves = l1s.flatMap(g => g.leaves || []);
+    const ranked = leaves.filter(lf => typeof lf.r5_rank === 'number')
+      .sort((a, b) => a.r5_rank - b.r5_rank);
+    const unranked = leaves.filter(lf => typeof lf.r5_rank !== 'number')
+      .sort((a, b) => a.global_rank - b.global_rank);
+    return ranked.concat(unranked);
+  }
+
   function renderThemes(data, date) {
     const container = document.getElementById('themes-container');
     if (!container) return;
@@ -2889,31 +2903,31 @@
       return;
     }
 
-    const fmt = (v, d = 3) => (typeof v === 'number') ? v.toFixed(d) : '—';
+    const byMove = radarLeavesByMove(l1s);
     // A payload with no tight data at all (a code-only deploy resets
     // docs/data, so the fields are absent until the next workflow run) hides
     // the control rather than offering a sort that would do nothing.
-    const hasTightData = l1s.some(g => typeof g.n_tight === 'number');
+    const hasTightData = byMove.some(lf => typeof lf.n_tight === 'number');
     const totalTight = l1s.reduce((s, g) => s + (g.n_tight || 0), 0);
 
     let html = '';
     if (hasTightData) {
       // The pinned strip is the whole point of the marker. A tint on a chip
-      // inside the rank-27 block is only reachable by someone already
-      // scrolling there, and the miss this feature exists to prevent happened
-      // at rank 11 — below where the user stops reading. So the leading tight
-      // themes are named ABOVE the board, at any rank, with no click needed.
-      // Ranked by share, not raw count, for the byTight reason: rosters run
-      // 2 to 214 members, so a raw count just lists the biggest L1s.
-      const pinned = l1s
-        .filter(g => (g.n_tight || 0) >= TIGHT_SORT_MIN)
+      // in the 27th leaf is only reachable by someone already scrolling
+      // there, and the miss this feature exists to prevent happened at rank
+      // 11 — below where the user stops reading. So the leading tight leaves
+      // are named ABOVE the board, at any rank, with no click needed. Ranked
+      // by share, not raw count, for the byTight reason.
+      const pinned = byMove
+        .filter(lf => (lf.n_tight || 0) >= TIGHT_SORT_MIN)
         .sort(byTight)
         .slice(0, TIGHT_PINNED_MAX);
-      const pins = pinned.map(g => {
-        const share = Math.round((g.n_tight / (g.n_members || 1)) * 100);
-        return `<button type="button" class="tight-pin" data-l1="${escAttr(g.name)}"
-                 title="${g.n_tight} of ${g.n_members} members in a tight range — currently ranked #${g.rank}. Click to jump.">
-                  ${escHtml(g.name)} <span class="tight-pin-n">${g.n_tight}/${g.n_members}</span>
+      const pins = pinned.map(lf => {
+        const share = Math.round((lf.n_tight / (lf.n || 1)) * 100);
+        const at = typeof lf.r5_rank === 'number' ? `ranked #${lf.r5_rank}` : 'not on the theme map';
+        return `<button type="button" class="tight-pin" data-leaf="${escAttr(lf.name)}"
+                 title="${lf.n_tight} of ${lf.n} members in a tight range — ${at}. Click to jump.">
+                  ${escHtml(lf.name)} <span class="tight-pin-n">${lf.n_tight}/${lf.n}</span>
                   <span class="tight-pin-pct">${share}%</span>
                 </button>`;
       }).join('');
@@ -2929,73 +2943,54 @@
                   title="Re-order themes by the share of members in a tight range. Changes order only — no score changes, nothing hidden.">
             ${radarTightSort ? '◉' : '○'} Tight first
           </button>
-          <span class="radar-n">${totalTight} tight across ${l1s.length} themes</span>
+          <span class="radar-n">${totalTight} tight across ${byMove.length} themes</span>
         </div>
       `;
     }
 
-    const ordered = radarTightSort ? l1s.slice().sort(byTight) : l1s;
-    ordered.forEach(grp => {
-      const delta = (typeof grp.delta === 'number')
-        ? (grp.delta >= 0 ? `+${grp.delta.toFixed(3)}` : grp.delta.toFixed(3))
-        : '—';
+    // Each leaf is a two-line block, not a table row: the metadata line
+    // carries rank/name/N/return, and the chips below get the panel's full
+    // width so every ticker is reachable in a narrow list panel.
+    const leaves = radarTightSort ? byMove.slice().sort(byTight) : byMove;
+    html += '<div class="theme-body radar-body">';
+    leaves.forEach(leaf => {
+      const chips = (leaf.tickers || []).map(t => {
+        const cls = ['tn-link', 'radar-chip', t.is_screened ? 'chip-screened' : 'chip-quiet'];
+        if (t.ticker_color === 'green') cls.push('day-pattern-green');
+        if (t.tight) cls.push('tight-range');
+        // Only the three lower rungs come from the tier field. The tight rung
+        // arrives on the line above, from the radar's own boolean, and the
+        // server returns 'tight' exactly when that boolean is true — so a
+        // chip never carries two tints.
+        const tierCls = hlChipClass(t.highlight);
+        if (tierCls) cls.push(tierCls);
+        const tightTip = t.tight ? ` · ${tightSummary(t)}` : '';
+        // A tight chip already names its rung, and names the window with it.
+        const tierTip = t.tight ? '' : (HL_TIER_TIP[t.highlight] || '');
+        const tip = `RS ${t.rs ?? '—'} · VARS ${t.vars ?? '—'} · $${t.price ?? '—'}${tightTip}${tierTip ? ' · ' + tierTip : ''}`;
+        return `<span class="${cls.join(' ')}"${filterAttrs(t)} data-sym="${escAttr(t.ticker)}" data-nm="${escAttr(leaf.name + ' · ' + t.ticker)}" title="${escAttr(tip)}">${escHtml(t.ticker)}</span>`;
+      }).join('');
+      const ranked = typeof leaf.r5_rank === 'number';
+      const move = typeof leaf.r5 === 'number'
+        ? `${leaf.r5 >= 0 ? '+' : ''}${(leaf.r5 * 100).toFixed(1)}%` : '';
       html += `
-        <div class="theme-block" data-l1="${escAttr(grp.name)}">
-          <div class="theme-header">
-            <span class="theme-rank">#${grp.rank}</span>
-            <span class="theme-name">${escHtml(grp.name)}</span>
-            <span class="theme-score">boosted ${fmt(grp.boosted)} · raw ${fmt(grp.raw)} · Δ ${delta} · ${grp.n_leaves} theme${grp.n_leaves === 1 ? '' : 's'} · ${grp.n_members} stocks (${grp.n_screened} screened)</span>
-            ${grp.n_tight ? `<span class="tight-badge" title="${grp.n_tight} of ${grp.n_members} members in a tight range">TIGHT ${grp.n_tight}</span>` : ''}
-          </div>
-          <div class="theme-body radar-body">
-      `;
-      // Each leaf is a two-line block, not a table row: the metadata line
-      // carries rank/name/N/scores, and the chips below get the panel's full
-      // width so every ticker is reachable in a narrow left panel (a 5-column
-      // table pushed Raw/Boosted off-screen and clipped the ticker list).
-      const leaves = radarTightSort
-        ? (grp.leaves || []).slice().sort(byTight)
-        : (grp.leaves || []);
-      leaves.forEach(leaf => {
-        const label = leaf.l2 ? (leaf.l3 ? `${leaf.l2} / ${leaf.l3}` : leaf.l2) : leaf.name;
-        const chips = (leaf.tickers || []).map(t => {
-          const cls = ['tn-link', 'radar-chip', t.is_screened ? 'chip-screened' : 'chip-quiet'];
-          if (t.ticker_color === 'green') cls.push('day-pattern-green');
-          if (t.tight) cls.push('tight-range');
-          // Only the three lower rungs come from the tier field. The tight rung
-          // arrives on the line above, from the radar's own boolean, and the
-          // server returns 'tight' exactly when that boolean is true — so a
-          // chip never carries two tints.
-          const tierCls = hlChipClass(t.highlight);
-          if (tierCls) cls.push(tierCls);
-          const tightTip = t.tight ? ` · ${tightSummary(t)}` : '';
-          // A tight chip already names its rung, and names the window with it.
-          const tierTip = t.tight ? '' : (HL_TIER_TIP[t.highlight] || '');
-          const tip = `RS ${t.rs ?? '—'} · VARS ${t.vars ?? '—'} · $${t.price ?? '—'}${tightTip}${tierTip ? ' · ' + tierTip : ''}`;
-          return `<span class="${cls.join(' ')}"${filterAttrs(t)} data-sym="${escAttr(t.ticker)}" data-nm="${escAttr(grp.name + ' · ' + t.ticker)}" title="${escAttr(tip)}">${escHtml(t.ticker)}</span>`;
-        }).join('');
-        html += `
-            <div class="radar-leaf${radarOpenLeaves.has(leaf.name) ? ' open' : ''}" data-leaf="${escAttr(leaf.name)}">
-              <div class="radar-leaf-hdr">
-                <span class="radar-caret" aria-hidden="true">${radarOpenLeaves.has(leaf.name) ? '▾' : '▸'}</span>
-                <span class="radar-rank">#${leaf.global_rank}</span>
-                <span class="radar-leaf-name">${escHtml(label)}</span>
-                <span class="radar-n">N=${leaf.n}</span>
-                ${leaf.n_tight ? `<span class="tight-badge" title="${leaf.n_tight} of ${leaf.n} members in a tight range">◉ ${leaf.n_tight}</span>` : ''}
-                <span class="radar-scores" title="raw → boosted">${fmt(leaf.raw)}<span class="radar-arrow">→</span><span class="radar-boosted">${fmt(leaf.boosted)}</span></span>
-              </div>
-              <div class="radar-stocks-wrap">
-                <div class="radar-stocks">${chips}</div>
-                <button type="button" class="radar-more" hidden></button>
-              </div>
+          <div class="radar-leaf${radarOpenLeaves.has(leaf.name) ? ' open' : ''}" data-leaf="${escAttr(leaf.name)}">
+            <div class="radar-leaf-hdr">
+              <span class="radar-caret" aria-hidden="true">${radarOpenLeaves.has(leaf.name) ? '▾' : '▸'}</span>
+              <span class="radar-rank"${ranked ? '' : ' title="Not on the theme map"'}>${ranked ? '#' + leaf.r5_rank : '—'}</span>
+              <span class="radar-leaf-name">${escHtml(leaf.name)}</span>
+              <span class="radar-n">N=${leaf.n}</span>
+              ${leaf.n_tight ? `<span class="tight-badge" title="${leaf.n_tight} of ${leaf.n} members in a tight range">◉ ${leaf.n_tight}</span>` : ''}
+              ${move ? `<span class="radar-scores" title="5-session return (median of the theme map's members)">${move}</span>` : ''}
             </div>
-        `;
-      });
-      html += `
+            <div class="radar-stocks-wrap">
+              <div class="radar-stocks">${chips}</div>
+              <button type="button" class="radar-more" hidden></button>
+            </div>
           </div>
-        </div>
       `;
     });
+    html += '</div>';
 
     container.innerHTML = html;
     const tightBtn = container.querySelector('#tight-sort-btn');
@@ -3003,14 +2998,13 @@
     container.querySelectorAll('.tight-pin').forEach(pin => {
       pin.addEventListener('click', () => {
         const block = container.querySelector(
-          `.theme-block[data-l1="${CSS.escape(pin.dataset.l1)}"]`);
+          `.radar-leaf[data-leaf="${CSS.escape(pin.dataset.leaf)}"]`);
         if (!block) return;
-        // Instant, not smooth. The jump is routinely thousands of pixels —
-        // measured 8,441px to reach a mid-board theme — and a smooth scroll
-        // over that distance animates through ~30 blocks, is interruptible,
-        // and did not reliably finish. `block: 'start'` puts the target at the
-        // top of the list pane, which is the scroller; the strip sits outside
-        // it and stays put.
+        // Instant, not smooth. The jump is routinely thousands of pixels, and
+        // a smooth scroll over that distance animates through dozens of
+        // blocks, is interruptible, and did not reliably finish. `block:
+        // 'start'` puts the target at the top of the list pane, which is the
+        // scroller; the strip sits outside it and stays put.
         block.scrollIntoView({ behavior: 'auto', block: 'start' });
         block.classList.add('tight-jump');
         setTimeout(() => block.classList.remove('tight-jump'), 1200);
@@ -3368,7 +3362,7 @@
         meta: [
           `top-3 SI ${(grp.score ?? 0).toFixed(2)}%`,
           plural(grp.n, 'ticker'),
-          (typeof grp.radar_rank === 'number') ? `radar #${grp.radar_rank}` : '',
+          (typeof grp.theme_rank === 'number') ? `theme #${grp.theme_rank}` : '',
         ].filter(Boolean).join(' · '),
         leaves: grp.leaves,
       }),

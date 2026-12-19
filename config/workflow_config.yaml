@@ -112,7 +112,7 @@ trending_screener:
 zone_map:
   min_avg_dollar_vol: 100000000   # 20-day avg dollar volume floor
   min_adr_pct: 0.04               # 20-day ADR floor, as a fraction (0.04 == 4%)
-  top_leaves: 20                  # Theme Viz universe: members of the top N radar leaves
+  top_leaves: 20                  # Theme Viz universe: members of the top N leaves by 5-session return
   weekly_ema_span: 20
   weekly_min_weeks: 20            # completed weeks before ema20_w has a value
   band_low: -0.5                  # daily band, in ATR14
@@ -138,7 +138,7 @@ si_tab:
   max_drop_15d: -0.25           # worst <=15-session drop inside the last 45
   min_tickers_per_l1: 3         # L1 sections with fewer members are dropped
   top_k_si: 3                   # member SI values averaged into an L1 score
-  hot_radar_rank: 10            # radar L1 rank at or better than this earns HOT
+  hot_theme_rank: 10            # L1 rank by 5-session return (theme map) at or better than this earns HOT
 
 # COT tab — CFTC Commitments of Traders, legacy futures-only report, one weekly
 # chart per market (src/data_collection/fetch_cot.py). Markets are matched by
@@ -309,7 +309,6 @@ radar:
   tickers_per_leaf: 10          # chips per leaf in radar_history.json (radar.json
                                 #   is uncapped — the Themes tab expands to the
                                 #   full roster)
-  history_l1_limit: 20          # L1 entries kept per radar_history.json entry
 
 # Dashboard data sources (Google Sheets)
 dashboard:

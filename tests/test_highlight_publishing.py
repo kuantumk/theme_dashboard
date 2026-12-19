@@ -391,7 +391,7 @@ class SiHighlightTests(unittest.TestCase):
         cfg = {
             'min_short_interest': 12.0, 'max_drawdown_60d': -0.25,
             'max_drop_15d': -0.25, 'min_tickers_per_l1': 3,
-            'top_k_si': 3, 'hot_radar_rank': 10,
+            'top_k_si': 3, 'hot_theme_rank': 10,
         }
         snap = ex._build_si_snapshot(
             si_rows, master, {}, THEMES, {}, cfg, si_date=DATE)

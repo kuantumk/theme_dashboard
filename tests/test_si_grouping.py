@@ -35,7 +35,7 @@ CFG = {
     "max_drop_15d": -0.25,
     "min_tickers_per_l1": 3,
     "top_k_si": 3,
-    "hot_radar_rank": 10,
+    "hot_theme_rank": 10,
 }
 
 
@@ -86,10 +86,10 @@ class SiGateTests(unittest.TestCase):
 
 
 class SiSnapshotTests(unittest.TestCase):
-    def _build(self, si_rows, master_rows, themes, radar=None, cfg=None):
+    def _build(self, si_rows, master_rows, themes, ranks=None, cfg=None):
         return ex._build_si_snapshot(
             si_rows, _master(master_rows), {}, themes,
-            radar or {}, cfg or CFG,
+            ranks or {}, cfg or CFG,
         )
 
     def test_l1_scores_as_the_mean_of_its_top_three_members(self):
@@ -262,38 +262,38 @@ class SiSnapshotTests(unittest.TestCase):
 
 
 class SiHotBadgeTests(unittest.TestCase):
-    def _snap(self, radar):
+    def _snap(self, ranks):
         si_rows = [{"ticker": t, "si": 40.0} for t in ("AA", "BB", "CC")]
         master = [_bar(t) for t in ("AA", "BB", "CC")]
         themes = {t: ["AI / Data Center"] for t in ("AA", "BB", "CC")}
-        return ex._build_si_snapshot(si_rows, _master(master), {}, themes, radar, CFG)
+        return ex._build_si_snapshot(si_rows, _master(master), {}, themes, ranks, CFG)
 
     def test_a_top_ranked_l1_earns_the_badge(self):
         snap = self._snap({"AI": 4})
 
         self.assertTrue(snap["themes"][0]["hot"])
-        self.assertEqual(snap["themes"][0]["radar_rank"], 4)
+        self.assertEqual(snap["themes"][0]["theme_rank"], 4)
 
     def test_a_low_ranked_l1_does_not(self):
         snap = self._snap({"AI": 29})
 
         self.assertFalse(snap["themes"][0]["hot"])
-        self.assertEqual(snap["themes"][0]["radar_rank"], 29)
+        self.assertEqual(snap["themes"][0]["theme_rank"], 29)
 
     def test_the_threshold_rank_is_inclusive(self):
         self.assertTrue(self._snap({"AI": 10})["themes"][0]["hot"])
         self.assertFalse(self._snap({"AI": 11})["themes"][0]["hot"])
 
-    def test_a_missing_radar_drops_the_badge_without_reordering(self):
+    def test_missing_ranks_drop_the_badge_without_reordering(self):
         """The badge is decoration. Ranking stays on short interest."""
-        with_radar = self._snap({"AI": 4})
+        with_ranks = self._snap({"AI": 4})
         without = self._snap({})
 
         self.assertFalse(without["themes"][0]["hot"])
-        self.assertIsNone(without["themes"][0]["radar_rank"])
+        self.assertIsNone(without["themes"][0]["theme_rank"])
         self.assertEqual(
             [t["name"] for t in without["themes"]],
-            [t["name"] for t in with_radar["themes"]],
+            [t["name"] for t in with_ranks["themes"]],
         )
 
 
@@ -368,35 +368,26 @@ class SiStalenessTests(unittest.TestCase):
         self.assertIn("2026-09-09", buffer.getvalue())
 
 
-class RadarRankLoadingTests(unittest.TestCase):
-    def test_reads_ranks_keyed_by_l1_name(self):
+class ThemeRankLoadingTests(unittest.TestCase):
+    def test_ranks_l1s_by_their_place_in_the_theme_map(self):
+        """The theme map lists L1s by 5-session return, best first."""
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "radar.json"
-            path.write_text(json.dumps(
-                {"l1s": [{"name": "AI", "rank": 4}, {"name": "Space", "rank": 29}]}
-            ), encoding="utf-8")
+            path = Path(tmp) / "theme_map.json"
+            path.write_text(json.dumps({"l1s": [
+                {"name": "Space", "r5": 0.12}, {"name": "AI", "r5": 0.03},
+            ], "leaves": []}), encoding="utf-8")
 
-            self.assertEqual(ex._load_radar_ranks(path), {"AI": 4, "Space": 29})
-
-    def test_reads_the_legacy_ecosystems_key(self):
-        """Entries written before the 2026-07 consolidation."""
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "radar.json"
-            path.write_text(json.dumps(
-                {"ecosystems": [{"name": "AI", "rank": 1}]}
-            ), encoding="utf-8")
-
-            self.assertEqual(ex._load_radar_ranks(path), {"AI": 1})
+            self.assertEqual(ex._load_theme_ranks(path), {"Space": 1, "AI": 2})
 
     def test_a_missing_file_yields_no_ranks(self):
-        self.assertEqual(ex._load_radar_ranks(Path("does-not-exist.json")), {})
+        self.assertEqual(ex._load_theme_ranks(Path("does-not-exist.json")), {})
 
     def test_malformed_json_yields_no_ranks(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "radar.json"
+            path = Path(tmp) / "theme_map.json"
             path.write_text("{not json", encoding="utf-8")
 
-            self.assertEqual(ex._load_radar_ranks(path), {})
+            self.assertEqual(ex._load_theme_ranks(path), {})
 
 
 if __name__ == "__main__":

@@ -154,7 +154,7 @@ class TightChipStyleTests(unittest.TestCase):
         self.assertNotIn("'n_tight': leaf.get('n_tight', 0)", exp)
         self.assertIn('has_tight', exp)
         # The JS guard reads the field's TYPE, so null must reach it.
-        self.assertIn("typeof g.n_tight === 'number'", APP)
+        self.assertIn("typeof lf.n_tight === 'number'", APP)
 
     def test_tight_colour_is_not_a_colour_another_state_owns(self):
         m = re.search(r'--tight:\s*([^;]+);', CSS)
@@ -175,7 +175,6 @@ class TightBadgeTests(unittest.TestCase):
         # `${leaf.n_tight ? ... : ''}` — an absent field must render nothing,
         # which is distinct from a theme that has zero tight members.
         self.assertIn('leaf.n_tight ?', APP)
-        self.assertIn('grp.n_tight ?', APP)
 
 
 class TightStripTests(unittest.TestCase):
@@ -188,16 +187,16 @@ class TightStripTests(unittest.TestCase):
     letting the jump flash resize the block it lands on.
     """
 
-    def test_strip_renders_above_the_theme_blocks(self):
+    def test_strip_renders_above_the_leaf_blocks(self):
         strip = APP.index('tight-strip')
-        blocks = APP.index('class="theme-block" data-l1=')
+        blocks = APP.index('<div class="radar-leaf${')
         self.assertLess(strip, blocks)
         self.assertIsNotNone(_rule_body('.tight-strip'))
 
     def test_pins_rank_by_share_not_raw_count(self):
         # Reuses byTight, which divides by the member count. A separate
         # raw-count sort here would reintroduce the size bias the sort avoids.
-        seg = APP[APP.index('const pinned = l1s'):][:400]
+        seg = APP[APP.index('const pinned = byMove'):][:400]
         self.assertIn('.sort(byTight)', seg)
         self.assertIn('TIGHT_SORT_MIN', seg)
         self.assertIn('TIGHT_PINNED_MAX', seg)
@@ -217,18 +216,19 @@ class TightStripTests(unittest.TestCase):
         # outline is drawn outside the box model; border/padding would shift
         # the block and, inside it, re-wrap the chip rows syncRadarClamps
         # measured for the "+N more" count.
-        body = _rule_body('.theme-block.tight-jump')
+        body = _rule_body('.radar-leaf.tight-jump')
         self.assertIsNotNone(body)
         self.assertIn('outline', body)
         for prop in ('border:', 'border-width', 'padding', 'margin', 'width'):
             self.assertNotIn(prop, body)
 
     def test_pin_targets_a_block_that_carries_the_matching_attribute(self):
-        # The pin reads data-l1 and queries .theme-block[data-l1=...]; if the
-        # block ever stops emitting it, every pin silently does nothing.
-        self.assertIn('data-l1="${escAttr(grp.name)}"', APP)
-        self.assertIn('.theme-block[data-l1=', APP)
-        self.assertIn('CSS.escape(pin.dataset.l1)', APP)
+        # The pin reads data-leaf and queries .radar-leaf[data-leaf=...]; if
+        # the leaf ever stops emitting it, every pin silently does nothing.
+        self.assertIn('data-leaf="${escAttr(leaf.name)}"', APP)
+        self.assertIn('data-leaf="${escAttr(lf.name)}"', APP)
+        self.assertIn('.radar-leaf[data-leaf=', APP)
+        self.assertIn('CSS.escape(pin.dataset.leaf)', APP)
 
 
 class TightSortTests(unittest.TestCase):

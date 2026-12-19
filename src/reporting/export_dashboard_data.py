@@ -1994,34 +1994,30 @@ def si_gate(short_interest, drawdown_60, drop_15d, cfg):
     return (dd is not None and dd <= dd_limit) or (drop is not None and drop <= drop_limit)
 
 
-def _load_radar_ranks(radar_file=None):
-    """Return ``{L1 name: rank}`` from the radar export, or ``{}``.
+def _load_theme_ranks(theme_map_file=None):
+    """Return ``{L1 name: rank}`` from the Themes tab export, or ``{}``.
 
-    The radar is the right source for "is this sector hot". It scores every
-    tagged ticker with no screener gate, so it reports that semiconductors are
-    strong while a broken name inside them is not. That name's own RS cannot
-    say so — it is low by construction, which is why it is on this tab.
+    The rank is the L1's place by 5-session return, the order the Themes tab
+    and Themes Tickers list. The map covers every liquid tagged ticker with no
+    screener gate, so it reports that semiconductors are moving while a broken
+    name inside them is not. That name's own move cannot say so — it is down
+    by construction, which is why it is on this tab.
 
     A missing or malformed file yields no ranks. Every badge then disappears
     and nothing reorders, because the badge is decoration and the ranking is
     short interest.
     """
-    path = Path(radar_file) if radar_file is not None else (OUTPUT_DIR / 'radar.json')
+    from src.themes.theme_map import theme_ranks
+
+    path = Path(theme_map_file) if theme_map_file is not None else (OUTPUT_DIR / 'theme_map.json')
     try:
         with open(path, 'r', encoding='utf-8') as fh:
             payload = json.load(fh)
     except (OSError, json.JSONDecodeError, ValueError):
         return {}
-
-    # `l1s` since the 2026-07 consolidation; `ecosystems` in older files.
-    entries = payload.get('l1s') or payload.get('ecosystems') or []
-    ranks = {}
-    for entry in entries:
-        name = entry.get('name')
-        rank = entry.get('rank')
-        if name and rank is not None:
-            ranks[name] = rank
-    return ranks
+    if not isinstance(payload, dict):
+        return {}
+    return {name: r['rank'] for name, r in theme_ranks(payload)['l1s'].items()}
 
 
 def _top_k_mean(values, k):
@@ -2030,7 +2026,7 @@ def _top_k_mean(values, k):
     return sum(top) / len(top) if top else 0.0
 
 
-def _build_si_snapshot(si_rows, master_df, day_flags, ticker_themes, radar_ranks,
+def _build_si_snapshot(si_rows, master_df, day_flags, ticker_themes, theme_ranks,
                        cfg, si_date=None):
     """Build one SI snapshot: L1 sections, each holding its leaf tables.
 
@@ -2111,7 +2107,7 @@ def _build_si_snapshot(si_rows, master_df, day_flags, ticker_themes, radar_ranks
 
     min_members = int(cfg.get('min_tickers_per_l1', 3))
     top_k = int(cfg.get('top_k_si', 3))
-    hot_rank = int(cfg.get('hot_radar_rank', 10))
+    hot_rank = int(cfg.get('hot_theme_rank', 10))
 
     themes = []
     for l1, leaves in leaves_by_l1.items():
@@ -2130,13 +2126,13 @@ def _build_si_snapshot(si_rows, master_df, day_flags, ticker_themes, radar_ranks
             })
         leaf_list.sort(key=lambda lf: (-lf['score'], -lf['n'], lf['name']))
 
-        rank = radar_ranks.get(l1)
+        rank = theme_ranks.get(l1)
         themes.append({
             'name': l1,
             'score': round(_top_k_mean([per_ticker[t]['si'] for t in members], top_k), 2),
             'n': len(members),
             'n_leaves': len(leaf_list),
-            'radar_rank': rank,
+            'theme_rank': rank,
             'hot': rank is not None and rank <= hot_rank,
             'leaves': leaf_list,
         })
@@ -2203,7 +2199,7 @@ def export_si(day_flags_by_date, root=None, out_dir=None, si_file=None):
     snapshot = _build_si_snapshot(
         si_rows, master_df, day_flags_by_date.get(master_date, {}),
         primary_paths(load_ticker_themes()),
-        _load_radar_ranks(out_dir / 'radar.json'), CONFIG.get('si_tab', {}),
+        _load_theme_ranks(out_dir / 'theme_map.json'), CONFIG.get('si_tab', {}),
         si_date=payload.get('date'),
     )
     if snapshot is None:
@@ -2235,7 +2231,7 @@ def export_si(day_flags_by_date, root=None, out_dir=None, si_file=None):
 
 
 def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf=None,
-                          fundamentals=None, newest_session=False):
+                          fundamentals=None, newest_session=False, theme_map=None):
     """Build one L1 Radar session snapshot from a master parquet.
 
     Unlike the retired screened-themes backfill, the radar scores ALL tagged
@@ -2253,8 +2249,17 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
     `fundamentals` is the short-interest table the caller loads once per run,
     and `newest_session` says whether this session may read it. See
     `_highlight_from_row` for why an older session must not.
+
+    `theme_map` is the same session's Themes-tab snapshot. Each leaf and L1
+    carries its `r5` and `r5_rank` from it (null when the map does not list
+    it), and Theme Viz plots the first `top_leaves` leaves in that order: the
+    order the Themes Tickers tab lists. The radar's own scores and ranks are
+    still published unchanged, because market_history archives them and
+    winner_research reads them as the slow lens. market_history calls without
+    a map, so its archived Theme Viz keeps the radar's top leaves.
     """
     from src.themes.l1_score import compute_radar
+    from src.themes.theme_map import theme_ranks
 
     master_df = su.load_df_from_parquet(master_file)
     if master_df.empty:
@@ -2293,18 +2298,9 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
     # and the undated SI roster.
     has_tight = 'tight_range' in master_df.columns and 'tightness' in master_df.columns
 
-    # Theme Viz: the members of the top `top_leaves` leaves, UNCAPPED. The
-    # history file caps chips at `tickers_per_leaf`, and a map built from the
-    # capped chips would show fewer names on a back-dated session than on
-    # the newest one.
-    zone_cfg = zone_map_config()
-    top_leaves = int(zone_cfg['top_leaves'])
-    zone_rows = []
-    # Theme Viz is a theme view, like Themes and Themes Tickers: a cross-listed
-    # stock is one dot, counted in the cluster row of every top leaf it holds.
-    # Counting it under its first path only left a leaf such as
-    # Quantum-as-a-Service with no row although its members put the dots there.
-    leaves_by_ticker = {}
+    ranks = theme_ranks(theme_map) if theme_map else {'leaves': {}, 'l1s': {}}
+    # Every leaf's full member list, for Theme Viz below.
+    members_by_leaf = {}
 
     l1s = []
     for l1_entry in body['l1s']:
@@ -2330,11 +2326,9 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
             } for m in leaf['members']]
             if day_flags:
                 enrich_with_ticker_color(members, day_flags)
-            if leaf['global_rank'] <= top_leaves:
-                zone_rows.extend(members)
-                for td in members:
-                    leaves_by_ticker.setdefault(str(td['ticker']).upper(), []).append(leaf['theme'])
+            members_by_leaf[leaf['theme']] = members
             ticker_dicts = members[:tickers_per_leaf]
+            move = ranks['leaves'].get(leaf['theme']) or {}
             leaves.append({
                 'global_rank': leaf['global_rank'],
                 'name': leaf['theme'],
@@ -2342,6 +2336,8 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
                 'l3': leaf['l3'],
                 'raw': round(leaf['raw'], 3),
                 'boosted': round(leaf['boosted'], 3),
+                'r5': move.get('r5'),
+                'r5_rank': move.get('rank'),
                 'n': leaf['breadth'],
                 # Count over ALL scored members, not just the chips that
                 # survived tickers_per_leaf — a capped history entry must not
@@ -2349,18 +2345,44 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
                 'n_tight': leaf.get('n_tight') if has_tight else None,
                 'tickers': ticker_dicts,
             })
+        move = ranks['l1s'].get(l1_entry['name']) or {}
         l1s.append({
             'rank': l1_entry['rank'],
             'name': l1_entry['name'],
             'raw': round(l1_entry['raw'], 4),
             'boosted': round(l1_entry['boosted'], 4),
             'delta': round(l1_entry['delta'], 4),
+            'r5': move.get('r5'),
+            'r5_rank': move.get('rank'),
             'n_leaves': l1_entry['n_leaves'],
             'n_members': l1_entry['n_members'],
             'n_screened': l1_entry['n_screened'],
             'n_tight': l1_entry.get('n_tight') if has_tight else None,
             'leaves': leaves,
         })
+
+    # Theme Viz: the members of the top `top_leaves` leaves, UNCAPPED. The
+    # history file caps chips at `tickers_per_leaf`, and a map built from the
+    # capped chips would show fewer names on a back-dated session than on
+    # the newest one.
+    zone_cfg = zone_map_config()
+    all_leaves = [lf for l1 in l1s for lf in l1['leaves']]
+    if theme_map:
+        top = sorted((lf for lf in all_leaves if lf['r5_rank'] is not None),
+                     key=lambda lf: lf['r5_rank'])
+    else:
+        top = sorted(all_leaves, key=lambda lf: lf['global_rank'])
+    zone_rows = []
+    # Theme Viz is a theme view, like Themes and Themes Tickers: a cross-listed
+    # stock is one dot, counted in the cluster row of every top leaf it holds.
+    # Counting it under its first path only left a leaf such as
+    # Quantum-as-a-Service with no row although its members put the dots there.
+    leaves_by_ticker = {}
+    for lf in top[:int(zone_cfg['top_leaves'])]:
+        members = members_by_leaf[lf['name']]
+        zone_rows.extend(members)
+        for td in members:
+            leaves_by_ticker.setdefault(str(td['ticker']).upper(), []).append(lf['name'])
 
     return {
         'report_date': session_date,
@@ -2372,16 +2394,21 @@ def _build_radar_snapshot(master_file, screened_set, day_flags, tickers_per_leaf
     }
 
 
-def export_radar(day_flags_by_date, root=None, out_dir=None, fundamentals=None):
-    """Export the L1 Radar (dashboard Themes tab) — full
+def export_radar(day_flags_by_date, root=None, out_dir=None, fundamentals=None,
+                 theme_maps=None):
+    """Export the L1 Radar (dashboard Themes Tickers tab) — full
     retention-window history every run.
 
     Iterates the per-day master parquet files within the window, derives each
     date's screened union from the per-screener parquet, and rewrites both
-    files from scratch. `radar.json` keeps every scored L1 and leaf (no top-N
-    burial) *and* every member ticker; history entries cap L1s at
-    `radar.history_l1_limit` and chips at `radar.tickers_per_leaf`, and are
-    written compact to bound size.
+    files from scratch. `radar.json` keeps every scored L1 and leaf *and*
+    every member ticker. History entries keep every L1 and leaf too, because
+    the tab lists leaves by the theme map's 5-session rank and a back-dated
+    session would otherwise lose the leaves of radar-low L1s; they cap chips
+    at `radar.tickers_per_leaf` and are written compact to bound size.
+
+    `theme_maps` is `export_theme_map`'s history (newest first). Each session
+    takes its 5-session ranks from the entry with the same date.
     """
     root = Path(root) if root is not None else SCREENING_OUTPUT_DIR
     out_dir = Path(out_dir) if out_dir is not None else OUTPUT_DIR
@@ -2392,9 +2419,8 @@ def export_radar(day_flags_by_date, root=None, out_dir=None, fundamentals=None):
         print("   No master parquet found, skipping radar export")
         return None
 
-    radar_cfg = CONFIG.get('radar', {})
-    chip_cap = int(radar_cfg.get('tickers_per_leaf', 10))
-    l1_limit = int(radar_cfg.get('history_l1_limit', 20))
+    chip_cap = int(CONFIG.get('radar', {}).get('tickers_per_leaf', 10))
+    maps_by_date = {m['report_date']: m for m in (theme_maps or [])}
 
     # Short interest loads once, outside the session loop — the loop runs about
     # 124 times and Finviz publishes one current figure, not a series. The
@@ -2417,20 +2443,20 @@ def export_radar(day_flags_by_date, root=None, out_dir=None, fundamentals=None):
             tickers_per_leaf=None if newest_session else chip_cap,
             fundamentals=fundamentals,
             newest_session=newest_session,
+            theme_map=maps_by_date.get(date_str),
         )
 
     def trim(history):
-        return [
-            {**snap, 'l1s': [
-                # history[0] is the uncapped current snapshot — re-cap its chips
-                # so every history entry carries the same top-N roster.
-                {**l1, 'leaves': [
-                    {**lf, 'tickers': lf['tickers'][:chip_cap]} for lf in l1['leaves']
-                ]} if i == 0 else l1
-                for l1 in snap['l1s'][:l1_limit]
-            ]}
-            for i, snap in enumerate(history)
-        ]
+        # history[0] is the uncapped current snapshot — re-cap its chips so
+        # every history entry carries the same top-N roster.
+        if not history:
+            return history
+        head = history[0]
+        head = {**head, 'l1s': [
+            {**l1, 'leaves': [{**lf, 'tickers': lf['tickers'][:chip_cap]} for lf in l1['leaves']]}
+            for l1 in head['l1s']
+        ]}
+        return [head] + history[1:]
 
     return _export_session_history(
         sessions, build, out_dir, 'radar',
@@ -2806,6 +2832,9 @@ def export_theme_map(out_dir=None):
     The history is rebuilt from `price_daily_ta.pkl` on every run, so it
     backfills the whole window and never drifts. Short interest reaches the
     newest session only (see src/themes/theme_map.py).
+
+    Returns the history, newest first: the radar export takes each session's
+    5-session ranks from it.
     """
     from src.themes.theme_map import ThemeMapParams, build_theme_map_history
     from src.themes.theme_registry import load_ticker_themes
@@ -2827,7 +2856,7 @@ def export_theme_map(out_dir=None):
     print(f"   -> {out_dir / 'theme_map.json'} ({len(newest['l1s'])} themes, "
           f"{len(newest['leaves'])} sub-themes, session {newest['report_date']}); "
           f"history {len(history)} sessions")
-    return out_dir / 'theme_map.json'
+    return history
 
 
 def export_etf_tabs(report_date):
@@ -2946,20 +2975,22 @@ def export_all():
     step('trending', export_trending, day_flags_by_date, fundamentals=fundamentals)
 
     print("\n1d3. Exporting theme map data")
-    step('theme map', export_theme_map)
+    theme_maps = step('theme map', export_theme_map)
 
     print("\n1e. Exporting parabolic data")
     step('parabolic', export_parabolic, fundamentals=fundamentals)
 
     # 1f. L1 Radar (screener-independent; must run before the screening_output
-    # prune at the tail so the full master window is on disk)
+    # prune at the tail so the full master window is on disk). It lists its
+    # leaves by the theme map's 5-session rank, so it runs after the theme map.
     if CONFIG.get('radar', {}).get('enabled', True):
         print("\n1f. Exporting L1 radar data")
-        step('radar', export_radar, day_flags_by_date, fundamentals=fundamentals)
+        step('radar', export_radar, day_flags_by_date, fundamentals=fundamentals,
+             theme_maps=theme_maps)
 
-    # 1g. SI tab. Must run AFTER the radar export: the HOT badge reads
-    # radar.json, and reading it earlier would badge every session against the
-    # previous run's ranks.
+    # 1g. SI tab. Must run AFTER the theme map export: the HOT badge reads
+    # theme_map.json, and reading it earlier would badge every session against
+    # the previous run's ranks.
     print("\n1g. Exporting SI data")
     step('si', export_si, day_flags_by_date)
 

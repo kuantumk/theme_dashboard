@@ -101,44 +101,32 @@ def generate_executive_summary(master_df: pd.DataFrame, theme_df: pd.DataFrame, 
 """
 
 
-def generate_radar_section(radar: Optional[Dict], limit: int = 10) -> str:
-    """L1 Radar summary — top L1s by boosted score.
+def generate_theme_leaders_section(theme_map: Optional[Dict], screened_tickers: Set[str],
+                                   limit: int = 10) -> str:
+    """Top sub-themes by 5-session return: the order of the Themes tab and
+    Themes Tickers.
 
-    `radar` is the snapshot dict from src.themes.l1_score.compute_radar.
-    Unlike the Market Themes body below, this lens scores ALL tagged tickers
-    above the liquidity floor, so it surfaces L1s that are strengthening
-    before their members pass a screener. `*` marks members not in today's
-    screened union.
+    `theme_map` is a snapshot from src.themes.theme_map.build_theme_map, which
+    lists its leaves best first. It covers every liquid tagged ticker with no
+    screener gate, so `*` marks members not in today's screened union.
     """
-    header = "## 📡 L1 Radar\n\n"
-    if not radar or not radar.get('l1s'):
-        return header + "*Radar produced no scored L1s.*\n"
+    header = "## 📡 Sub-theme Leaders\n\n"
+    leaves = (theme_map or {}).get('leaves') or []
+    if not leaves:
+        return header + "*No sub-theme passed the theme map's floors.*\n"
 
-    section = header
-    section += (
-        f"*Screener-independent: {radar.get('n_leaves_scored', 0)} themes scored over "
-        f"{radar.get('universe_size', 0)} tagged liquid tickers, rolled up by L1 with "
-        f"sibling-confirmation boost. `*` = not in today's screened union.*\n\n"
+    p = theme_map['params']
+    section = header + (
+        f"*Median {p['move_window']}-session return of each sub-theme's tagged stocks with at "
+        f"least ${p['min_dollar_vol'] / 1e6:.0f}M of daily dollar volume; no screener gate. "
+        f"`*` = not in today's screened union.*\n\n"
     )
-    section += "| # | L1 | Boosted | Raw | Δ | Themes | Top Theme | Leaders |\n"
-    section += "|---|----|---------|-----|---|--------|-----------|--------|\n"
-    for l1_entry in radar['l1s'][:limit]:
-        leaves = l1_entry.get('leaves', [])
-        top_leaf = leaves[0] if leaves else None
-        if top_leaf:
-            leaf_label = top_leaf.get('l2') or top_leaf.get('theme') or top_leaf.get('name', '')
-            top_theme = f"{leaf_label} (#{top_leaf.get('global_rank', '?')})"
-            members = top_leaf.get('members') or top_leaf.get('tickers') or []
-            leaders = ', '.join(
-                f"{m['ticker']}{'' if m.get('is_screened') else '*'}"
-                for m in members[:3]
-            )
-        else:
-            top_theme, leaders = '-', '-'
-        section += (
-            f"| {l1_entry['rank']} | {l1_entry['name']} | {l1_entry['boosted']:.3f} | {l1_entry['raw']:.3f} "
-            f"| {l1_entry['delta']:+.3f} | {l1_entry['n_leaves']} | {top_theme} | {leaders} |\n"
-        )
+    section += "| # | Sub-theme | 5-session | N | Leaders |\n"
+    section += "|---|-----------|-----------|---|---------|\n"
+    for i, leaf in enumerate(leaves[:limit], 1):
+        r5 = f"{leaf['r5'] * 100:+.1f}%" if leaf['r5'] is not None else '-'
+        leaders = ', '.join(f"{t}{'' if t in screened_tickers else '*'}" for t in leaf['members'][:3])
+        section += f"| {i} | {leaf['name']} | {r5} | {leaf['n']} | {leaders} |\n"
     return section
 
 
@@ -410,7 +398,7 @@ def generate_daily_report(
     screener_results: Dict[str, pd.DataFrame] = None,
     screened_tickers: Set[str] = None,
     untagged_tickers: List[str] = None,
-    radar: Optional[Dict] = None
+    theme_map: Optional[Dict] = None
 ) -> str:
     """
     Generate complete daily report in markdown.
@@ -423,7 +411,7 @@ def generate_daily_report(
         screener_results: Dict mapping screener name -> results DataFrame
         screened_tickers: Set of tickers from all screeners
         untagged_tickers: Screened tickers awaiting classification by the audit routine
-        radar: L1 Radar snapshot from compute_radar (optional)
+        theme_map: Themes-tab snapshot from build_theme_map (optional)
 
     Returns:
         Markdown report string
@@ -441,10 +429,10 @@ def generate_daily_report(
     report += generate_executive_summary(master_df, theme_df, untagged_tickers)
     report += "\n"
 
-    # L1 Radar (screener-independent lens; sits above the screened
+    # Sub-theme leaders (screener-independent lens; sits above the screened
     # Market Themes body and is ignored by parse_report's theme extraction)
-    if radar is not None:
-        report += generate_radar_section(radar)
+    if theme_map is not None:
+        report += generate_theme_leaders_section(theme_map, screened_tickers or set())
         report += "\n"
 
     # Theme Report (The Main Body)

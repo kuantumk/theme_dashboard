@@ -85,7 +85,7 @@ A stretch of three to ten sessions whose closes are tight, forming in a construc
 ## Radar
 
 ### L1 Radar
-The screener-independent lens: it scores themes across every tagged stock, not just those passing a screener that day. Its purpose is early warning — a narrative can be strengthening before any member has met a momentum screen, and a screener-gated view is structurally blind to that.
+The screener-independent lens: it scores themes across every tagged stock, not just those passing a screener that day. Its purpose is early warning — a narrative can be strengthening before any member has met a momentum screen, and a screener-gated view is structurally blind to that. Its score is a slow one (27- and 100-session windows). This repo no longer ranks by it: the Themes Tickers tab, the daily report, Theme Viz and the SI HOT badge rank themes by the theme map's 5-session return. The score is still computed and published for the downstream repos that read it.
 
 ### Boost
 The lift applied to a theme when several of its sibling sub-themes score well at the same time. It encodes sibling confirmation — a narrative firing in several places at once is more convincing than one firing in isolation — and it applies symmetrically, so broad weakness pushes a theme down as readily as broad strength lifts it.

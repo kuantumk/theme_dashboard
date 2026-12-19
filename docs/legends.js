@@ -651,27 +651,26 @@
           },
           {
             id: 'tight-marks', title: 'Violet tight markers',
-            sample: '<span class="tight-badge">TIGHT 4</span>',
+            sample: '<span class="tight-badge">◉ 2</span>',
             where: ['themes'],
             body: `${keyList([
-                ['<span class="tight-badge">TIGHT 4</span>', 'On an L1 header: the count of members in a tight range.'],
-                ['<span class="tight-badge">◉ 2</span>', 'On a leaf: the count of members in a tight range.'],
+                ['<span class="tight-badge">◉ 2</span>', 'On a sub-theme: the count of members in a tight range.'],
               ])}
-              <p>The TIGHT strip above the board names the themes with the largest share of members in a tight range, at any rank. Click a pin to jump to its theme. The theme block flashes a violet outline.</p>
-              <div class="tight-strip"><span class="tight-strip-label">TIGHT</span><div class="tight-pins"><button type="button" class="tight-pin" tabindex="-1">Cybersecurity <span class="tight-pin-n">4/31</span><span class="tight-pin-pct">13%</span></button></div></div>
+              <p>The TIGHT strip above the board names the sub-themes with the largest share of members in a tight range, at any rank. Click a pin to jump to its sub-theme. The sub-theme flashes a violet outline.</p>
+              <div class="tight-strip"><span class="tight-strip-label">TIGHT</span><div class="tight-pins"><button type="button" class="tight-pin" tabindex="-1">Cybersecurity / Endpoint <span class="tight-pin-n">4/6</span><span class="tight-pin-pct">67%</span></button></div></div>
               <div class="tight-strip tight-strip-empty"><span class="tight-strip-label">TIGHT</span><span class="radar-n">no theme qualified today</span></div>
               <div class="radar-controls"><button type="button" class="tight-sort-btn on" tabindex="-1">◉ Tight first</button><span class="radar-n">violet = sort by tight share is on (order only)</span></div>
-              <div class="theme-block tight-jump lg-jump-demo">Theme block after a pin jump</div>`,
+              <div class="radar-leaf tight-jump lg-jump-demo">Sub-theme after a pin jump</div>`,
           },
           {
-            id: 'radar-nums', title: 'Amber rank, blue boosted score',
+            id: 'radar-nums', title: 'Amber rank',
             sample: '<span class="radar-rank">#3</span>',
             where: ['themes', 'vars', 'momentum', 'volume', 'si'],
-            body: `<div class="radar-leaf-hdr lg-inline"><span class="radar-rank">#3</span><span class="radar-leaf-name">Cybersecurity / Endpoint</span><span class="radar-n">N=6</span><span class="radar-scores">0.812<span class="radar-arrow">→</span><span class="radar-boosted">1.104</span></span></div>
+            body: `<div class="radar-leaf-hdr lg-inline"><span class="radar-rank">#3</span><span class="radar-leaf-name">Cybersecurity / Endpoint</span><span class="radar-n">N=6</span><span class="radar-scores">+12.4%</span></div>
               ${keyList([
                 ['<span class="theme-rank">#1</span>', 'Amber numbers are ranks.'],
-                ['<span class="radar-scores">0.81<span class="radar-arrow">→</span><span class="radar-boosted">1.10</span></span>',
-                  'Themes Tickers tab: grey is the raw score, blue is the score after the L1 sibling boost.'],
+                ['<span class="radar-scores">+12.4%</span>',
+                  `${esc(tabLabel('themes'))}: the sub-theme's 5-session return, which sets its rank. It is the same rank as in the Sub-themes view of ${esc(tabLabel('thememap'))}. — means that view does not list the sub-theme.`],
               ])}`,
           },
         ],
@@ -683,7 +682,7 @@
           {
             id: 'l1-band', title: 'Indigo band — an L1 section starts',
             sample: '<span class="lg-l1-swatch"></span>',
-            where: ['themes', 'vars', 'momentum', 'volume', 'si'],
+            where: ['vars', 'momentum', 'volume', 'si'],
             body: `<div class="theme-header"><span class="theme-rank">#2</span><span class="theme-name">Cybersecurity</span><span class="theme-score">top-5 VARS 4.10</span></div>
               <p>The band and the blue left rail mark the start of a new L1 section in a long list.</p>`,
           },
@@ -694,7 +693,7 @@
             body: `<div class="theme-header l1-hot"><span class="theme-rank">#1</span><span class="theme-name">Semiconductors<span class="hot-badge">HOT</span></span><span class="theme-score">avg RS 81.2%</span></div>
               <ul class="lg-rules">
                 <li><b>${esc(tabLabel('vars'))}:</b> average member RS ≥ ${R.varsHotRs} with at least ${R.varsHotMinMembers} members.</li>
-                <li><b>${esc(tabLabel('si'))}:</b> the L1 ranks #${R.siHotRadarRank} or better on the Themes board. A strong theme with a broken, heavily shorted member is the squeeze setup.</li>
+                <li><b>${esc(tabLabel('si'))}:</b> the L1 ranks #${R.siHotThemeRank} or better by 5-session return in ${esc(tabLabel('thememap'))}. A strong theme with a broken, heavily shorted member is the squeeze setup.</li>
               </ul>
               <p>HOT never changes the order.</p>`,
           },

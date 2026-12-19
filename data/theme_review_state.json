@@ -23319,6 +23319,50 @@
       ],
       "reason": "Basket densification: coverage add from untagged_liquid; Wesco is an electrical and datacom distributor with a large data center business",
       "at": "2026-12-19T00:40:21"
+    },
+    {
+      "ticker": "INVZ",
+      "old_paths": [
+        "AI / Applications"
+      ],
+      "new_paths": [
+        "EV & Autonomous / ADAS & LiDAR"
+      ],
+      "reason": "Fix 2026-03-01 import tag",
+      "at": "2026-12-18T18:27:48"
+    },
+    {
+      "ticker": "ELBM",
+      "old_paths": [
+        "AI / Applications"
+      ],
+      "new_paths": [
+        "Metals & Mining / Rare Earth & Strategic"
+      ],
+      "reason": "Fix 2026-03-01 import tag",
+      "at": "2026-12-18T18:27:49"
+    },
+    {
+      "ticker": "BTCS",
+      "old_paths": [
+        "AI / Applications"
+      ],
+      "new_paths": [
+        "Fintech & Crypto / Crypto / Digital Asset Treasury"
+      ],
+      "reason": "Fix 2026-03-01 import tag",
+      "at": "2026-12-18T18:27:49"
+    },
+    {
+      "ticker": "EVTL",
+      "old_paths": [
+        "Defense & Aerospace / Drones"
+      ],
+      "new_paths": [
+        "Defense & Aerospace / Regional & Electric Aviation"
+      ],
+      "reason": "Fix 2026-03-01 import tag",
+      "at": "2026-12-18T18:27:50"
     }
   ],
   "link_reasons": {
@@ -27167,9 +27211,9 @@
       }
     },
     "BTCS": {
-      "AI / Applications": {
-        "reason": "AI-driven consumer or vertical application",
-        "at": "2026-12-12T15:37:36"
+      "Fintech & Crypto / Crypto / Digital Asset Treasury": {
+        "reason": "BTCS holds an Ethereum treasury",
+        "at": "2026-12-18T18:27:49"
       }
     },
     "DUOT": {
@@ -27179,9 +27223,9 @@
       }
     },
     "ELBM": {
-      "AI / Applications": {
-        "reason": "AI-driven consumer or vertical application",
-        "at": "2026-12-12T15:37:36"
+      "Metals & Mining / Rare Earth & Strategic": {
+        "reason": "Electra Battery Materials refines cobalt, a strategic battery metal",
+        "at": "2026-12-18T18:27:49"
       }
     },
     "GIXI": {
@@ -27197,9 +27241,9 @@
       }
     },
     "INVZ": {
-      "AI / Applications": {
-        "reason": "AI-driven consumer or vertical application",
-        "at": "2026-12-12T15:37:36"
+      "EV & Autonomous / ADAS & LiDAR": {
+        "reason": "Innoviz makes automotive lidar sensors",
+        "at": "2026-12-18T18:27:48"
       }
     },
     "SWMR": {
@@ -30144,6 +30188,12 @@
       "AI / Data Center / Power & Cooling": {
         "reason": "Data center solutions (power and network infrastructure) are a fast-growing material line",
         "at": "2026-12-19T00:40:21"
+      }
+    },
+    "EVTL": {
+      "Defense & Aerospace / Regional & Electric Aviation": {
+        "reason": "Vertical Aerospace builds eVTOL passenger aircraft, not drones",
+        "at": "2026-12-18T18:27:50"
       }
     }
   }

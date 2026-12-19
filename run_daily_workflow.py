@@ -10,7 +10,7 @@ Runs the complete stock screening pipeline:
 6. Consolidate results
 7. Fetch fundamentals for screened tickers (7b: short interest)
 8. Warm company profiles + surface untagged tickers
-9. Analyze theme strength (9b: L1 radar)
+9. Analyze theme strength (9b: theme map for the report)
 10. Generate daily report
 
 A critical step that fails stops the workflow (exit 1); a non-critical one
@@ -29,7 +29,8 @@ import sys
 from datetime import datetime
 
 from config.settings import (
-    BREADTH_FILE, CONFIG, DATA_DIR, LOG_DIR, PROJECT_ROOT, SCREENING_OUTPUT_DIR,
+    BREADTH_FILE, CONFIG, DATA_DIR, LOG_DIR, PRICE_DATA_TA_FILE, PROJECT_ROOT,
+    SCREENING_OUTPUT_DIR,
 )
 import src.stock_utils as su
 from src.data_collection.barchart_breadth import get_market_breadth, write_market_breadth
@@ -43,7 +44,8 @@ from src.screening.run_screener import master_files_by_date
 from src.themes.tag_new_tickers import sync_screened_ticker_themes
 from src.themes.tag_health import export_tag_health
 from src.themes.analyze_theme_strength import analyze_theme_strength
-from src.themes.l1_score import compute_radar
+from src.themes.theme_map import ThemeMapParams, build_theme_map
+from src.themes.theme_registry import load_ticker_themes
 from src.reporting.generate_daily_report import generate_daily_report, save_report
 
 # Setup logging
@@ -240,13 +242,13 @@ def run_daily_workflow():
                                                            screened_tickers=all_tickers))
         logger.info(f"Analyzed {len(theme_df)} themes")
 
-        radar = None
-        if CONFIG.get('radar', {}).get('enabled', True):
-            radar = run_step("9b. Compute L1 radar",
-                             lambda: compute_radar(master_df, screened_tickers=all_tickers),
+        # Short interest is left out: the report prints only returns.
+        theme_map = run_step("9b. Build theme map (sub-theme leaders)",
+                             lambda: build_theme_map(
+                                 su.load_object_from_pickle(PRICE_DATA_TA_FILE),
+                                 load_ticker_themes(), {},
+                                 ThemeMapParams.from_config(CONFIG['theme_map'])),
                              critical=False)
-            if radar:
-                logger.info(f"Radar scored {len(radar['l1s'])} L1s")
 
         report_file = run_step("10. Generate daily report", lambda: save_report(
             generate_daily_report(
@@ -256,7 +258,7 @@ def run_daily_workflow():
                 market_breadth=market_breadth,
                 screened_tickers=all_tickers,
                 untagged_tickers=untagged_tickers,
-                radar=radar,
+                theme_map=theme_map,
             ),
             date_str,
         ))

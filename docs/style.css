@@ -1764,11 +1764,12 @@ tbody tr.nav-active {
 }
 
 /* Landing flash after a pin jump, so the eye finds the block it asked for.
-   Outline, not border or padding: the block is a flex/box container whose
-   size must not shift, and an outline is drawn outside the box model. */
-.theme-block.tight-jump {
+   Outline, not border or padding: the leaf's size must not shift, because
+   syncRadarClamps measures its chip rows. The offset is inward because the
+   list wrapper clips overflow. */
+.radar-leaf.tight-jump {
   outline: 1px solid var(--tight);
-  outline-offset: 2px;
+  outline-offset: -1px;
 }
 
 .radar-controls {
@@ -1809,11 +1810,6 @@ tbody tr.nav-active {
   color: var(--text2);
   white-space: nowrap;
   flex-shrink: 0;
-}
-
-.radar-arrow {
-  margin: 0 4px;
-  color: var(--text3);
 }
 
 .radar-stocks-wrap {
@@ -2028,11 +2024,6 @@ tbody tr.nav-active {
   color: var(--yellow);
   border-color: var(--yellow);
   opacity: 1;
-}
-
-.radar-boosted {
-  color: var(--accent);
-  font-weight: 600;
 }
 
 /* ── COT TAB ───────────────────────────────────────────── */

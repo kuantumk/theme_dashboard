@@ -186,6 +186,15 @@ def _build_at(prep: _Prepared, themes, fundamentals, params: ThemeMapParams, i: 
     }
 
 
+def theme_ranks(snapshot: Mapping) -> Dict[str, Dict[str, dict]]:
+    """Each listed theme's place in a snapshot: `{level: {name: {"rank", "r5"}}}`
+    for `leaves` and `l1s`. A snapshot lists its themes by 5-session return,
+    best first, so rank 1 is the top row of the Themes tab's default sort."""
+    return {level: {t["name"]: {"rank": i + 1, "r5": t["r5"]}
+                    for i, t in enumerate(snapshot.get(level) or [])}
+            for level in ("leaves", "l1s")}
+
+
 def build_theme_map(price_data: Mapping[str, pd.DataFrame], themes: Mapping[str, List[str]],
                     fundamentals: Mapping[str, dict], params: ThemeMapParams,
                     session: Optional[pd.Timestamp] = None) -> dict:

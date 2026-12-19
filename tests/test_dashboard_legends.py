@@ -318,8 +318,8 @@ class ServerRuleMirrorTests(unittest.TestCase):
     def test_hot_rules_match_config_and_export(self):
         self.assertEqual(float(CONFIG['vars_tab']['hot_rs_threshold']),
                          float(self._rule('varsHotRs')))
-        self.assertEqual(int(CONFIG['si_tab']['hot_radar_rank']),
-                         int(self._rule('siHotRadarRank')))
+        self.assertEqual(int(CONFIG['si_tab']['hot_theme_rank']),
+                         int(self._rule('siHotThemeRank')))
         m = re.search(r"avg_rs >= hot_rs and len\(members\) >= (\d+)", EXPORT)
         self.assertIsNotNone(m, 'the VARS HOT member minimum moved; re-point this test')
         self.assertEqual(int(m.group(1)), int(self._rule('varsHotMinMembers')))

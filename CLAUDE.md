@@ -676,6 +676,8 @@ Two GitHub Actions workflows (the two EP scan workflows were retired on 2026-10-
 | `daily-screening.yml` | 1:30 PM | Full 10-step theme pipeline + Pages deploy |
 | `finviz-probe.yml` | manual only | Reads Finviz as steps 7 and 7b do and uploads the evidence of a refused page. Commits nothing; stops if `daily-screening` is running, because the free CloakBrowser key allows one session |
 
+**Themes watchlist routine.** A cloud routine runs `.claude/routines/organize_watchlist.md` weekdays at 6:00 PM Pacific, after the tag audit. It adds the day's 1-month movers to the TradingView watchlist "Themes" and regroups the list into one section per primary sub-theme; `tools/organize_watchlist.py` plans the order. It writes nothing to the repo and never removes a ticker from the list. Its TradingView MCP calls share a daily limit of about 50 with the EP Scan and Theme Watchlist routines, so keep a run at 5–7 calls.
+
 **⛔ Keep the Pages upload and the deploy in separate jobs** (`build-pages`, then `deploy-pages`). `actions/deploy-pages` looks up the `github-pages` artifact once, with no retry, and an artifact finalized under a second earlier can still be missing from the run's list ([actions/deploy-pages#451](https://github.com/actions/deploy-pages/issues/451)). With both as steps of one job, the lookup on 2026-11-24 came 0.45 s after the upload and found no artifact on two attempts in a row, so the dashboard stayed a session behind. Re-running `deploy-pages` alone reuses the `build-pages` artifact.
 
 `daily-screening.yml` intentionally uses one timezone-aware cron entry (`America/Los_Angeles`) so GitHub creates only one scheduled workflow run at 1:30 PM Pacific.

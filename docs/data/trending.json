@@ -1,34 +1,552 @@
 {
-  "report_date": "2026-12-18",
+  "report_date": "2026-12-21",
   "down": [],
   "up": [
     {
-      "name": "Industrials",
+      "name": "Biotech",
       "best_rank": 1,
-      "avg_perf_1w": 25.2,
+      "avg_perf_1w": 24.0,
+      "n": 3,
+      "leaves": [
+        {
+          "name": "Biotech / Genomics & Diagnostics Platforms",
+          "avg_perf_1w": 24.0,
+          "tickers": [
+            {
+              "ticker": "TWST",
+              "perf_1w": 41.4,
+              "streak": 6,
+              "vars": 9.01,
+              "vars_20ema": 8.15,
+              "rs": 100.0,
+              "price": 139.03,
+              "dollar_vol": 264636326,
+              "adr_pct": 0.0798,
+              "float": "66.3",
+              "eps": "30",
+              "sales": "28",
+              "inst": "+2.9",
+              "short": 17.3,
+              "highlight": "ma_split",
+              "rank": 1
+            },
+            {
+              "ticker": "ILMN",
+              "perf_1w": 18.4,
+              "streak": 6,
+              "vars": 6.7,
+              "vars_20ema": 8.32,
+              "rs": 100.0,
+              "price": 237.82,
+              "dollar_vol": 325079531,
+              "adr_pct": 0.0465,
+              "float": "150.7",
+              "eps": "47",
+              "sales": "4",
+              "inst": "+4.5",
+              "short": 4.9,
+              "highlight": "tight",
+              "rank": 17
+            },
+            {
+              "ticker": "CDNA",
+              "perf_1w": 12.1,
+              "streak": 6,
+              "vars": 17.17,
+              "vars_20ema": 18.88,
+              "rs": 100.0,
+              "price": 92.89,
+              "dollar_vol": 147907091,
+              "adr_pct": 0.0551,
+              "float": "47.8",
+              "eps": "1025",
+              "sales": "39",
+              "inst": "-2.2",
+              "short": 14.0,
+              "highlight": "ma_up",
+              "rank": 22
+            }
+          ],
+          "l1": "Biotech",
+          "l2": "Genomics & Diagnostics Platforms",
+          "l3": null
+        }
+      ]
+    },
+    {
+      "name": "AI",
+      "best_rank": 2,
+      "avg_perf_1w": 23.7,
+      "n": 13,
+      "leaves": [
+        {
+          "name": "AI / Data Center / Chips & Processors",
+          "avg_perf_1w": 25.4,
+          "tickers": [
+            {
+              "ticker": "CBRS",
+              "perf_1w": 38.6,
+              "streak": 6,
+              "vars": -4.78,
+              "vars_20ema": -5.05,
+              "rs": 92.3,
+              "price": 141.38,
+              "dollar_vol": 1271566439,
+              "adr_pct": 0.0903,
+              "float": "141.1",
+              "eps": "-542",
+              "sales": "55",
+              "inst": "+6.2",
+              "short": 18.3,
+              "highlight": "tight",
+              "rank": 2
+            },
+            {
+              "ticker": "ARM",
+              "perf_1w": 29.8,
+              "streak": 6,
+              "vars": -1.7,
+              "vars_20ema": -3.76,
+              "rs": 100.0,
+              "price": 197.2,
+              "dollar_vol": 1036211776,
+              "adr_pct": 0.0634,
+              "float": "1070.0",
+              "eps": "-46",
+              "sales": "27",
+              "inst": "-0.3",
+              "short": 1.8,
+              "highlight": "tight",
+              "rank": 6
+            },
+            {
+              "ticker": "MRVL",
+              "perf_1w": 18.6,
+              "streak": 6,
+              "vars": 1.91,
+              "vars_20ema": 0.57,
+              "rs": 92.3,
+              "price": 174.9,
+              "dollar_vol": 4302991728,
+              "adr_pct": 0.065,
+              "float": "872.3",
+              "eps": "-66",
+              "sales": "52",
+              "inst": "-1.5",
+              "short": 4.1,
+              "highlight": "tight",
+              "rank": 16
+            },
+            {
+              "ticker": "AVGO",
+              "perf_1w": 14.8,
+              "streak": 10,
+              "vars": -0.29,
+              "vars_20ema": -1.36,
+              "rs": 100.0,
+              "price": 399.79,
+              "dollar_vol": 12486883940,
+              "adr_pct": 0.0451,
+              "float": "4680.0",
+              "eps": "85",
+              "sales": "97",
+              "inst": "-0.8",
+              "short": 1.3,
+              "highlight": "tight",
+              "rank": 20
+            }
+          ],
+          "l1": "AI",
+          "l2": "Data Center",
+          "l3": "Chips & Processors"
+        },
+        {
+          "name": "AI / Data Center / Networking & Connectivity",
+          "avg_perf_1w": 33.4,
+          "tickers": [
+            {
+              "ticker": "JBL",
+              "perf_1w": 33.4,
+              "streak": 6,
+              "vars": 1.14,
+              "vars_20ema": -1.76,
+              "rs": 92.3,
+              "price": 311.46,
+              "dollar_vol": 423579193,
+              "adr_pct": 0.0419,
+              "float": "100.7",
+              "eps": "188",
+              "sales": "51",
+              "inst": "-0.3",
+              "short": 3.4,
+              "highlight": "tight",
+              "rank": 3
+            }
+          ],
+          "l1": "AI",
+          "l2": "Data Center",
+          "l3": "Networking & Connectivity"
+        },
+        {
+          "name": "AI / Applications",
+          "avg_perf_1w": 29.9,
+          "tickers": [
+            {
+              "ticker": "TEM",
+              "perf_1w": 29.9,
+              "streak": 6,
+              "vars": 9.91,
+              "vars_20ema": 8.13,
+              "rs": 96.2,
+              "price": 71.22,
+              "dollar_vol": 317524177,
+              "adr_pct": 0.0687,
+              "float": "118.3",
+              "eps": "82",
+              "sales": "23",
+              "inst": "+2.3",
+              "short": 21.9,
+              "highlight": "short",
+              "rank": 5
+            }
+          ],
+          "l1": "AI",
+          "l2": "Applications",
+          "l3": null
+        },
+        {
+          "name": "AI / Data Center / Memory",
+          "avg_perf_1w": 24.3,
+          "tickers": [
+            {
+              "ticker": "P",
+              "perf_1w": 27.9,
+              "streak": 6,
+              "vars": 12.48,
+              "vars_20ema": 11.25,
+              "rs": 100.0,
+              "price": 137.17,
+              "dollar_vol": 340859899,
+              "adr_pct": 0.0588,
+              "float": "318.8",
+              "eps": "81",
+              "sales": "51",
+              "inst": "+0.6",
+              "short": 2.8,
+              "highlight": "ma_split",
+              "rank": 7
+            },
+            {
+              "ticker": "RMBS",
+              "perf_1w": 20.7,
+              "streak": 8,
+              "vars": 2.06,
+              "vars_20ema": -0.19,
+              "rs": 92.3,
+              "price": 96.78,
+              "dollar_vol": 129876439,
+              "adr_pct": 0.0582,
+              "float": "106.1",
+              "eps": "55",
+              "sales": "22",
+              "inst": "-2.9",
+              "short": 4.0,
+              "highlight": "tight",
+              "rank": 12
+            }
+          ],
+          "l1": "AI",
+          "l2": "Data Center",
+          "l3": "Memory"
+        },
+        {
+          "name": "AI / Data Center / Cloud & Hyperscalers",
+          "avg_perf_1w": 22.7,
+          "tickers": [
+            {
+              "ticker": "ORCL",
+              "perf_1w": 22.7,
+              "streak": 6,
+              "vars": 0.53,
+              "vars_20ema": -0.17,
+              "rs": 84.6,
+              "price": 120.98,
+              "dollar_vol": 4238334560,
+              "adr_pct": 0.0496,
+              "float": "1910.0",
+              "eps": "-25",
+              "sales": "38",
+              "inst": "+3.7",
+              "short": 2.7,
+              "highlight": "tight",
+              "rank": 10
+            }
+          ],
+          "l1": "AI",
+          "l2": "Data Center",
+          "l3": "Cloud & Hyperscalers"
+        },
+        {
+          "name": "AI / Software & Analytics",
+          "avg_perf_1w": 15.8,
+          "tickers": [
+            {
+              "ticker": "ANT",
+              "perf_1w": 20.5,
+              "streak": 6,
+              "vars": 4.65,
+              "vars_20ema": 4.36,
+              "rs": 0.0,
+              "price": 148.5,
+              "dollar_vol": 23310025074,
+              "adr_pct": 0.0998,
+              "float": null,
+              "eps": "-92",
+              "sales": "1127",
+              "inst": "+14.5",
+              "short": null,
+              "highlight": null,
+              "rank": 13
+            },
+            {
+              "ticker": "DT",
+              "perf_1w": 11.0,
+              "streak": 6,
+              "vars": 7.23,
+              "vars_20ema": 7.91,
+              "rs": 88.5,
+              "price": 51.57,
+              "dollar_vol": 249321748,
+              "adr_pct": 0.0428,
+              "float": "284.7",
+              "eps": "19",
+              "sales": "17",
+              "inst": "+4.2",
+              "short": 6.1,
+              "highlight": "tight",
+              "rank": 24
+            }
+          ],
+          "l1": "AI",
+          "l2": "Software & Analytics",
+          "l3": null
+        },
+        {
+          "name": "AI / Data Center / Servers & Storage",
+          "avg_perf_1w": 20.3,
+          "tickers": [
+            {
+              "ticker": "NTAP",
+              "perf_1w": 20.3,
+              "streak": 6,
+              "vars": 4.75,
+              "vars_20ema": 5.3,
+              "rs": 96.2,
+              "price": 198.4,
+              "dollar_vol": 392727895,
+              "adr_pct": 0.0494,
+              "float": "194.8",
+              "eps": "50",
+              "sales": "35",
+              "inst": "-3.0",
+              "short": 4.5,
+              "highlight": "ma_split",
+              "rank": 14
+            }
+          ],
+          "l1": "AI",
+          "l2": "Data Center",
+          "l3": "Servers & Storage"
+        },
+        {
+          "name": "AI / Data Center / Optics",
+          "avg_perf_1w": 19.8,
+          "tickers": [
+            {
+              "ticker": "LITE",
+              "perf_1w": 19.8,
+              "streak": 6,
+              "vars": 1.64,
+              "vars_20ema": 0.45,
+              "rs": 92.3,
+              "price": 688.78,
+              "dollar_vol": 2420744029,
+              "adr_pct": 0.0662,
+              "float": "89.2",
+              "eps": "6510",
+              "sales": "137",
+              "inst": "-0.4",
+              "short": 7.6,
+              "highlight": "tight",
+              "rank": 15
+            }
+          ],
+          "l1": "AI",
+          "l2": "Data Center",
+          "l3": "Optics"
+        }
+      ]
+    },
+    {
+      "name": "Quantum Computing",
+      "best_rank": 4,
+      "avg_perf_1w": 29.8,
+      "n": 2,
+      "leaves": [
+        {
+          "name": "Quantum Computing / Processing Hardware",
+          "avg_perf_1w": 29.8,
+          "tickers": [
+            {
+              "ticker": "QNT",
+              "perf_1w": 31.9,
+              "streak": 6,
+              "vars": 1.37,
+              "vars_20ema": -0.95,
+              "rs": 96.2,
+              "price": 67.0,
+              "dollar_vol": 211864726,
+              "adr_pct": 0.1234,
+              "float": "41.6",
+              "eps": "75",
+              "sales": "329",
+              "inst": "-0.0",
+              "short": 12.4,
+              "highlight": "ma_up",
+              "rank": 4
+            },
+            {
+              "ticker": "IONQ",
+              "perf_1w": 27.6,
+              "streak": 6,
+              "vars": 0.56,
+              "vars_20ema": -0.38,
+              "rs": 96.2,
+              "price": 36.23,
+              "dollar_vol": 968196403,
+              "adr_pct": 0.0963,
+              "float": "455.9",
+              "eps": "138",
+              "sales": "336",
+              "inst": "-2.4",
+              "short": 13.0,
+              "highlight": "ma_up",
+              "rank": 9
+            }
+          ],
+          "l1": "Quantum Computing",
+          "l2": "Processing Hardware",
+          "l3": null
+        }
+      ]
+    },
+    {
+      "name": "Cybersecurity",
+      "best_rank": 8,
+      "avg_perf_1w": 17.5,
+      "n": 3,
+      "leaves": [
+        {
+          "name": "Cybersecurity / Edge Security & Zero Trust",
+          "avg_perf_1w": 27.8,
+          "tickers": [
+            {
+              "ticker": "NET",
+              "perf_1w": 27.8,
+              "streak": 6,
+              "vars": 4.46,
+              "vars_20ema": 5.39,
+              "rs": 100.0,
+              "price": 398.0,
+              "dollar_vol": 2107076174,
+              "adr_pct": 0.0664,
+              "float": "319.6",
+              "eps": "-2478",
+              "sales": "39",
+              "inst": "-0.2",
+              "short": 2.8,
+              "highlight": "ma_up",
+              "rank": 8
+            }
+          ],
+          "l1": "Cybersecurity",
+          "l2": "Edge Security & Zero Trust",
+          "l3": null
+        },
+        {
+          "name": "Cybersecurity / Identity",
+          "avg_perf_1w": 12.4,
+          "tickers": [
+            {
+              "ticker": "OKTA",
+              "perf_1w": 14.2,
+              "streak": 6,
+              "vars": 7.64,
+              "vars_20ema": 8.65,
+              "rs": 84.6,
+              "price": 224.23,
+              "dollar_vol": 847418454,
+              "adr_pct": 0.0712,
+              "float": "166.5",
+              "eps": "177",
+              "sales": "12",
+              "inst": "-3.6",
+              "short": 4.4,
+              "highlight": "ma_up",
+              "rank": 21
+            },
+            {
+              "ticker": "YOU",
+              "perf_1w": 10.6,
+              "streak": 6,
+              "vars": 3.1,
+              "vars_20ema": 4.23,
+              "rs": 88.5,
+              "price": 57.14,
+              "dollar_vol": 100982767,
+              "adr_pct": 0.0643,
+              "float": "92.5",
+              "eps": "80",
+              "sales": "28",
+              "inst": "-0.4",
+              "short": 11.5,
+              "highlight": "ma_up",
+              "rank": 25
+            }
+          ],
+          "l1": "Cybersecurity",
+          "l2": "Identity",
+          "l3": null
+        }
+      ]
+    },
+    {
+      "name": "Industrials",
+      "best_rank": 11,
+      "avg_perf_1w": 22.3,
       "n": 1,
       "leaves": [
         {
           "name": "Industrials / Electronic Manufacturing",
-          "avg_perf_1w": 25.2,
+          "avg_perf_1w": 22.3,
           "tickers": [
             {
               "ticker": "FLEX",
-              "perf_1w": 25.2,
-              "streak": 6,
-              "vars": -2.68,
-              "vars_20ema": -4.78,
-              "rs": 100.0,
-              "price": 88.81,
-              "dollar_vol": 413638524,
-              "adr_pct": 0.0642,
+              "perf_1w": 22.3,
+              "streak": 7,
+              "vars": -2.77,
+              "vars_20ema": -4.59,
+              "rs": 92.3,
+              "price": 87.51,
+              "dollar_vol": 409059929,
+              "adr_pct": 0.0605,
               "float": "367.0",
               "eps": "34",
               "sales": "25",
               "inst": "+1.6",
               "short": 3.1,
-              "highlight": "ma_split",
-              "rank": 1
+              "highlight": "tight",
+              "rank": 11
             }
           ],
           "l1": "Industrials",
@@ -38,152 +556,151 @@
       ]
     },
     {
-      "name": "AI",
-      "best_rank": 2,
-      "avg_perf_1w": 18.1,
-      "n": 4,
-      "leaves": [
-        {
-          "name": "AI / Data Center / Edge AI Chips",
-          "avg_perf_1w": 24.2,
-          "tickers": [
-            {
-              "ticker": "LSCC",
-              "perf_1w": 24.2,
-              "streak": 7,
-              "vars": 4.41,
-              "vars_20ema": 1.68,
-              "rs": 100.0,
-              "price": 185.09,
-              "dollar_vol": 723766653,
-              "adr_pct": 0.0799,
-              "float": "141.0",
-              "eps": "286",
-              "sales": "118",
-              "inst": "+5.5",
-              "short": 5.6,
-              "highlight": "ma_up",
-              "rank": 2
-            }
-          ],
-          "l1": "AI",
-          "l2": "Data Center",
-          "l3": "Edge AI Chips"
-        },
-        {
-          "name": "AI / Data Center / Optics",
-          "avg_perf_1w": 19.0,
-          "tickers": [
-            {
-              "ticker": "MTSI",
-              "perf_1w": 19.0,
-              "streak": 6,
-              "vars": 2.96,
-              "vars_20ema": 0.58,
-              "rs": 96.2,
-              "price": 271.81,
-              "dollar_vol": 346698166,
-              "adr_pct": 0.0693,
-              "float": "71.5",
-              "eps": "201",
-              "sales": "63",
-              "inst": "+2.2",
-              "short": 3.6,
-              "highlight": "ma_split",
-              "rank": 3
-            }
-          ],
-          "l1": "AI",
-          "l2": "Data Center",
-          "l3": "Optics"
-        },
-        {
-          "name": "AI / Data Center / Memory",
-          "avg_perf_1w": 17.8,
-          "tickers": [
-            {
-              "ticker": "RMBS",
-              "perf_1w": 17.8,
-              "streak": 7,
-              "vars": 1.9,
-              "vars_20ema": -0.43,
-              "rs": 100.0,
-              "price": 97.47,
-              "dollar_vol": 130550642,
-              "adr_pct": 0.0629,
-              "float": "106.1",
-              "eps": "55",
-              "sales": "22",
-              "inst": "-2.9",
-              "short": 4.0,
-              "highlight": "ma_split",
-              "rank": 4
-            }
-          ],
-          "l1": "AI",
-          "l2": "Data Center",
-          "l3": "Memory"
-        },
-        {
-          "name": "AI / Data Center / Chips & Processors",
-          "avg_perf_1w": 11.5,
-          "tickers": [
-            {
-              "ticker": "AVGO",
-              "perf_1w": 11.5,
-              "streak": 9,
-              "vars": -0.83,
-              "vars_20ema": -1.47,
-              "rs": 96.2,
-              "price": 391.05,
-              "dollar_vol": 12848559266,
-              "adr_pct": 0.0504,
-              "float": "4680.0",
-              "eps": "85",
-              "sales": "97",
-              "inst": "-0.8",
-              "short": 1.3,
-              "highlight": "ma_up",
-              "rank": 6
-            }
-          ],
-          "l1": "AI",
-          "l2": "Data Center",
-          "l3": "Chips & Processors"
-        }
-      ]
-    },
-    {
       "name": "Power & Utilities",
-      "best_rank": 5,
-      "avg_perf_1w": 13.2,
-      "n": 1,
+      "best_rank": 18,
+      "avg_perf_1w": 14.4,
+      "n": 2,
       "leaves": [
         {
           "name": "Power & Utilities / Power Generation",
-          "avg_perf_1w": 13.2,
+          "avg_perf_1w": 14.4,
           "tickers": [
             {
-              "ticker": "GNRC",
-              "perf_1w": 13.2,
+              "ticker": "GEV",
+              "perf_1w": 16.9,
               "streak": 6,
-              "vars": 1.01,
-              "vars_20ema": -0.16,
-              "rs": 100.0,
-              "price": 232.65,
-              "dollar_vol": 211004185,
-              "adr_pct": 0.0472,
+              "vars": -2.12,
+              "vars_20ema": -2.65,
+              "rs": 92.3,
+              "price": 822.17,
+              "dollar_vol": 2719666319,
+              "adr_pct": 0.0411,
+              "float": "264.1",
+              "eps": "193",
+              "sales": "27",
+              "inst": "-3.0",
+              "short": 4.0,
+              "highlight": "tight",
+              "rank": 18
+            },
+            {
+              "ticker": "GNRC",
+              "perf_1w": 11.9,
+              "streak": 7,
+              "vars": 2.08,
+              "vars_20ema": 0.06,
+              "rs": 76.9,
+              "price": 228.43,
+              "dollar_vol": 203130383,
+              "adr_pct": 0.045,
               "float": "58.0",
               "eps": "64",
               "sales": "16",
               "inst": "+0.1",
               "short": 6.2,
-              "highlight": "ma_up",
-              "rank": 5
+              "highlight": "tight",
+              "rank": 23
             }
           ],
           "l1": "Power & Utilities",
           "l2": "Power Generation",
+          "l3": null
+        }
+      ]
+    },
+    {
+      "name": "Software & Internet",
+      "best_rank": 19,
+      "avg_perf_1w": 11.9,
+      "n": 2,
+      "leaves": [
+        {
+          "name": "Software & Internet / DevOps & Data",
+          "avg_perf_1w": 16.0,
+          "tickers": [
+            {
+              "ticker": "DDOG",
+              "perf_1w": 16.0,
+              "streak": 6,
+              "vars": -1.56,
+              "vars_20ema": -0.21,
+              "rs": 92.3,
+              "price": 204.14,
+              "dollar_vol": 1102319498,
+              "adr_pct": 0.0655,
+              "float": "331.7",
+              "eps": "239",
+              "sales": "35",
+              "inst": "-1.1",
+              "short": 3.5,
+              "highlight": "tight",
+              "rank": 19
+            }
+          ],
+          "l1": "Software & Internet",
+          "l2": "DevOps & Data",
+          "l3": null
+        },
+        {
+          "name": "Software & Internet / Data & Analytics",
+          "avg_perf_1w": 7.8,
+          "tickers": [
+            {
+              "ticker": "MDB",
+              "perf_1w": 7.8,
+              "streak": 6,
+              "vars": 0.14,
+              "vars_20ema": 1.67,
+              "rs": 50.0,
+              "price": 277.38,
+              "dollar_vol": 609918521,
+              "adr_pct": 0.0499,
+              "float": "78.2",
+              "eps": "3095",
+              "sales": "24",
+              "inst": "-0.8",
+              "short": 3.6,
+              "highlight": null,
+              "rank": 26
+            }
+          ],
+          "l1": "Software & Internet",
+          "l2": "Data & Analytics",
+          "l3": null
+        }
+      ]
+    },
+    {
+      "name": "Healthcare",
+      "best_rank": 27,
+      "avg_perf_1w": 3.3,
+      "n": 1,
+      "leaves": [
+        {
+          "name": "Healthcare / Home & Behavioral Health",
+          "avg_perf_1w": 3.3,
+          "tickers": [
+            {
+              "ticker": "LFST",
+              "perf_1w": 3.3,
+              "streak": 6,
+              "vars": 8.45,
+              "vars_20ema": 9.07,
+              "rs": 84.6,
+              "price": 15.16,
+              "dollar_vol": 142909869,
+              "adr_pct": 0.0486,
+              "float": "257.3",
+              "eps": "1943",
+              "sales": "25",
+              "inst": "-9.7",
+              "short": 6.4,
+              "highlight": "tight",
+              "rank": 27
+            }
+          ],
+          "l1": "Healthcare",
+          "l2": "Home & Behavioral Health",
           "l3": null
         }
       ]

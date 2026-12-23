@@ -1,26 +1,26 @@
 {
-  "report_date": "2026-12-22",
+  "report_date": "2026-12-23",
   "down": [
     {
       "name": "Biotech",
       "best_rank": 1,
-      "avg_perf_1w": -30.5,
+      "avg_perf_1w": -29.9,
       "n": 1,
       "leaves": [
         {
           "name": "Biotech / Metabolic & Obesity",
-          "avg_perf_1w": -30.5,
+          "avg_perf_1w": -29.9,
           "tickers": [
             {
               "ticker": "VKTX",
-              "perf_1w": -30.5,
+              "perf_1w": -29.9,
               "streak": 6,
-              "vars": 1.99,
-              "vars_20ema": 2.22,
+              "vars": 1.59,
+              "vars_20ema": 2.18,
               "rs": 19.2,
-              "price": 27.91,
-              "dollar_vol": 208424313,
-              "adr_pct": 0.0755,
+              "price": 28.13,
+              "dollar_vol": 204838987,
+              "adr_pct": 0.0763,
               "float": "123.8",
               "eps": "-92",
               "sales": null,
@@ -41,23 +41,23 @@
     {
       "name": "Metals & Mining",
       "best_rank": 1,
-      "avg_perf_1w": 27.0,
+      "avg_perf_1w": 32.6,
       "n": 1,
       "leaves": [
         {
           "name": "Metals & Mining / Steel",
-          "avg_perf_1w": 27.0,
+          "avg_perf_1w": 32.6,
           "tickers": [
             {
               "ticker": "CLF",
-              "perf_1w": 27.0,
+              "perf_1w": 32.6,
               "streak": 6,
-              "vars": 3.42,
-              "vars_20ema": 3.42,
+              "vars": 3.76,
+              "vars_20ema": 3.45,
               "rs": 100.0,
-              "price": 12.92,
-              "dollar_vol": 214617352,
-              "adr_pct": 0.057,
+              "price": 13.49,
+              "dollar_vol": 210959067,
+              "adr_pct": 0.0562,
               "float": "560.6",
               "eps": "152",
               "sales": "19",
@@ -76,96 +76,249 @@
     {
       "name": "AI",
       "best_rank": 2,
-      "avg_perf_1w": 11.3,
-      "n": 2,
+      "avg_perf_1w": 18.2,
+      "n": 6,
       "leaves": [
         {
-          "name": "AI / Data Center / Chips & Processors",
-          "avg_perf_1w": 16.5,
+          "name": "AI / Data Center / Memory",
+          "avg_perf_1w": 28.5,
           "tickers": [
             {
-              "ticker": "MCHP",
-              "perf_1w": 16.5,
-              "streak": 6,
-              "vars": 0.23,
-              "vars_20ema": -2.2,
+              "ticker": "P",
+              "perf_1w": 28.5,
+              "streak": 7,
+              "vars": 12.67,
+              "vars_20ema": 11.38,
               "rs": 100.0,
-              "price": 66.14,
-              "dollar_vol": 1041739428,
-              "adr_pct": 0.0488,
-              "float": "534.5",
-              "eps": "2561",
-              "sales": "42",
-              "inst": "-2.0",
-              "short": 7.2,
-              "highlight": "tight",
+              "price": 139.19,
+              "dollar_vol": 333005595,
+              "adr_pct": 0.0553,
+              "float": "318.8",
+              "eps": "81",
+              "sales": "51",
+              "inst": "+0.6",
+              "short": 2.8,
+              "highlight": "ma_up",
               "rank": 2
             }
           ],
           "l1": "AI",
           "l2": "Data Center",
-          "l3": "Chips & Processors"
+          "l3": "Memory"
+        },
+        {
+          "name": "AI / Data Center / Servers & Storage",
+          "avg_perf_1w": 18.3,
+          "tickers": [
+            {
+              "ticker": "NTAP",
+              "perf_1w": 19.5,
+              "streak": 7,
+              "vars": 5.06,
+              "vars_20ema": 5.28,
+              "rs": 100.0,
+              "price": 202.83,
+              "dollar_vol": 387090311,
+              "adr_pct": 0.0484,
+              "float": "194.8",
+              "eps": "50",
+              "sales": "35",
+              "inst": "-3.0",
+              "short": 4.5,
+              "highlight": "tight",
+              "rank": 3
+            },
+            {
+              "ticker": "HPE",
+              "perf_1w": 17.1,
+              "streak": 6,
+              "vars": 2.77,
+              "vars_20ema": 2.66,
+              "rs": 100.0,
+              "price": 49.95,
+              "dollar_vol": 934896489,
+              "adr_pct": 0.0504,
+              "float": "1310.0",
+              "eps": "1072",
+              "sales": "49",
+              "inst": "-2.4",
+              "short": 3.9,
+              "highlight": "ma_split",
+              "rank": 6
+            }
+          ],
+          "l1": "AI",
+          "l2": "Data Center",
+          "l3": "Servers & Storage"
         },
         {
           "name": "AI / Software & Analytics",
-          "avg_perf_1w": 6.2,
+          "avg_perf_1w": 13.2,
           "tickers": [
             {
+              "ticker": "ANT",
+              "perf_1w": 18.3,
+              "streak": 7,
+              "vars": 5.41,
+              "vars_20ema": 4.46,
+              "rs": 0.0,
+              "price": 152.91,
+              "dollar_vol": 23379000634,
+              "adr_pct": 0.0986,
+              "float": null,
+              "eps": "-92",
+              "sales": "1127",
+              "inst": null,
+              "short": null,
+              "highlight": "tight",
+              "rank": 4
+            },
+            {
               "ticker": "DT",
-              "perf_1w": 6.2,
+              "perf_1w": 8.1,
               "streak": 7,
               "vars": 7.92,
               "vars_20ema": 7.91,
-              "rs": 92.3,
-              "price": 51.49,
-              "dollar_vol": 246367710,
-              "adr_pct": 0.0416,
+              "rs": 96.2,
+              "price": 52.39,
+              "dollar_vol": 246513962,
+              "adr_pct": 0.042,
               "float": "284.7",
               "eps": "19",
               "sales": "17",
               "inst": "+4.2",
               "short": 6.1,
               "highlight": "tight",
-              "rank": 4
+              "rank": 10
             }
           ],
           "l1": "AI",
           "l2": "Software & Analytics",
           "l3": null
+        },
+        {
+          "name": "AI / Data Center / Chips & Processors",
+          "avg_perf_1w": 17.8,
+          "tickers": [
+            {
+              "ticker": "MCHP",
+              "perf_1w": 17.8,
+              "streak": 6,
+              "vars": -0.0,
+              "vars_20ema": -2.22,
+              "rs": 100.0,
+              "price": 66.85,
+              "dollar_vol": 1017135148,
+              "adr_pct": 0.0477,
+              "float": "534.5",
+              "eps": "2561",
+              "sales": "42",
+              "inst": "-2.0",
+              "short": 7.2,
+              "highlight": "ma_split",
+              "rank": 5
+            }
+          ],
+          "l1": "AI",
+          "l2": "Data Center",
+          "l3": "Chips & Processors"
         }
       ]
     },
     {
       "name": "Cybersecurity",
-      "best_rank": 3,
-      "avg_perf_1w": 13.1,
-      "n": 1,
+      "best_rank": 7,
+      "avg_perf_1w": 13.5,
+      "n": 2,
       "leaves": [
         {
           "name": "Cybersecurity / Edge Security & Zero Trust",
-          "avg_perf_1w": 13.1,
+          "avg_perf_1w": 15.1,
           "tickers": [
             {
               "ticker": "NET",
-              "perf_1w": 13.1,
+              "perf_1w": 15.1,
               "streak": 7,
-              "vars": 5.29,
-              "vars_20ema": 5.38,
+              "vars": 5.06,
+              "vars_20ema": 5.36,
               "rs": 96.2,
-              "price": 388.59,
-              "dollar_vol": 2117675035,
-              "adr_pct": 0.0653,
+              "price": 395.37,
+              "dollar_vol": 2097014974,
+              "adr_pct": 0.0654,
               "float": "319.6",
               "eps": "-2478",
               "sales": "39",
               "inst": "-0.2",
               "short": 2.8,
               "highlight": "ma_up",
-              "rank": 3
+              "rank": 7
             }
           ],
           "l1": "Cybersecurity",
           "l2": "Edge Security & Zero Trust",
+          "l3": null
+        },
+        {
+          "name": "Cybersecurity / Identity",
+          "avg_perf_1w": 11.9,
+          "tickers": [
+            {
+              "ticker": "OKTA",
+              "perf_1w": 11.9,
+              "streak": 7,
+              "vars": 8.27,
+              "vars_20ema": 8.62,
+              "rs": 92.3,
+              "price": 231.07,
+              "dollar_vol": 831387088,
+              "adr_pct": 0.07,
+              "float": "166.5",
+              "eps": "177",
+              "sales": "12",
+              "inst": "-3.6",
+              "short": 4.4,
+              "highlight": "tight",
+              "rank": 8
+            }
+          ],
+          "l1": "Cybersecurity",
+          "l2": "Identity",
+          "l3": null
+        }
+      ]
+    },
+    {
+      "name": "Software & Internet",
+      "best_rank": 9,
+      "avg_perf_1w": 9.0,
+      "n": 1,
+      "leaves": [
+        {
+          "name": "Software & Internet / Data & Analytics",
+          "avg_perf_1w": 9.0,
+          "tickers": [
+            {
+              "ticker": "MDB",
+              "perf_1w": 9.0,
+              "streak": 7,
+              "vars": 0.32,
+              "vars_20ema": 1.54,
+              "rs": 53.8,
+              "price": 282.17,
+              "dollar_vol": 606492258,
+              "adr_pct": 0.0482,
+              "float": "78.2",
+              "eps": "3095",
+              "sales": "24",
+              "inst": "-0.8",
+              "short": 3.6,
+              "highlight": null,
+              "ticker_color": "green",
+              "rank": 9
+            }
+          ],
+          "l1": "Software & Internet",
+          "l2": "Data & Analytics",
           "l3": null
         }
       ]

@@ -1,4 +1,4 @@
-"""Tests for tools/organize_watchlist.py (Themes watchlist planner).
+"""Tests for tools/organize_watchlist.py (Themes watchlist and EMA flag list planner).
 
 The script is not a package module, so it is loaded via importlib from its file path.
 """
@@ -37,16 +37,44 @@ WATCHLIST = [
     "###CRYPTO ASSETS & ETFs", "CRYPTO:BTCUSD",
     "###CLEAN ENERGY / SOLAR / MODULES", "NYSE:TE", "NASDAQ:CRDO",
 ]
-PERF = {"AMEX:SOXL": 12.0, "CRYPTO:BTCUSD": -3.0}
+RED = ["NYSE:TE", "AMEX:SPY"]
 
 
-def row(symbol, close=50.0, volume=3e6, adr=2.5, perf_1m=25.0, perf_w=8.0):
-    return {"symbol": symbol, "close": close, "volume": volume, "ADR": adr, "Perf.1M": perf_1m, "Perf.W": perf_w}
+def lists(watchlist=WATCHLIST, red=True):
+    out = [
+        {"id": ow.THEMES_ID, "name": "Themes", "type": "custom", "symbols": list(watchlist)},
+        {"id": 11, "name": "Leaders", "type": "custom", "symbols": ["NASDAQ:OLD", "NASDAQ:ALAB"]},
+        {"id": 12, "name": "Mid", "type": "custom", "symbols": []},
+        # The color flags share the names; the MCP cannot write them, so they must never be targets.
+        {"id": 99, "name": "Leaders", "type": "colored", "color": "green", "symbols": ["NASDAQ:ZZZ"]},
+    ]
+    if red:
+        out.append({"id": 98, "name": "Focus", "type": "colored", "color": "red", "symbols": RED})
+    return {"watchlists": out}
+
+
+def fields(perf_w=None, emas=(None, None, None)):
+    return {"Perf.W": perf_w, "EMA9": emas[0], "EMA21": emas[1], "EMA50": emas[2]}
+
+
+# Every Themes ticker but red TE: ALAB stacked up, CRDO 9 > 21 under 50, LITE stacked down,
+# COHR 9 < 21 over 50 (fits no rule), SOXL no EMAs, BTCUSD stacked up.
+BATCH_RAW = {
+    "NASDAQ:ALAB": fields(emas=(3, 2, 1)), "NASDAQ:CRDO": fields(emas=(3, 2, 4)),
+    "NASDAQ:LITE": fields(emas=(1, 2, 3)), "NASDAQ:COHR": fields(emas=(1, 3, 2)),
+    "AMEX:SOXL": fields(12.0), "CRYPTO:BTCUSD": fields(-3.0, (5, 4, 3)),
+}
+BATCH = ow.batch_rows(BATCH_RAW)
+
+
+def row(symbol, close=50.0, volume=3e6, adr=2.5, perf_1m=25.0, perf_w=8.0, emas=(3, 2, 1)):
+    return {"symbol": symbol, "close": close, "volume": volume, "ADR": adr, "Perf.1M": perf_1m, "Perf.W": perf_w,
+            "EMA9": emas[0], "EMA21": emas[1], "EMA50": emas[2]}
 
 
 class PlanTest(unittest.TestCase):
-    def run_plan(self, screen=(), perf=PERF, assign=None, watchlist=WATCHLIST):
-        return ow.plan(list(watchlist), ow.screen_rows(list(screen)), TAGS, TM, perf=perf, assign=assign)
+    def run_plan(self, screen=(), batch=BATCH, assign=None, watchlist=WATCHLIST):
+        return ow.plan(lists(watchlist), ow.screen_rows(list(screen)), TAGS, TM, batch=batch, assign=assign)
 
     def test_regroups_by_primary_tag_and_keeps_every_symbol(self):
         p = self.run_plan()
@@ -98,11 +126,15 @@ class PlanTest(unittest.TestCase):
         sections = {s["header"]: s["symbols"] for s in p["sections"]}
         self.assertEqual(sections["###CLEAN ENERGY / SOLAR / MODULES"], ["NYSE:TE", "NYSE:MYST"])
 
-    def test_asks_for_perf_once_then_accepts_a_missing_answer(self):
-        p = self.run_plan(perf={})
-        self.assertEqual(p["status"], "need_perf")
-        self.assertEqual(set(p["symbols"]), {"AMEX:SOXL", "CRYPTO:BTCUSD"})
-        p = self.run_plan(perf={"AMEX:SOXL": None, "CRYPTO:BTCUSD": None})
+    def test_asks_for_returns_and_emas_once_then_accepts_a_missing_answer(self):
+        p = self.run_plan(batch={})
+        self.assertEqual(p["status"], "need_batch")
+        self.assertEqual(p["columns"], ["Perf.W", "EMA9", "EMA21", "EMA50"])
+        # Red TE has a dashboard return and needs no EMAs, so it is not fetched.
+        self.assertEqual(set(p["symbols"]), set(BATCH_RAW))
+        # The crypto pair is outside the US screener, so a name screen cannot answer it.
+        self.assertEqual(set(p["names"]), {"ALAB", "CRDO", "LITE", "COHR", "SOXL"})
+        p = self.run_plan(batch=ow.batch_rows({s: fields() for s in BATCH_RAW}))
         self.assertEqual(p["status"], "ok")
         # Sections with no return at all go last.
         self.assertEqual({s["header"] for s in p["sections"][-2:]}, {"###OLD SECTION", "###CRYPTO ASSETS & ETFs"})
@@ -115,24 +147,58 @@ class PlanTest(unittest.TestCase):
     def test_missing_screen_column_stops_the_plan(self):
         rows = [{"symbol": "NASDAQ:NEWB", "close": 50.0, "volume": 3e6, "Perf.1M": 25.0}]
         p = self.run_plan(screen=rows)
-        self.assertEqual(p, {"status": "screen_columns_missing", "columns": ["adr_pct"]})
+        self.assertEqual(p, {"status": "screen_columns_missing", "columns": ["adr_pct", "ema9", "ema21", "ema50"]})
+
+    def test_flag_lists_follow_the_ema_rules_in_themes_order(self):
+        p = self.run_plan()
+        flags = p["flags"]
+        self.assertEqual(flags["Leaders"], {"id": 11, "remove": ["NASDAQ:OLD"],
+                                            "symbols": ["NASDAQ:ALAB", "CRYPTO:BTCUSD"]})
+        self.assertEqual(flags["Mid"], {"id": 12, "remove": [], "symbols": ["NASDAQ:CRDO"]})
+        # No custom Laggers list yet: the skill creates it.
+        self.assertEqual(flags["Laggers"], {"id": None, "remove": [], "symbols": ["NASDAQ:LITE"]})
+        self.assertEqual(p["red"], ["NYSE:TE"])
+        self.assertEqual(p["unflagged"], ["NASDAQ:COHR"])
+        self.assertEqual(p["no_ema"], ["AMEX:SOXL"])
+
+    def test_screen_emas_spare_a_batch_call_for_new_tickers(self):
+        p = self.run_plan(screen=[row("NASDAQ:NEWB", emas=(1, 2, 3))])
+        self.assertEqual(p["flags"]["Laggers"]["symbols"], ["NASDAQ:NEWB", "NASDAQ:LITE"])
+
+    def test_batch_reads_the_short_hand_written_form(self):
+        short = {s: [f["Perf.W"], f["EMA9"], f["EMA21"], f["EMA50"]] for s, f in BATCH_RAW.items()}
+        self.assertEqual(ow.batch_rows(short), BATCH)
+
+    def test_ema_rules(self):
+        self.assertEqual(ow.ema_flag(3, 2, 1), "Leaders")
+        self.assertEqual(ow.ema_flag(3, 2, 4), "Mid")
+        self.assertEqual(ow.ema_flag(3, 1, 2), "Mid")
+        self.assertEqual(ow.ema_flag(1, 2, 3), "Laggers")
+        self.assertIsNone(ow.ema_flag(1, 3, 2))
+        self.assertIsNone(ow.ema_flag(2, 2, 1))
+
+    def test_missing_themes_or_red_list_stops_the_plan(self):
+        p = ow.plan(lists(red=False), [], TAGS, TM, batch=BATCH)
+        self.assertEqual(p, {"status": "lists_missing", "lists": ["red"]})
 
 
 class CliTest(unittest.TestCase):
     def test_exit_codes_and_raw_mcp_shapes(self):
         with TemporaryDirectory() as d:
             d = Path(d)
-            (d / "wl.json").write_text(json.dumps({"watchlist": {"id": 1, "symbols": WATCHLIST}}))
-            (d / "screen.json").write_text(json.dumps({"totalCount": 1, "data": [row("NASDAQ:NEWB")]}))
+            (d / "lists.json").write_text(json.dumps(lists()))
+            # The live run_screener shape: rows nested under data.
+            (d / "screen.json").write_text(json.dumps({"success": True, "data": {"totalCount": 1, "rows": [row("NASDAQ:NEWB")]}}))
             (d / "tags.json").write_text(json.dumps(TAGS))
             (d / "tm.json").write_text(json.dumps(TM))
-            base = ["--watchlist", str(d / "wl.json"), "--screen", str(d / "screen.json"),
+            base = ["--lists", str(d / "lists.json"), "--screen", str(d / "screen.json"),
                     "--tags", str(d / "tags.json"), "--theme-map", str(d / "tm.json"), "--out", str(d / "plan.json")]
             self.assertEqual(ow.main(base), 3)
-            (d / "perf.json").write_text(json.dumps({"count": 2, "data": {s: {"Perf.W": v} for s, v in PERF.items()}}))
-            self.assertEqual(ow.main(base + ["--perf", str(d / "perf.json")]), 0)
+            (d / "batch.json").write_text(json.dumps({"count": 6, "data": BATCH_RAW}))
+            self.assertEqual(ow.main(base + ["--batch", str(d / "batch.json")]), 0)
             plan = json.loads((d / "plan.json").read_text())
             self.assertEqual(plan["added"][0]["symbol"], "NASDAQ:NEWB")
+            self.assertEqual(plan["flags"]["Leaders"]["symbols"], ["NASDAQ:ALAB", "NASDAQ:NEWB", "CRYPTO:BTCUSD"])
 
 
 if __name__ == "__main__":

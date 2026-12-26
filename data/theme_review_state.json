@@ -24129,6 +24129,96 @@
       "new_paths": [],
       "reason": "Delisted: LiveWire Group filed Chapter 11 on 2026-12-09; NYSE suspended the common stock 2026-12-22 under 802.01D and is filing to delist",
       "at": "2026-12-25T00:40:08"
+    },
+    {
+      "ticker": "DIS",
+      "old_paths": [
+        "Software & Internet / Media & Entertainment",
+        "Software & Internet / Streaming"
+      ],
+      "new_paths": [
+        "Software & Internet / Media & Entertainment",
+        "Software & Internet / Streaming",
+        "Travel & Leisure / Theme Parks"
+      ],
+      "reason": "Basket densification: Disney Experiences (parks, resorts, cruises) is its largest operating-income segment",
+      "at": "2026-12-26T00:39:18"
+    },
+    {
+      "ticker": "CMCSA",
+      "old_paths": [
+        "Software & Internet / Media & Entertainment"
+      ],
+      "new_paths": [
+        "Software & Internet / Media & Entertainment",
+        "Travel & Leisure / Theme Parks"
+      ],
+      "reason": "Basket densification: Comcast reports a Theme Parks segment (Universal parks, Epic Universe opened May 2025)",
+      "at": "2026-12-26T00:39:18"
+    },
+    {
+      "ticker": "TNL",
+      "old_paths": [],
+      "new_paths": [
+        "Travel & Leisure / Short-term Rentals"
+      ],
+      "reason": "Basket densification: Travel + Leisure Co. is a vacation-ownership (timeshare) company, peer of HGV and VAC",
+      "at": "2026-12-26T00:39:18"
+    },
+    {
+      "ticker": "MSGE",
+      "old_paths": [],
+      "new_paths": [
+        "Travel & Leisure / Live Events"
+      ],
+      "reason": "Basket densification: Madison Square Garden Entertainment operates live-event venues and productions (MSG, Radio City, Christmas Spectacular)",
+      "at": "2026-12-26T00:39:18"
+    },
+    {
+      "ticker": "IHG",
+      "old_paths": [],
+      "new_paths": [
+        "Travel & Leisure / Hotels"
+      ],
+      "reason": "Basket densification: InterContinental Hotels Group, global hotel franchisor (NYSE ADR); top Hotels co-movement candidate (0.75)",
+      "at": "2026-12-26T00:39:18"
+    },
+    {
+      "ticker": "UL",
+      "old_paths": [],
+      "new_paths": [
+        "Consumer / Cosmetics & Personal Care"
+      ],
+      "reason": "Coverage: Unilever, consumer staples; Beauty & Wellbeing plus Personal Care are its largest business groups",
+      "at": "2026-12-26T00:39:18"
+    },
+    {
+      "ticker": "TDY",
+      "old_paths": [],
+      "new_paths": [
+        "Defense & Aerospace / Defense Components",
+        "Industrials / Testing & Certification"
+      ],
+      "reason": "Coverage: Teledyne Technologies, digital imaging (FLIR) and aerospace & defense electronics plus instrumentation",
+      "at": "2026-12-26T00:39:18"
+    },
+    {
+      "ticker": "EG",
+      "old_paths": [],
+      "new_paths": [
+        "Fintech & Crypto / P&C Insurance"
+      ],
+      "reason": "Coverage: Everest Group, property & casualty reinsurance and insurance",
+      "at": "2026-12-26T00:39:18"
+    },
+    {
+      "ticker": "RNR",
+      "old_paths": [],
+      "new_paths": [
+        "Fintech & Crypto / P&C Insurance"
+      ],
+      "reason": "Coverage: RenaissanceRe, property catastrophe and casualty reinsurance",
+      "at": "2026-12-26T00:39:18"
     }
   ],
   "link_reasons": {
@@ -27000,12 +27090,20 @@
       "Software & Internet / Streaming": {
         "reason": "Disney+ and Hulu streaming are material",
         "at": "2026-12-12T15:35:25"
+      },
+      "Travel & Leisure / Theme Parks": {
+        "reason": "Disney Experiences segment: Walt Disney World, Disneyland and international parks",
+        "at": "2026-12-26T00:39:18"
       }
     },
     "CMCSA": {
       "Software & Internet / Media & Entertainment": {
         "reason": "Media and entertainment company",
         "at": "2026-12-12T15:35:25"
+      },
+      "Travel & Leisure / Theme Parks": {
+        "reason": "Universal Theme Parks reporting segment (Universal Orlando incl. Epic Universe, Hollywood, Japan/Beijing)",
+        "at": "2026-12-26T00:39:18"
       }
     },
     "SKYD": {
@@ -31296,6 +31394,52 @@
       "Fintech & Crypto / International Banks": {
         "reason": "HSBC Holdings, a UK-listed global bank, a peer of BCS and LYG",
         "at": "2026-12-25T00:40:08"
+      }
+    },
+    "TNL": {
+      "Travel & Leisure / Short-term Rentals": {
+        "reason": "Vacation ownership (Club Wyndham, WorldMark) is its core business, same model as HGV and VAC",
+        "at": "2026-12-26T00:39:18"
+      }
+    },
+    "MSGE": {
+      "Travel & Leisure / Live Events": {
+        "reason": "Live-event venues and productions are its whole business, peer of LYV and MSGR",
+        "at": "2026-12-26T00:39:18"
+      }
+    },
+    "IHG": {
+      "Travel & Leisure / Hotels": {
+        "reason": "Hotel franchising and management (Holiday Inn, InterContinental) is its core business, peer of MAR and HLT",
+        "at": "2026-12-26T00:39:18"
+      }
+    },
+    "UL": {
+      "Consumer / Cosmetics & Personal Care": {
+        "reason": "Beauty & Wellbeing and Personal Care (Dove, Rexona) are its largest business groups, peer of PG and CL",
+        "at": "2026-12-26T00:39:18"
+      }
+    },
+    "TDY": {
+      "Defense & Aerospace / Defense Components": {
+        "reason": "Teledyne FLIR defense sensors and Aerospace & Defense Electronics segment",
+        "at": "2026-12-26T00:39:18"
+      },
+      "Industrials / Testing & Certification": {
+        "reason": "Instrumentation segment (test and measurement, environmental and marine instruments)",
+        "at": "2026-12-26T00:39:18"
+      }
+    },
+    "EG": {
+      "Fintech & Crypto / P&C Insurance": {
+        "reason": "P&C reinsurance and specialty insurance is its core business, peer of ACGL",
+        "at": "2026-12-26T00:39:18"
+      }
+    },
+    "RNR": {
+      "Fintech & Crypto / P&C Insurance": {
+        "reason": "Property and casualty reinsurance is its core business, peer of ACGL and EG",
+        "at": "2026-12-26T00:39:18"
       }
     }
   }

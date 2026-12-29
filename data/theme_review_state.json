@@ -24219,6 +24219,95 @@
       ],
       "reason": "Coverage: RenaissanceRe, property catastrophe and casualty reinsurance",
       "at": "2026-12-26T00:39:18"
+    },
+    {
+      "ticker": "SPPL",
+      "old_paths": [],
+      "new_paths": [
+        "Robotics / Service Robots",
+        "Software & Internet / SaaS & Vertical"
+      ],
+      "reason": "New ticker classification: Simpple, Singapore PropTech selling cleaning/security robots and facilities-management software",
+      "at": "2026-12-29T00:41:09"
+    },
+    {
+      "ticker": "ACM",
+      "old_paths": [
+        "Clean Energy / Grid Infrastructure"
+      ],
+      "new_paths": [
+        "Industrials / Engineering & Construction"
+      ],
+      "reason": "Narrative correction: AECOM is infrastructure consulting and design, not a grid contractor; [COHESION] misfit in Grid Infrastructure (-0.02)",
+      "at": "2026-12-29T00:41:09"
+    },
+    {
+      "ticker": "GPRE",
+      "old_paths": [
+        "Clean Energy / Decarbonization Tech",
+        "Clean Energy / Renewable Fuels"
+      ],
+      "new_paths": [
+        "Clean Energy / Renewable Fuels",
+        "Clean Energy / Decarbonization Tech"
+      ],
+      "reason": "Narrative correction: ethanol/biofuel production is the main business, so Renewable Fuels goes first; Nebraska carbon capture (45Z credits) kept second. [COHESION] misfit in Decarbonization Tech (-0.16)",
+      "at": "2026-12-29T00:41:09"
+    },
+    {
+      "ticker": "NXST",
+      "old_paths": [],
+      "new_paths": [
+        "Software & Internet / Media & Entertainment"
+      ],
+      "reason": "Basket densification (coverage): Nexstar Media Group, local TV broadcasting; leaf move_z 2.14",
+      "at": "2026-12-29T00:41:09"
+    },
+    {
+      "ticker": "CSL",
+      "old_paths": [],
+      "new_paths": [
+        "Industrials / Building Materials"
+      ],
+      "reason": "Basket densification (coverage): Carlisle Companies, building envelope products",
+      "at": "2026-12-29T00:41:09"
+    },
+    {
+      "ticker": "RBC",
+      "old_paths": [],
+      "new_paths": [
+        "Industrials / Heavy Machinery & Components",
+        "Defense & Aerospace / Commercial Aerospace / Manufacturing"
+      ],
+      "reason": "Basket densification (coverage): RBC Bearings, precision bearings and components",
+      "at": "2026-12-29T00:41:09"
+    },
+    {
+      "ticker": "NDSN",
+      "old_paths": [],
+      "new_paths": [
+        "Industrials / Heavy Machinery & Components"
+      ],
+      "reason": "Basket densification (coverage): Nordson, precision industrial equipment",
+      "at": "2026-12-29T00:41:09"
+    },
+    {
+      "ticker": "LECO",
+      "old_paths": [],
+      "new_paths": [
+        "Industrials / Heavy Machinery & Components"
+      ],
+      "reason": "Basket densification (coverage): Lincoln Electric, welding equipment",
+      "at": "2026-12-29T00:41:09"
+    },
+    {
+      "ticker": "IBP",
+      "old_paths": [],
+      "new_paths": [
+        "Industrials / Building Materials"
+      ],
+      "reason": "Basket densification (coverage): Installed Building Products, insulation installer",
+      "at": "2026-12-29T00:41:09"
     }
   ],
   "link_reasons": {
@@ -31440,6 +31529,62 @@
       "Fintech & Crypto / P&C Insurance": {
         "reason": "Property and casualty reinsurance is its core business, peer of ACGL and EG",
         "at": "2026-12-26T00:39:18"
+      }
+    },
+    "SPPL": {
+      "Robotics / Service Robots": {
+        "reason": "Robot segment (autonomous cleaning and security robots) is the majority of revenue (about S$4.4M of S$5.9M in FY2025)",
+        "at": "2026-12-29T00:41:09"
+      },
+      "Software & Internet / SaaS & Vertical": {
+        "reason": "SIMPPLE facilities-management software platform (quality, workflow, workforce modules)",
+        "at": "2026-12-29T00:41:09"
+      }
+    },
+    "ACM": {
+      "Industrials / Engineering & Construction": {
+        "reason": "AECOM is an infrastructure design, engineering and advisory firm, a peer of J, TTEK and KBR",
+        "at": "2026-12-29T00:41:09"
+      }
+    },
+    "NXST": {
+      "Software & Internet / Media & Entertainment": {
+        "reason": "Largest US local TV broadcaster (closed TEGNA acquisition March 2026), peer of GTN and FOX",
+        "at": "2026-12-29T00:41:09"
+      }
+    },
+    "CSL": {
+      "Industrials / Building Materials": {
+        "reason": "Carlisle Construction Materials and Weatherproofing Technologies: commercial roofing, insulation and building envelope",
+        "at": "2026-12-29T00:41:09"
+      }
+    },
+    "RBC": {
+      "Industrials / Heavy Machinery & Components": {
+        "reason": "Industrial segment (57.9% of FY2026 sales): bearings, gearing and power transmission, peer of TKR and RRX",
+        "at": "2026-12-29T00:41:09"
+      },
+      "Defense & Aerospace / Commercial Aerospace / Manufacturing": {
+        "reason": "Aerospace & Defense segment is 42.1% of FY2026 sales (airframe bearings, VACCO valves)",
+        "at": "2026-12-29T00:41:09"
+      }
+    },
+    "NDSN": {
+      "Industrials / Heavy Machinery & Components": {
+        "reason": "Precision dispensing, fluid management and coating equipment, peer of GGG and IEX",
+        "at": "2026-12-29T00:41:09"
+      }
+    },
+    "LECO": {
+      "Industrials / Heavy Machinery & Components": {
+        "reason": "Arc welding equipment, consumables and automation, peer of ESAB",
+        "at": "2026-12-29T00:41:09"
+      }
+    },
+    "IBP": {
+      "Industrials / Building Materials": {
+        "reason": "Installs insulation and other building products in new homes and commercial buildings, peer of BLDR",
+        "at": "2026-12-29T00:41:09"
       }
     }
   }

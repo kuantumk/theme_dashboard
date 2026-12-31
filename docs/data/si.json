@@ -1,16 +1,16 @@
 {
-  "report_date": "2026-12-30",
-  "si_date": "2026-12-30",
+  "report_date": "2026-12-31",
+  "si_date": "2026-12-31",
   "si_stale": false,
   "n_tickers": 91,
-  "n_themes": 10,
+  "n_themes": 9,
   "themes": [
     {
       "name": "AI",
       "score": 55.64,
       "n": 21,
       "n_leaves": 11,
-      "theme_rank": 22,
+      "theme_rank": 29,
       "hot": false,
       "leaves": [
         {
@@ -21,31 +21,12 @@
             {
               "ticker": "WOLF",
               "si": 102.23,
-              "dd60": -23.3,
+              "dd60": -28.2,
               "drop15": -35.2,
               "streak": 3,
-              "price": 27.55,
+              "price": 25.8,
               "float": "29.8",
               "inst": "+4.2",
-              "ticker_color": null,
-              "highlight": "tight"
-            }
-          ]
-        },
-        {
-          "name": "AI / Data Center / Power & Cooling",
-          "score": 29.36,
-          "n": 1,
-          "tickers": [
-            {
-              "ticker": "SEI",
-              "si": 29.36,
-              "dd60": -11.5,
-              "drop15": -28.5,
-              "streak": 3,
-              "price": 70.91,
-              "float": "57.1",
-              "inst": "+11.7",
               "ticker_color": null,
               "highlight": "tight"
             }
@@ -59,10 +40,10 @@
             {
               "ticker": "IREN",
               "si": 33.12,
-              "dd60": -69.1,
+              "dd60": -68.8,
               "drop15": -51.7,
               "streak": 7,
-              "price": 13.04,
+              "price": 12.63,
               "float": "398.5",
               "inst": "+2.6",
               "ticker_color": null,
@@ -71,22 +52,22 @@
             {
               "ticker": "CRWV",
               "si": 26.67,
-              "dd60": -42.3,
+              "dd60": -43.0,
               "drop15": -37.5,
               "streak": 3,
-              "price": 53.82,
+              "price": 51.57,
               "float": "380.6",
               "inst": "-1.9",
               "ticker_color": null,
-              "highlight": "tight"
+              "highlight": "short"
             },
             {
               "ticker": "CORZ",
               "si": 26.21,
-              "dd60": -36.1,
+              "dd60": -35.4,
               "drop15": -25.7,
               "streak": 4,
-              "price": 10.84,
+              "price": 10.64,
               "float": "299.2",
               "inst": "+6.1",
               "ticker_color": null,
@@ -95,10 +76,10 @@
             {
               "ticker": "APLD",
               "si": 26.14,
-              "dd60": -57.7,
+              "dd60": -57.0,
               "drop15": -36.1,
               "streak": 4,
-              "price": 10.94,
+              "price": 10.71,
               "float": "272.7",
               "inst": "-7.6",
               "ticker_color": null,
@@ -107,24 +88,55 @@
             {
               "ticker": "SHAZ",
               "si": 26.13,
-              "dd60": -43.0,
-              "drop15": -46.5,
-              "streak": 3,
-              "price": 28.39,
+              "dd60": -42.0,
+              "drop15": -41.9,
+              "streak": 4,
+              "price": 26.82,
               "float": "33.8",
               "inst": "+51.0",
               "ticker_color": null,
-              "highlight": "tight"
+              "highlight": "short"
             },
             {
               "ticker": "NBIS",
               "si": 23.6,
-              "dd60": -65.4,
+              "dd60": -64.7,
               "drop15": -47.4,
-              "streak": 4,
-              "price": 88.2,
+              "streak": 5,
+              "price": 85.94,
               "float": "243.8",
               "inst": "-0.7",
+              "ticker_color": null,
+              "highlight": "tight"
+            }
+          ]
+        },
+        {
+          "name": "AI / Data Center / Power & Cooling",
+          "score": 26.17,
+          "n": 2,
+          "tickers": [
+            {
+              "ticker": "SEI",
+              "si": 29.36,
+              "dd60": -11.1,
+              "drop15": -28.5,
+              "streak": 3,
+              "price": 70.34,
+              "float": "57.1",
+              "inst": "+11.7",
+              "ticker_color": "green",
+              "highlight": "tight"
+            },
+            {
+              "ticker": "ACCV",
+              "si": 22.99,
+              "dd60": -23.0,
+              "drop15": -34.5,
+              "streak": 3,
+              "price": 12.93,
+              "float": "29.4",
+              "inst": null,
               "ticker_color": null,
               "highlight": "tight"
             }
@@ -138,22 +150,22 @@
             {
               "ticker": "AXTI",
               "si": 31.58,
-              "dd60": -63.4,
+              "dd60": -63.2,
               "drop15": -44.7,
               "streak": 7,
-              "price": 32.31,
+              "price": 30.65,
               "float": "63.6",
               "inst": "+11.6",
               "ticker_color": null,
-              "highlight": "tight"
+              "highlight": "short"
             },
             {
               "ticker": "AAOI",
               "si": 20.53,
-              "dd60": -77.0,
+              "dd60": -77.2,
               "drop15": -52.3,
-              "streak": 4,
-              "price": 30.1,
+              "streak": 5,
+              "price": 29.13,
               "float": "91.4",
               "inst": "+10.5",
               "ticker_color": null,
@@ -169,13 +181,13 @@
             {
               "ticker": "TEM",
               "si": 21.76,
-              "dd60": -26.4,
+              "dd60": -25.2,
               "drop15": -36.0,
-              "streak": 6,
-              "price": 64.75,
+              "streak": 7,
+              "price": 64.15,
               "float": "119.8",
               "inst": "+3.1",
-              "ticker_color": null,
+              "ticker_color": "green",
               "highlight": "tight"
             }
           ]
@@ -188,22 +200,22 @@
             {
               "ticker": "QMCO",
               "si": 30.73,
-              "dd60": -35.2,
+              "dd60": -31.6,
               "drop15": -40.0,
               "streak": 3,
-              "price": 22.96,
+              "price": 22.85,
               "float": "24.6",
               "inst": "+22.9",
               "ticker_color": null,
-              "highlight": "short"
+              "highlight": "tight"
             },
             {
               "ticker": "PENG",
               "si": 15.37,
-              "dd60": -53.8,
+              "dd60": -55.1,
               "drop15": -40.0,
               "streak": 6,
-              "price": 37.14,
+              "price": 36.1,
               "float": "53.3",
               "inst": "+1.7",
               "ticker_color": null,
@@ -212,53 +224,41 @@
             {
               "ticker": "SMCI",
               "si": 15.16,
-              "dd60": -43.0,
+              "dd60": -44.0,
               "drop15": -34.3,
               "streak": 4,
-              "price": 26.07,
+              "price": 25.65,
               "float": "577.8",
               "inst": "-3.0",
-              "ticker_color": null,
+              "ticker_color": "green",
               "highlight": "tight"
             }
           ]
         },
         {
           "name": "AI / Semiconductor Equipment",
-          "score": 19.11,
-          "n": 3,
+          "score": 19.64,
+          "n": 2,
           "tickers": [
             {
               "ticker": "AMKR",
               "si": 22.07,
-              "dd60": -46.3,
+              "dd60": -44.2,
               "drop15": -30.8,
               "streak": 3,
-              "price": 29.83,
+              "price": 29.33,
               "float": "62.7",
               "inst": "-5.3",
               "ticker_color": null,
               "highlight": "tight"
             },
             {
-              "ticker": "COHU",
-              "si": 18.06,
-              "dd60": -49.6,
-              "drop15": -36.9,
-              "streak": 5,
-              "price": 37.7,
-              "float": "46.1",
-              "inst": "+1.9",
-              "ticker_color": null,
-              "highlight": null
-            },
-            {
               "ticker": "AEHR",
               "si": 17.21,
-              "dd60": -57.8,
+              "dd60": -53.2,
               "drop15": -39.4,
               "streak": 7,
-              "price": 45.57,
+              "price": 44.49,
               "float": "31.2",
               "inst": "+0.7",
               "ticker_color": null,
@@ -274,10 +274,10 @@
             {
               "ticker": "CBRS",
               "si": 18.21,
-              "dd60": -38.2,
+              "dd60": -36.7,
               "drop15": -42.5,
-              "streak": 3,
-              "price": 114.18,
+              "streak": 4,
+              "price": 111.16,
               "float": "147.3",
               "inst": "+21.6",
               "ticker_color": null,
@@ -293,10 +293,10 @@
             {
               "ticker": "INOD",
               "si": 15.67,
-              "dd60": -57.0,
+              "dd60": -53.6,
               "drop15": -45.6,
               "streak": 7,
-              "price": 30.27,
+              "price": 30.34,
               "float": "32.1",
               "inst": "-2.6",
               "ticker_color": null,
@@ -312,13 +312,13 @@
             {
               "ticker": "FIVN",
               "si": 14.35,
-              "dd60": -30.2,
+              "dd60": -30.0,
               "drop15": -38.0,
               "streak": 6,
-              "price": 27.01,
+              "price": 27.07,
               "float": "72.0",
               "inst": "+4.9",
-              "ticker_color": null,
+              "ticker_color": "green",
               "highlight": "tight"
             }
           ]
@@ -331,10 +331,10 @@
             {
               "ticker": "FSLY",
               "si": 13.47,
-              "dd60": -28.2,
+              "dd60": -30.6,
               "drop15": -43.8,
               "streak": 4,
-              "price": 21.67,
+              "price": 20.94,
               "float": "151.5",
               "inst": "+5.6",
               "ticker_color": null,
@@ -347,23 +347,23 @@
     {
       "name": "Consumer",
       "score": 35.43,
-      "n": 5,
+      "n": 4,
       "n_leaves": 3,
-      "theme_rank": 9,
-      "hot": true,
+      "theme_rank": 11,
+      "hot": false,
       "leaves": [
         {
           "name": "Consumer / Home Goods & Furnishings",
-          "score": 32.66,
-          "n": 3,
+          "score": 42.57,
+          "n": 2,
           "tickers": [
             {
               "ticker": "RH",
               "si": 44.8,
-              "dd60": -66.3,
+              "dd60": -66.7,
               "drop15": -49.8,
               "streak": 5,
-              "price": 52.31,
+              "price": 51.66,
               "float": "14.2",
               "inst": "-10.7",
               "ticker_color": null,
@@ -375,23 +375,11 @@
               "dd60": -40.6,
               "drop15": -27.7,
               "streak": 5,
-              "price": 19.68,
+              "price": 19.66,
               "float": "62.6",
               "inst": "+7.1",
               "ticker_color": null,
               "highlight": "short"
-            },
-            {
-              "ticker": "ARHS",
-              "si": 12.84,
-              "dd60": -33.3,
-              "drop15": -26.1,
-              "streak": 3,
-              "price": 10.12,
-              "float": "52.1",
-              "inst": "+6.1",
-              "ticker_color": null,
-              "highlight": "tight"
             }
           ]
         },
@@ -403,10 +391,10 @@
             {
               "ticker": "WRBY",
               "si": 21.16,
-              "dd60": -43.1,
-              "drop15": -26.2,
+              "dd60": -45.6,
+              "drop15": -29.5,
               "streak": 4,
-              "price": 18.08,
+              "price": 17.28,
               "float": "102.5",
               "inst": "+2.9",
               "ticker_color": null,
@@ -422,10 +410,10 @@
             {
               "ticker": "VSXY",
               "si": 12.97,
-              "dd60": -34.9,
+              "dd60": -34.4,
               "drop15": -37.0,
               "streak": 5,
-              "price": 75.77,
+              "price": 76.27,
               "float": "71.2",
               "inst": "+0.9",
               "ticker_color": null,
@@ -437,24 +425,24 @@
     },
     {
       "name": "Oil & Gas",
-      "score": 33.39,
+      "score": 33.58,
       "n": 3,
       "n_leaves": 2,
-      "theme_rank": 3,
+      "theme_rank": 2,
       "hot": true,
       "leaves": [
         {
           "name": "Oil & Gas / Natural Gas Producers",
-          "score": 36.17,
+          "score": 36.46,
           "n": 2,
           "tickers": [
             {
               "ticker": "CRK",
               "si": 41.13,
-              "dd60": -34.5,
+              "dd60": -32.2,
               "drop15": -24.8,
               "streak": 9,
-              "price": 10.14,
+              "price": 10.5,
               "float": "77.7",
               "inst": "+1.0",
               "ticker_color": null,
@@ -462,12 +450,12 @@
             },
             {
               "ticker": "BKV",
-              "si": 31.21,
-              "dd60": -57.1,
+              "si": 31.79,
+              "dd60": -56.2,
               "drop15": -49.5,
               "streak": 8,
-              "price": 10.63,
-              "float": "35.6",
+              "price": 10.85,
+              "float": "35.0",
               "inst": "+15.6",
               "ticker_color": null,
               "highlight": "short"
@@ -482,13 +470,13 @@
             {
               "ticker": "CVI",
               "si": 27.83,
-              "dd60": -59.0,
+              "dd60": -59.5,
               "drop15": -43.6,
               "streak": 5,
-              "price": 25.96,
+              "price": 25.67,
               "float": "31.1",
               "inst": "-0.5",
-              "ticker_color": "green",
+              "ticker_color": null,
               "highlight": "short"
             }
           ]
@@ -500,7 +488,7 @@
       "score": 28.33,
       "n": 5,
       "n_leaves": 4,
-      "theme_rank": 6,
+      "theme_rank": 4,
       "hot": true,
       "leaves": [
         {
@@ -511,10 +499,10 @@
             {
               "ticker": "GRPN",
               "si": 48.67,
-              "dd60": -29.3,
+              "dd60": -26.7,
               "drop15": -45.5,
               "streak": 6,
-              "price": 14.0,
+              "price": 14.04,
               "float": "32.2",
               "inst": "+1.4",
               "ticker_color": null,
@@ -523,10 +511,10 @@
             {
               "ticker": "ETSY",
               "si": 14.61,
-              "dd60": -29.6,
+              "dd60": -28.0,
               "drop15": -20.5,
               "streak": 4,
-              "price": 68.84,
+              "price": 70.49,
               "float": "85.2",
               "inst": "-10.2",
               "ticker_color": null,
@@ -542,14 +530,14 @@
             {
               "ticker": "NCNO",
               "si": 18.97,
-              "dd60": -26.2,
+              "dd60": -26.1,
               "drop15": -21.5,
               "streak": 4,
-              "price": 17.56,
+              "price": 17.57,
               "float": "97.2",
               "inst": "-2.3",
               "ticker_color": "green",
-              "highlight": null
+              "highlight": "tight"
             }
           ]
         },
@@ -561,14 +549,14 @@
             {
               "ticker": "RDDT",
               "si": 17.34,
-              "dd60": -34.8,
+              "dd60": -36.4,
               "drop15": -43.1,
               "streak": 9,
-              "price": 107.59,
+              "price": 104.87,
               "float": "142.1",
               "inst": "+10.7",
-              "ticker_color": "green",
-              "highlight": "ma_split"
+              "ticker_color": null,
+              "highlight": "ma_up"
             }
           ]
         },
@@ -580,10 +568,10 @@
             {
               "ticker": "FIG",
               "si": 14.43,
-              "dd60": -44.2,
+              "dd60": -45.0,
               "drop15": -29.0,
               "streak": 5,
-              "price": 13.89,
+              "price": 13.69,
               "float": "251.0",
               "inst": "-3.8",
               "ticker_color": null,
@@ -594,11 +582,90 @@
       ]
     },
     {
+      "name": "Space",
+      "score": 26.72,
+      "n": 4,
+      "n_leaves": 3,
+      "theme_rank": 31,
+      "hot": false,
+      "leaves": [
+        {
+          "name": "Space / Satellites & Communication",
+          "score": 37.6,
+          "n": 1,
+          "tickers": [
+            {
+              "ticker": "ASTS",
+              "si": 37.6,
+              "dd60": -59.7,
+              "drop15": -43.2,
+              "streak": 7,
+              "price": 24.83,
+              "float": "195.1",
+              "inst": "-2.4",
+              "ticker_color": null,
+              "highlight": "short"
+            }
+          ]
+        },
+        {
+          "name": "Space / Infrastructure",
+          "score": 25.42,
+          "n": 1,
+          "tickers": [
+            {
+              "ticker": "VOYG",
+              "si": 25.42,
+              "dd60": -30.6,
+              "drop15": -39.6,
+              "streak": 7,
+              "price": 21.29,
+              "float": "52.9",
+              "inst": "+16.2",
+              "ticker_color": "green",
+              "highlight": "tight"
+            }
+          ]
+        },
+        {
+          "name": "Space / Imaging & Earth Observation",
+          "score": 15.85,
+          "n": 2,
+          "tickers": [
+            {
+              "ticker": "BKSY",
+              "si": 17.15,
+              "dd60": -33.3,
+              "drop15": -36.8,
+              "streak": 5,
+              "price": 16.62,
+              "float": "36.1",
+              "inst": "-4.6",
+              "ticker_color": "green",
+              "highlight": "tight"
+            },
+            {
+              "ticker": "PL",
+              "si": 14.55,
+              "dd60": -35.9,
+              "drop15": -26.7,
+              "streak": 7,
+              "price": 11.53,
+              "float": "288.4",
+              "inst": "-2.3",
+              "ticker_color": null,
+              "highlight": "tight"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Biotech",
-      "score": 27.27,
-      "n": 18,
-      "n_leaves": 12,
-      "theme_rank": 24,
+      "score": 25.89,
+      "n": 19,
+      "n_leaves": 14,
+      "theme_rank": 27,
       "hot": false,
       "leaves": [
         {
@@ -609,12 +676,50 @@
             {
               "ticker": "SMMT",
               "si": 26.37,
-              "dd60": -27.1,
+              "dd60": -26.5,
               "drop15": -44.2,
               "streak": 7,
-              "price": 21.25,
+              "price": 21.43,
               "float": "163.5",
               "inst": "+0.2",
+              "ticker_color": "green",
+              "highlight": "short"
+            }
+          ]
+        },
+        {
+          "name": "Biotech / Gene Editing",
+          "score": 22.66,
+          "n": 1,
+          "tickers": [
+            {
+              "ticker": "BEAM",
+              "si": 22.66,
+              "dd60": -11.1,
+              "drop15": -28.4,
+              "streak": 4,
+              "price": 26.46,
+              "float": "94.3",
+              "inst": "+2.7",
+              "ticker_color": "green",
+              "highlight": "tight"
+            }
+          ]
+        },
+        {
+          "name": "Biotech / Oncology / Immuno-Oncology",
+          "score": 22.19,
+          "n": 1,
+          "tickers": [
+            {
+              "ticker": "SLS",
+              "si": 22.19,
+              "dd60": -58.9,
+              "drop15": -46.5,
+              "streak": 6,
+              "price": 10.24,
+              "float": "212.4",
+              "inst": "-2.6",
               "ticker_color": null,
               "highlight": "short"
             }
@@ -622,8 +727,8 @@
         },
         {
           "name": "Biotech / Oncology / Precision",
-          "score": 23.62,
-          "n": 3,
+          "score": 22.02,
+          "n": 2,
           "tickers": [
             {
               "ticker": "TNGX",
@@ -631,21 +736,9 @@
               "dd60": -19.8,
               "drop15": -25.3,
               "streak": 4,
-              "price": 24.18,
+              "price": 24.19,
               "float": "142.5",
               "inst": "+0.5",
-              "ticker_color": null,
-              "highlight": "short"
-            },
-            {
-              "ticker": "CELC",
-              "si": 26.8,
-              "dd60": -26.4,
-              "drop15": -24.2,
-              "streak": 3,
-              "price": 57.76,
-              "float": "39.1",
-              "inst": "+1.9",
               "ticker_color": null,
               "highlight": "short"
             },
@@ -664,25 +757,6 @@
           ]
         },
         {
-          "name": "Biotech / Gene Editing",
-          "score": 22.66,
-          "n": 1,
-          "tickers": [
-            {
-              "ticker": "BEAM",
-              "si": 22.66,
-              "dd60": -11.1,
-              "drop15": -28.4,
-              "streak": 4,
-              "price": 26.45,
-              "float": "94.3",
-              "inst": "+2.7",
-              "ticker_color": "green",
-              "highlight": "tight"
-            }
-          ]
-        },
-        {
           "name": "Biotech / Complement System",
           "score": 20.83,
           "n": 1,
@@ -690,10 +764,10 @@
             {
               "ticker": "OMER",
               "si": 20.83,
-              "dd60": -23.3,
+              "dd60": -22.3,
               "drop15": -28.4,
               "streak": 4,
-              "price": 15.52,
+              "price": 15.72,
               "float": "70.5",
               "inst": "+3.6",
               "ticker_color": null,
@@ -715,7 +789,7 @@
               "price": 15.27,
               "float": "104.2",
               "inst": "+2.1",
-              "ticker_color": null,
+              "ticker_color": "green",
               "highlight": null
             }
           ]
@@ -728,26 +802,26 @@
             {
               "ticker": "SRPT",
               "si": 20.44,
-              "dd60": -30.7,
+              "dd60": -31.0,
               "drop15": -29.8,
               "streak": 5,
-              "price": 13.66,
+              "price": 13.59,
               "float": "101.0",
               "inst": "-2.5",
-              "ticker_color": null,
+              "ticker_color": "green",
               "highlight": "tight"
             },
             {
               "ticker": "QURE",
               "si": 13.44,
-              "dd60": -31.2,
+              "dd60": -32.4,
               "drop15": -22.1,
               "streak": 6,
-              "price": 18.29,
+              "price": 17.99,
               "float": "66.6",
               "inst": "-8.6",
               "ticker_color": null,
-              "highlight": "tight"
+              "highlight": null
             }
           ]
         },
@@ -759,10 +833,10 @@
             {
               "ticker": "IMNM",
               "si": 16.68,
-              "dd60": -40.1,
+              "dd60": -41.2,
               "drop15": -31.9,
               "streak": 5,
-              "price": 13.63,
+              "price": 13.38,
               "float": "108.7",
               "inst": "+1.7",
               "ticker_color": null,
@@ -778,10 +852,10 @@
             {
               "ticker": "VKTX",
               "si": 15.04,
-              "dd60": -34.2,
-              "drop15": -32.1,
+              "dd60": -34.4,
+              "drop15": -32.2,
               "streak": 4,
-              "price": 27.42,
+              "price": 27.37,
               "float": "123.8",
               "inst": "+7.7",
               "ticker_color": null,
@@ -809,14 +883,33 @@
             {
               "ticker": "CMPS",
               "si": 13.51,
-              "dd60": -11.0,
+              "dd60": -13.1,
               "drop15": -36.4,
               "streak": 4,
-              "price": 11.12,
+              "price": 10.86,
               "float": "140.1",
               "inst": "+10.5",
-              "ticker_color": "green",
+              "ticker_color": null,
               "highlight": "tight"
+            }
+          ]
+        },
+        {
+          "name": "Biotech / Oncology / General",
+          "score": 14.48,
+          "n": 1,
+          "tickers": [
+            {
+              "ticker": "URGN",
+              "si": 14.48,
+              "dd60": -33.3,
+              "drop15": -30.2,
+              "streak": 7,
+              "price": 27.97,
+              "float": "43.8",
+              "inst": "-4.3",
+              "ticker_color": null,
+              "highlight": null
             }
           ]
         },
@@ -828,22 +921,22 @@
             {
               "ticker": "TWST",
               "si": 16.6,
-              "dd60": -45.3,
+              "dd60": -33.6,
               "drop15": -39.4,
               "streak": 5,
-              "price": 120.2,
+              "price": 118.5,
               "float": "66.4",
               "inst": "+1.7",
-              "ticker_color": null,
-              "highlight": "tight"
+              "ticker_color": "green",
+              "highlight": "ma_split"
             },
             {
               "ticker": "TXG",
               "si": 12.21,
-              "dd60": -30.0,
+              "dd60": -19.7,
               "drop15": -34.2,
               "streak": 5,
-              "price": 71.94,
+              "price": 70.56,
               "float": "118.4",
               "inst": "+1.4",
               "ticker_color": "green",
@@ -859,10 +952,10 @@
             {
               "ticker": "CYTK",
               "si": 13.85,
-              "dd60": -25.1,
+              "dd60": -25.7,
               "drop15": -23.8,
               "streak": 5,
-              "price": 49.1,
+              "price": 48.73,
               "float": "135.7",
               "inst": "+1.1",
               "ticker_color": null,
@@ -871,10 +964,10 @@
             {
               "ticker": "MLYS",
               "si": 12.01,
-              "dd60": -46.7,
+              "dd60": -47.3,
               "drop15": -35.5,
               "streak": 5,
-              "price": 12.63,
+              "price": 12.48,
               "float": "65.5",
               "inst": "-2.7",
               "ticker_color": null,
@@ -890,81 +983,14 @@
             {
               "ticker": "KOD",
               "si": 12.55,
-              "dd60": -25.7,
+              "dd60": -25.1,
               "drop15": -19.1,
               "streak": 4,
-              "price": 108.78,
+              "price": 109.69,
               "float": "60.4",
               "inst": "-0.2",
-              "ticker_color": null,
-              "highlight": "tight"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Space",
-      "score": 25.86,
-      "n": 3,
-      "n_leaves": 3,
-      "theme_rank": 31,
-      "hot": false,
-      "leaves": [
-        {
-          "name": "Space / Satellites & Communication",
-          "score": 37.6,
-          "n": 1,
-          "tickers": [
-            {
-              "ticker": "ASTS",
-              "si": 37.6,
-              "dd60": -61.1,
-              "drop15": -43.2,
-              "streak": 6,
-              "price": 25.19,
-              "float": "195.1",
-              "inst": "-2.4",
-              "ticker_color": null,
-              "highlight": "short"
-            }
-          ]
-        },
-        {
-          "name": "Space / Infrastructure",
-          "score": 25.42,
-          "n": 1,
-          "tickers": [
-            {
-              "ticker": "VOYG",
-              "si": 25.42,
-              "dd60": -32.1,
-              "drop15": -39.6,
-              "streak": 7,
-              "price": 21.44,
-              "float": "52.9",
-              "inst": "+16.2",
-              "ticker_color": null,
-              "highlight": "tight"
-            }
-          ]
-        },
-        {
-          "name": "Space / Imaging & Earth Observation",
-          "score": 14.55,
-          "n": 1,
-          "tickers": [
-            {
-              "ticker": "PL",
-              "si": 14.55,
-              "dd60": -38.1,
-              "drop15": -26.7,
-              "streak": 7,
-              "price": 11.64,
-              "float": "288.4",
-              "inst": "-2.3",
-              "ticker_color": null,
-              "highlight": "tight"
+              "ticker_color": "green",
+              "highlight": null
             }
           ]
         }
@@ -972,10 +998,10 @@
     },
     {
       "name": "Fintech & Crypto",
-      "score": 24.52,
-      "n": 10,
-      "n_leaves": 7,
-      "theme_rank": 14,
+      "score": 24.18,
+      "n": 9,
+      "n_leaves": 6,
+      "theme_rank": 12,
       "hot": false,
       "leaves": [
         {
@@ -986,10 +1012,10 @@
             {
               "ticker": "UPST",
               "si": 31.82,
-              "dd60": -31.6,
+              "dd60": -32.0,
               "drop15": -33.0,
               "streak": 5,
-              "price": 17.06,
+              "price": 16.96,
               "float": "84.5",
               "inst": "+0.5",
               "ticker_color": null,
@@ -998,10 +1024,10 @@
             {
               "ticker": "PGY",
               "si": 17.89,
-              "dd60": -33.4,
+              "dd60": -34.7,
               "drop15": -29.8,
-              "streak": 3,
-              "price": 14.1,
+              "streak": 4,
+              "price": 13.81,
               "float": "65.1",
               "inst": "+27.7",
               "ticker_color": null,
@@ -1017,10 +1043,10 @@
             {
               "ticker": "CYPH",
               "si": 21.93,
-              "dd60": -44.0,
+              "dd60": -44.9,
               "drop15": -55.5,
               "streak": 5,
-              "price": 19.95,
+              "price": 19.61,
               "float": "11.1",
               "inst": "+41.2",
               "ticker_color": null,
@@ -1029,37 +1055,18 @@
           ]
         },
         {
-          "name": "Fintech & Crypto / Insurtech",
-          "score": 19.82,
-          "n": 1,
-          "tickers": [
-            {
-              "ticker": "LIFE",
-              "si": 19.82,
-              "dd60": -8.8,
-              "drop15": -28.0,
-              "streak": 5,
-              "price": 45.57,
-              "float": "29.6",
-              "inst": "+90.4",
-              "ticker_color": null,
-              "highlight": "tight"
-            }
-          ]
-        },
-        {
           "name": "Fintech & Crypto / Crypto / Bitcoin Proxy",
-          "score": 19.15,
+          "score": 18.78,
           "n": 1,
           "tickers": [
             {
               "ticker": "ASST",
-              "si": 19.15,
-              "dd60": -62.4,
+              "si": 18.78,
+              "dd60": -62.0,
               "drop15": -53.5,
               "streak": 7,
-              "price": 11.86,
-              "float": "119.4",
+              "price": 11.98,
+              "float": "121.8",
               "inst": "+5.4",
               "ticker_color": null,
               "highlight": null
@@ -1074,10 +1081,10 @@
             {
               "ticker": "HUT",
               "si": 16.83,
-              "dd60": -43.1,
+              "dd60": -42.5,
               "drop15": -39.6,
-              "streak": 3,
-              "price": 53.35,
+              "streak": 4,
+              "price": 51.89,
               "float": "108.0",
               "inst": "+7.2",
               "ticker_color": null,
@@ -1092,7 +1099,7 @@
               "price": 17.0,
               "float": "347.5",
               "inst": "-4.7",
-              "ticker_color": null,
+              "ticker_color": "green",
               "highlight": "tight"
             }
           ]
@@ -1105,13 +1112,13 @@
             {
               "ticker": "CRCL",
               "si": 15.79,
-              "dd60": -52.9,
+              "dd60": -52.4,
               "drop15": -37.6,
               "streak": 7,
-              "price": 43.38,
+              "price": 43.89,
               "float": "196.7",
               "inst": "+8.6",
-              "ticker_color": null,
+              "ticker_color": "green",
               "highlight": null
             }
           ]
@@ -1124,93 +1131,26 @@
             {
               "ticker": "BLSH",
               "si": 15.56,
-              "dd60": -34.6,
+              "dd60": -29.0,
               "drop15": -35.0,
               "streak": 4,
-              "price": 23.09,
+              "price": 23.86,
               "float": "38.6",
               "inst": "+8.1",
-              "ticker_color": null,
-              "highlight": "ma_up"
+              "ticker_color": "green",
+              "highlight": "tight"
             },
             {
               "ticker": "COIN",
               "si": 12.66,
-              "dd60": -51.6,
+              "dd60": -49.1,
               "drop15": -32.7,
               "streak": 7,
-              "price": 93.3,
+              "price": 94.46,
               "float": "218.7",
               "inst": "-2.8",
-              "ticker_color": null,
+              "ticker_color": "green",
               "highlight": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Healthcare",
-      "score": 20.39,
-      "n": 3,
-      "n_leaves": 3,
-      "theme_rank": 12,
-      "hot": false,
-      "leaves": [
-        {
-          "name": "Healthcare / Pharmacy & E-commerce",
-          "score": 26.58,
-          "n": 1,
-          "tickers": [
-            {
-              "ticker": "HIMS",
-              "si": 26.58,
-              "dd60": -61.3,
-              "drop15": -47.3,
-              "streak": 8,
-              "price": 12.29,
-              "float": "213.4",
-              "inst": "+1.1",
-              "ticker_color": null,
-              "highlight": "short"
-            }
-          ]
-        },
-        {
-          "name": "Healthcare / Telehealth & Digital Health",
-          "score": 17.97,
-          "n": 1,
-          "tickers": [
-            {
-              "ticker": "OMDA",
-              "si": 17.97,
-              "dd60": -50.4,
-              "drop15": -39.1,
-              "streak": 4,
-              "price": 10.92,
-              "float": "59.2",
-              "inst": "+10.1",
-              "ticker_color": null,
-              "highlight": "tight"
-            }
-          ]
-        },
-        {
-          "name": "Healthcare / Staffing",
-          "score": 16.63,
-          "n": 1,
-          "tickers": [
-            {
-              "ticker": "RHI",
-              "si": 16.63,
-              "dd60": -25.3,
-              "drop15": -16.7,
-              "streak": 6,
-              "price": 34.7,
-              "float": "98.5",
-              "inst": "-2.4",
-              "ticker_color": null,
-              "highlight": "tight"
             }
           ]
         }
@@ -1221,7 +1161,7 @@
       "score": 19.33,
       "n": 3,
       "n_leaves": 2,
-      "theme_rank": 19,
+      "theme_rank": 26,
       "hot": false,
       "leaves": [
         {
@@ -1232,25 +1172,25 @@
             {
               "ticker": "UMAC",
               "si": 27.29,
-              "dd60": -49.7,
+              "dd60": -49.5,
               "drop15": -45.5,
               "streak": 5,
-              "price": 11.54,
+              "price": 11.26,
               "float": "48.9",
               "inst": "+11.7",
-              "ticker_color": null,
-              "highlight": "tight"
+              "ticker_color": "green",
+              "highlight": "short"
             },
             {
               "ticker": "AVAV",
               "si": 15.29,
-              "dd60": -12.8,
+              "dd60": -13.7,
               "drop15": -31.6,
               "streak": 7,
-              "price": 128.67,
+              "price": 127.37,
               "float": "38.1",
               "inst": "+6.0",
-              "ticker_color": null,
+              "ticker_color": "green",
               "highlight": "tight"
             }
           ]
@@ -1263,14 +1203,14 @@
             {
               "ticker": "KRMN",
               "si": 15.41,
-              "dd60": -23.7,
+              "dd60": -26.3,
               "drop15": -36.8,
-              "streak": 6,
-              "price": 36.27,
+              "streak": 7,
+              "price": 35.05,
               "float": "119.0",
               "inst": "+15.0",
               "ticker_color": null,
-              "highlight": "tight"
+              "highlight": "ma_up"
             }
           ]
         }
@@ -1292,14 +1232,14 @@
             {
               "ticker": "GO",
               "si": 22.66,
-              "dd60": -25.5,
+              "dd60": -27.5,
               "drop15": -25.2,
               "streak": 5,
-              "price": 10.67,
+              "price": 10.39,
               "float": "90.5",
               "inst": "-0.2",
               "ticker_color": null,
-              "highlight": "tight"
+              "highlight": "short"
             }
           ]
         },
@@ -1311,14 +1251,14 @@
             {
               "ticker": "REAL",
               "si": 18.82,
-              "dd60": -14.1,
+              "dd60": -15.5,
               "drop15": -27.7,
               "streak": 5,
-              "price": 12.89,
+              "price": 12.69,
               "float": "114.3",
               "inst": "+0.4",
-              "ticker_color": null,
-              "highlight": "tight"
+              "ticker_color": "green",
+              "highlight": "ma_up"
             }
           ]
         },
@@ -1330,10 +1270,10 @@
             {
               "ticker": "CPRI",
               "si": 13.77,
-              "dd60": -38.5,
+              "dd60": -39.4,
               "drop15": -24.5,
               "streak": 5,
-              "price": 13.38,
+              "price": 13.18,
               "float": "102.9",
               "inst": "-2.2",
               "ticker_color": null,

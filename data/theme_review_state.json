@@ -24558,6 +24558,108 @@
       ],
       "reason": "Basket densification (coverage): Boot Barn, specialty apparel retailer, untagged liquid name",
       "at": "2026-12-31T00:40:46"
+    },
+    {
+      "ticker": "COPR",
+      "old_paths": [],
+      "new_paths": [
+        "Metals & Mining / Copper"
+      ],
+      "reason": "New ticker classification: Idaho Copper, CuMo copper-moly project developer, uplisted to NYSE American July 2026",
+      "at": "2027-01-01T00:39:23"
+    },
+    {
+      "ticker": "WTF",
+      "old_paths": [],
+      "new_paths": [
+        "Fintech & Crypto / Brokerage & Trading Platforms"
+      ],
+      "reason": "New ticker classification: Waton Financial, Hong Kong securities brokerage and fintech platform (Nasdaq IPO April 2025)",
+      "at": "2027-01-01T00:39:23"
+    },
+    {
+      "ticker": "FLY",
+      "old_paths": [
+        "Space / Launch"
+      ],
+      "new_paths": [
+        "Space / Launch",
+        "Space / Infrastructure"
+      ],
+      "reason": "Basket densification: Firefly Spacecraft Solutions segment (Blue Ghost, Elytra) is its largest revenue line",
+      "at": "2027-01-01T00:39:23"
+    },
+    {
+      "ticker": "RKLB",
+      "old_paths": [
+        "Space / Launch",
+        "Space / Satellites & Communication"
+      ],
+      "new_paths": [
+        "Space / Launch",
+        "Space / Satellites & Communication",
+        "Space / Infrastructure"
+      ],
+      "reason": "Basket densification: Rocket Lab Space Systems (spacecraft and components) is a material revenue line",
+      "at": "2027-01-01T00:39:23"
+    },
+    {
+      "ticker": "CGNX",
+      "old_paths": [
+        "Robotics / Computer Vision"
+      ],
+      "new_paths": [
+        "Robotics / Computer Vision",
+        "Robotics / Industrial Automation"
+      ],
+      "reason": "Basket densification: Cognex machine vision is a factory-automation product line (co-movement candidate 0.83)",
+      "at": "2027-01-01T00:39:23"
+    },
+    {
+      "ticker": "SONY",
+      "old_paths": [],
+      "new_paths": [
+        "Software & Internet / Gaming",
+        "Software & Internet / Media & Entertainment"
+      ],
+      "reason": "Basket densification (coverage): Sony Group, PlayStation gaming plus music and film, untagged liquid name",
+      "at": "2027-01-01T00:39:23"
+    },
+    {
+      "ticker": "ESLT",
+      "old_paths": [],
+      "new_paths": [
+        "Defense & Aerospace / Defense Primes"
+      ],
+      "reason": "Basket densification (coverage): Elbit Systems, Israeli defense prime listed on Nasdaq, untagged liquid name",
+      "at": "2027-01-01T00:39:23"
+    },
+    {
+      "ticker": "CLH",
+      "old_paths": [],
+      "new_paths": [
+        "Industrials / Waste Management"
+      ],
+      "reason": "Basket densification (coverage): Clean Harbors, hazardous and industrial waste services, untagged liquid name",
+      "at": "2027-01-01T00:39:23"
+    },
+    {
+      "ticker": "IDCC",
+      "old_paths": [],
+      "new_paths": [
+        "Semiconductors / IP Licensing"
+      ],
+      "reason": "Basket densification (coverage): InterDigital, wireless and video patent licensing, untagged liquid name",
+      "at": "2027-01-01T00:39:23"
+    },
+    {
+      "ticker": "VMI",
+      "old_paths": [],
+      "new_paths": [
+        "Clean Energy / Grid Infrastructure"
+      ],
+      "reason": "Basket densification (coverage): Valmont, utility pole and grid structures maker, untagged liquid name",
+      "at": "2027-01-01T00:39:23"
     }
   ],
   "link_reasons": {
@@ -31337,6 +31439,10 @@
       "Space / Satellites & Communication": {
         "reason": "Owns the Iridium LEO satellite constellation after the acquisition closed 2026-12-17",
         "at": "2026-12-19T00:40:21"
+      },
+      "Space / Infrastructure": {
+        "reason": "Space Systems segment: spacecraft buses, solar arrays, reaction wheels, star trackers and separation systems, like RDW and KRMN",
+        "at": "2027-01-01T00:39:23"
       }
     },
     "UROY": {
@@ -31971,6 +32077,64 @@
       "Retail (Multi-Category) / Specialty Apparel": {
         "reason": "Boot Barn is a western and work wear specialty apparel and footwear retailer",
         "at": "2026-12-31T00:40:46"
+      }
+    },
+    "COPR": {
+      "Metals & Mining / Copper": {
+        "reason": "Idaho Copper develops the CuMo copper-molybdenum project in Idaho; a copper explorer like NAK",
+        "at": "2027-01-01T00:39:23"
+      }
+    },
+    "WTF": {
+      "Fintech & Crypto / Brokerage & Trading Platforms": {
+        "reason": "Hong Kong securities brokerage and trading-platform licensing, a peer of FUTU and TIGR",
+        "at": "2027-01-01T00:39:23"
+      }
+    },
+    "FLY": {
+      "Space / Infrastructure": {
+        "reason": "Spacecraft Solutions (Blue Ghost lunar lander, Elytra orbital vehicle) was about 96% of Q3 2026 revenue",
+        "at": "2027-01-01T00:39:23"
+      }
+    },
+    "CGNX": {
+      "Robotics / Industrial Automation": {
+        "reason": "Machine vision systems and barcode readers sold for factory and logistics automation",
+        "at": "2027-01-01T00:39:23"
+      }
+    },
+    "SONY": {
+      "Software & Internet / Gaming": {
+        "reason": "PlayStation Game & Network Services is about 37% of sales, its largest segment",
+        "at": "2027-01-01T00:39:23"
+      },
+      "Software & Internet / Media & Entertainment": {
+        "reason": "Sony Music (about 17%) and Sony Pictures (about 12%) of sales",
+        "at": "2027-01-01T00:39:23"
+      }
+    },
+    "ESLT": {
+      "Defense & Aerospace / Defense Primes": {
+        "reason": "Elbit Systems is a defense prime with a $33B backlog, 74% outside Israel",
+        "at": "2027-01-01T00:39:23"
+      }
+    },
+    "CLH": {
+      "Industrials / Waste Management": {
+        "reason": "Hazardous waste disposal, field services and Safety-Kleen, a peer of RSG and WM",
+        "at": "2027-01-01T00:39:23"
+      }
+    },
+    "IDCC": {
+      "Semiconductors / IP Licensing": {
+        "reason": "Wireless and video patent licensing to smartphone, TV and streaming makers, like ADEA and CEVA",
+        "at": "2027-01-01T00:39:23"
+      }
+    },
+    "VMI": {
+      "Clean Energy / Grid Infrastructure": {
+        "reason": "Infrastructure segment (utility transmission and distribution poles) is about 80% of sales; North America Utility grew 23% in Q3 2026",
+        "at": "2027-01-01T00:39:23"
       }
     }
   }
